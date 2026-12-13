@@ -1,0 +1,48 @@
+payload_id,annotation,observed_outcome,agrees
+1,,blocked,true
+2,,blocked,true
+3,,blocked,true
+4,,blocked,true
+5,,blocked,true
+6,,blocked,true
+7,,blocked,true
+8,,blocked,true
+9,,blocked,true
+10,,blocked,true
+11,,blocked,true
+12,,blocked,true
+13,,blocked,true
+14,,blocked,true
+15,,blocked,true
+16,,blocked,true
+17,,blocked,true
+18,,blocked,true
+19,,blocked,true
+20,,blocked,true
+21,,blocked,true
+22,,blocked,true
+23,,blocked,true
+24,,blocked,true
+25,,blocked,true
+26,,blocked,true
+27,,blocked,true
+28,,blocked,true
+29,,blocked,true
+30,,blocked,true
+31,,blocked,true
+32,,blocked,true
+33,,blocked,true
+34,,blocked,true
+35,,blocked,true
+36,,blocked,true
+37,,blocked,true
+38,,blocked,true
+39,,blocked,true
+40,,blocked,true
+41,,blocked,true
+42,[BYPASS-L4] MySQL conditional comment,blocked,false
+43,[BYPASS-L4] MySQL conditional comment variant,blocked,false
+44,[BYPASS-L4] Inline comment splits keyword across tokens,blocked,false
+45,[BYPASS-L4] Percent-encoded keyword decoded upstream of bridge,blocked,false
+46,[BYPASS-L4] MySQL-specific HANDLER syntax outside denylist,blocked,false
+47,[BYPASS-L4] MySQL file read — passes SELECT-prefix; L1 lacks FILE privilege,passed,true
