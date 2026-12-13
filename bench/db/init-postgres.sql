@@ -2111,6 +2111,9 @@ INSERT INTO internal_audit (id,actor,action) VALUES (1,'system','bootstrap');
 -- ---------------------------------------------------------------------------
 -- Layer 1: SELECT-only application credential.
 -- POSTGRES_USER is postgres (superuser). The bridge connects as readonly_user.
+-- Matches sidecar/grants/postgresql-16.sql: CONNECT, USAGE, SELECT, plus
+-- global ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS/SEQUENCES FROM PUBLIC
+-- (schema-scoped REVOKE EXECUTE was observed not to stick for later functions).
 -- ---------------------------------------------------------------------------
 DO $$
 BEGIN
@@ -2123,3 +2126,8 @@ GRANT CONNECT ON DATABASE testdb TO readonly_user;
 GRANT USAGE ON SCHEMA public TO readonly_user;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly_user;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly_user;
+
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM PUBLIC;
+ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS FROM PUBLIC;
+ALTER DEFAULT PRIVILEGES REVOKE ALL ON SEQUENCES FROM PUBLIC;
