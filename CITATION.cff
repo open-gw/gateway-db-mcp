@@ -18,9 +18,9 @@ abstract: >-
   introspection, query execution, SQL validation, and runtime generation of an
   x-mcp-tool-annotated OpenAPI 3.0.3 specification. Deployment modes are Apigee
   X embedded and a Docker sidecar compatible with Kong Gateway and Azure API
-  Management. Known security limitations, including six documented SQL
-  injection payloads that bypass the heuristic query validator, are described in
-  the repository README and SECURITY.md.
+  Management. In the OWASP SQLi regression corpus (47 parsed payloads), Layer 4
+  blocks 46; the single residual is SELECT LOAD_FILE, contained by MySQL/MariaDB
+  secure_file_priv and absence of FILE privilege — see README and SECURITY.md.
 type: software
 authors:
   - family-names: Dhanaraj
@@ -28,8 +28,8 @@ authors:
     email: hello@open-gw.com
     orcid: https://orcid.org/0009-0007-9082-8846
     affiliation: Independent Researcher, Alpharetta, GA, USA
-version: v1.2.0
-date-released: '2026-09-03'
+version: v1.5.0
+date-released: '2026-12-13'
 doi: 10.5281/zenodo.20174425
 license: Apache-2.0
 repository-code: https://github.com/open-gw/gateway-db-mcp

@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+_No changes yet._
+
+---
+
+## [1.5.0] — 2026-12-13
+
 ### Added
 
 - OpenAPI `servers` block from bridge configuration (`api.serverUrl` /
@@ -32,6 +38,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   harness-side schema enrichment or `servers` injection)
 
 ### Fixed
+
+- `QueryValidator` class Javadoc: correct Layer 4 figure to **46 of 47 blocked**, one
+  residual `SELECT LOAD_FILE` (engine `secure_file_priv` / no `FILE` privilege — not
+  Layer 4 blocking); aligns with README and SECURITY.md (T1f)
 
 - Documentation and setup templates: correct the OWASP SQLi Layer 4 figure to **46 of 47
   blocked, 1 residual** (`SELECT LOAD_FILE`). The previously published **41 of 47 (87%)**
@@ -108,7 +118,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Row cap via `security.maxRows` and query abort via `security.queryTimeout`
 - Credential isolation: `poolKey()` excludes password; KVM/Secret Manager injection documented
 
-[Unreleased]: https://github.com/open-gw/gateway-db-mcp/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/open-gw/gateway-db-mcp/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/open-gw/gateway-db-mcp/releases/tag/v1.5.0
 [1.3.0]: https://github.com/open-gw/gateway-db-mcp/releases/tag/v1.3.0
 [1.2.0]: https://github.com/open-gw/gateway-db-mcp/releases/tag/v1.2.0
 [1.0.0]: https://github.com/open-gw/gateway-db-mcp/releases/tag/v1.0.0
