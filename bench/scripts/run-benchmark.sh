@@ -21,6 +21,9 @@ NO_SPAN_FILE=0
 RESET_TELEMETRY=0
 RESET_TELEMETRY_ONCE=0
 GATEWAY_FILTER="both"
+RESULTS_SUBDIR="runs"
+# Lab-only value for direct-trust. Runs record gateway_trust=required, not this value.
+DIRECT_TRUST_SECRET="bench-gateway-trust"
 
 LATENCY_SERVICES=(mysql-a bridge keycloak kong apisix otel-collector jaeger mcp-server)
 EXTRA_SERVICES=(mysql-b bridge-b postgres bridge-pg mariadb bridge-mariadb)
@@ -31,12 +34,14 @@ Usage:
   ./scripts/run-benchmark.sh --target TARGET --vus N --iterations N
       [--gateway kong|apisix|both] [--note TEXT] [--force] [--allow-extra-containers]
       [--repeats N] [--no-span-file] [--reset-telemetry | --reset-telemetry-once]
+      [--results-subdir NAME]
   ./scripts/run-benchmark.sh --sweep --iterations N
       [--gateway kong|apisix|both] [--note TEXT] [--force] [--allow-extra-containers]
       [--repeats N] [--no-span-file] [--reset-telemetry | --reset-telemetry-once]
 
 Targets (canonical):
   direct
+  direct-trust   (bridge BRIDGE_SHARED_SECRET set; k6 sends X-Gateway-Trust)
   kong-passthrough, kong-governed
   apisix-passthrough, apisix-governed
   rest-python
@@ -50,7 +55,10 @@ Deprecated aliases (normalized before run):
   both   — all five REST targets (direct + kong-* + apisix-*)
   kong   — direct, kong-passthrough, kong-governed
   apisix — direct, apisix-passthrough, apisix-governed
-MCP / rest-python targets are not part of --sweep; run them with --target explicitly.
+MCP / rest-python / direct-trust targets are not part of --sweep; run them with --target explicitly.
+direct-trust recreates the bridge with a lab secret and is not the published direct arm.
+--results-subdir defaults to runs (bench/results/runs). Use trust-boundary for the
+paired trust measurement so those run ids stay out of --since 20260904T1240.
 Single --target runs ignore --gateway (except known-target validation).
 
 A full sweep (--gateway both, VU 1/10/50, --repeats 3) is 45 runs, roughly 90 minutes.
@@ -79,6 +87,7 @@ while [[ $# -gt 0 ]]; do
     --reset-telemetry) RESET_TELEMETRY=1; shift ;;
     --reset-telemetry-once) RESET_TELEMETRY_ONCE=1; shift ;;
     --gateway) GATEWAY_FILTER="${2:-}"; shift 2 ;;
+    --results-subdir) RESULTS_SUBDIR="${2:-}"; shift 2 ;;
     -h|--help) usage ;;
     *) echo "Unknown arg: $1" >&2; usage ;;
   esac
@@ -115,19 +124,25 @@ case "$GATEWAY_FILTER" in
   *) echo "REFUSE: --gateway must be kong|apisix|both (got '$GATEWAY_FILTER')" >&2; exit 2 ;;
 esac
 
+if ! [[ "$RESULTS_SUBDIR" =~ ^[A-Za-z0-9_-]+$ ]]; then
+  echo "REFUSE: --results-subdir must be a single path segment (got '$RESULTS_SUBDIR')" >&2
+  exit 2
+fi
+mkdir -p "results/${RESULTS_SUBDIR}"
+
 # Canonicalize deprecated aliases; map target → gateway metadata field.
 canonicalize_target() {
   case "$1" in
     passthrough) printf '%s\n' "kong-passthrough" ;;
     gateway) printf '%s\n' "kong-governed" ;;
-    direct|kong-passthrough|kong-governed|apisix-passthrough|apisix-governed|rest-python|mcp-direct|mcp-governed) printf '%s\n' "$1" ;;
+    direct|direct-trust|kong-passthrough|kong-governed|apisix-passthrough|apisix-governed|rest-python|mcp-direct|mcp-governed) printf '%s\n' "$1" ;;
     *) return 1 ;;
   esac
 }
 
 gateway_of_target() {
   case "$1" in
-    direct|rest-python|mcp-direct) printf '%s\n' "none" ;;
+    direct|direct-trust|rest-python|mcp-direct) printf '%s\n' "none" ;;
     kong-passthrough|kong-governed|mcp-governed) printf '%s\n' "kong" ;;
     apisix-passthrough|apisix-governed) printf '%s\n' "apisix" ;;
     *) return 1 ;;
@@ -174,7 +189,7 @@ jaeger_service_of_target() {
 if [[ "$SWEEP" -ne 1 ]]; then
   _raw_target="$TARGET"
   if ! TARGET="$(canonicalize_target "$_raw_target")"; then
-    echo "REFUSE: --target must be direct|kong-passthrough|kong-governed|apisix-passthrough|apisix-governed|rest-python|mcp-direct|mcp-governed (or aliases passthrough|gateway) (got '$_raw_target')" >&2
+    echo "REFUSE: --target must be direct|direct-trust|kong-passthrough|kong-governed|apisix-passthrough|apisix-governed|rest-python|mcp-direct|mcp-governed (or aliases passthrough|gateway) (got '$_raw_target')" >&2
     exit 2
   fi
   unset _raw_target
@@ -220,6 +235,33 @@ else
   export OTEL_COLLECTOR_CONFIG=./collector.yaml
 fi
 
+# direct-trust is the same bridge process with the trust check enabled.
+# Recreate only that container so mysql data and the other services stay up.
+# The secret is a lab value; it is not written into run metadata.
+prepare_direct_trust_bridge() {
+  export BRIDGE_SHARED_SECRET="$DIRECT_TRUST_SECRET"
+  echo "direct-trust: recreating bridge with BRIDGE_SHARED_SECRET set (value not logged)" >&2
+  "${COMPOSE[@]}" up -d --no-deps --force-recreate bridge
+  local deadline=$((SECONDS + 240)) st=""
+  while true; do
+    st=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}missing{{end}}' \
+      gatewaydb-mcp-bench-bridge-1 2>/dev/null || true)
+    if [[ "$st" == "healthy" ]]; then
+      echo "direct-trust: bridge healthy" >&2
+      return 0
+    fi
+    if (( SECONDS >= deadline )); then
+      echo "REFUSE: bridge did not become healthy within 240s (status=${st})" >&2
+      return 1
+    fi
+    sleep 2
+  done
+}
+
+if [[ "$SWEEP" -ne 1 && "$TARGET" == "direct-trust" ]]; then
+  prepare_direct_trust_bridge || exit 1
+fi
+
 # ── base container health ────────────────────────────────────────────────────
 bad=0
 for c in gatewaydb-mcp-bench-bridge-1 gatewaydb-mcp-bench-kong-1 \
@@ -257,7 +299,8 @@ REPO_ROOT=$(cd .. && pwd)
 GIT_COMMIT=$(git -C "$REPO_ROOT" rev-parse HEAD)
 GIT_BRANCH=$(git -C "$REPO_ROOT" rev-parse --abbrev-ref HEAD)
 if git -C "$REPO_ROOT" status --porcelain -- . \
-    ':(exclude)bench/results/runs/' \
+   ':(exclude)bench/results/runs/' \
+   ':(exclude)bench/results/trust-boundary/' \
   | grep -q .; then
   GIT_DIRTY=true
 else
@@ -349,10 +392,16 @@ wanted = {
   "DB_TYPE": "db_type",
 }
 out = {v: "" for v in wanted.values()}
+trust = "open"
 for line in os.environ.get("BRIDGE_ENV_RAW", "").splitlines():
     if "=" not in line: continue
     k, _, v = line.partition("=")
+    if k == "BRIDGE_SHARED_SECRET":
+        # Record only whether the check is on. Never store the secret.
+        trust = "required" if v.strip() else "open"
+        continue
     if k in wanted: out[wanted[k]] = v
+out["gateway_trust"] = trust
 print(json.dumps(out))
 PY
 )
@@ -703,6 +752,11 @@ def service_names(payload):
     return flat
 
 # Always assert Kong + APISIX REST routes (both in default stack).
+# direct-trust: the bridge requires X-Gateway-Trust. These gateways do not
+# inject it, so /raw is 401 from the bridge. /db is still 401 from jwt.
+trust_arm = target == "direct-trust"
+raw_expect = "401" if trust_arm else "200"
+raw_label = "raw_401" if trust_arm else "raw_200"
 try:
     for label, base in (("kong", "http://localhost:8000"), ("apisix", "http://localhost:9080")):
         code_db = sh("curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", f"{base}/db/tables")
@@ -711,12 +765,46 @@ try:
             fail(f"routes_{label}_db_401", f"{base}/db/tables without token returned {code_db}")
         else:
             pass_(f"routes_{label}_db_401")
-        if code_raw != "200":
-            fail(f"routes_{label}_raw_200", f"{base}/raw/tables without token returned {code_raw}")
+        if code_raw != raw_expect:
+            fail(
+                f"routes_{label}_{raw_label}",
+                f"{base}/raw/tables without token returned {code_raw}, expected {raw_expect}",
+            )
         else:
-            pass_(f"routes_{label}_raw_200")
+            pass_(f"routes_{label}_{raw_label}")
 except Exception as e:
     fail("routes", str(e))
+
+if trust_arm:
+    secret = os.environ.get("BRIDGE_SHARED_SECRET", "")
+    if not secret:
+        fail("trust_secret_set", "BRIDGE_SHARED_SECRET is empty")
+    else:
+        pass_("trust_secret_set")
+    try:
+        code_open = sh(
+            "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
+            "http://localhost:8080/tables",
+        )
+        if code_open != "401":
+            fail("trust_refuses_without_header", f"GET /tables without header returned {code_open}")
+        else:
+            pass_("trust_refuses_without_header")
+        code_ok = sh(
+            "curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
+            "-H", f"X-Gateway-Trust: {secret}",
+            "http://localhost:8080/tables",
+        )
+        if code_ok != "200":
+            fail("trust_accepts_header", f"GET /tables with trust header returned {code_ok}")
+        else:
+            pass_("trust_accepts_header")
+    except Exception:
+        # Do not include the exception text: curl's argv carries the secret.
+        fail("trust_direct", "header probe failed")
+else:
+    for n in ("trust_secret_set", "trust_refuses_without_header", "trust_accepts_header"):
+        skip(n)
 
 # MCP server health (latency stack includes mcp-server).
 try:
@@ -915,7 +1003,7 @@ run_one() {
   if [[ "$REPEATS" -gt 1 ]]; then
     run_id="${run_id}-r${repeat_index}"
   fi
-  out_path="results/runs/${run_id}.json"
+  out_path="results/${RESULTS_SUBDIR}/${run_id}.json"
 
   if [[ -e "$out_path" ]]; then
     echo "REFUSE: $out_path already exists — refusing to overwrite" >&2
@@ -982,6 +1070,7 @@ PY
         -e "REST_PYTHON_URL=http://bridge:8080" \
         -e "DIRECT_URL=http://bridge:8080" \
         -e "KEYCLOAK_URL=http://keycloak:8080" \
+        -e "RESULTS_SUBDIR=${RESULTS_SUBDIR}" \
         mcp-loadgen
     k6_rc=$?
   else
@@ -993,6 +1082,8 @@ PY
         -e "RUN_METADATA_JSON=$meta" \
         -e "MCP_DIRECT_URL=http://mcp-server:8080/mcp" \
         -e "MCP_GOVERNED_URL=http://kong:8000/mcp" \
+        -e "RESULTS_SUBDIR=${RESULTS_SUBDIR}" \
+        -e "BRIDGE_SHARED_SECRET=${BRIDGE_SHARED_SECRET:-}" \
         k6 run /scripts/latency.js
     k6_rc=$?
   fi
@@ -1053,6 +1144,7 @@ PY
 
   status=$(jq -r '.status' "$out_path")
   export INDEX_META="$meta" INDEX_PATH="$out_path" INDEX_STATUS="$status"
+  export INDEX_FILE="results/${RESULTS_SUBDIR}/index.jsonl"
   python3 - <<'PY'
 import json, os
 meta = json.loads(os.environ["INDEX_META"])
@@ -1070,7 +1162,7 @@ row = {
   "repeat_index": meta.get("repeat_index"),
   "repeat_group_id": meta.get("repeat_group_id"),
 }
-with open("results/runs/index.jsonl", "a", encoding="utf-8") as f:
+with open(os.environ["INDEX_FILE"], "a", encoding="utf-8") as f:
     f.write(json.dumps(row, separators=(",", ":")) + "\n")
 PY
 

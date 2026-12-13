@@ -102,6 +102,26 @@ emits a **cross-gateway Δ policy** table (Kong vs APISIX at each percentile and
 VU). Absolute throughput on this harness is a property of the harness; only the
 deltas transfer.
 
+#### Trust-boundary arm
+
+`direct-trust` is the direct path with `BRIDGE_SHARED_SECRET` set and
+`X-Gateway-Trust` sent on every request. It is not part of `--sweep`. The
+compose file still leaves the secret empty unless that arm exports it and
+recreates only the `bridge` service, so the published unauthenticated `direct`
+arm is unchanged.
+
+The paired measurement (trust-secret minus unauthenticated direct) writes run
+JSON under `results/trust-boundary/`, not `results/runs/`, so those run ids are
+not in the citable `--since 20260904T1240` set. Summarise that pair with
+`results/metrics/render-trust-boundary.py`. The v1.4.0 sweep is not re-run.
+
+```bash
+./scripts/run-benchmark.sh --target direct --vus 1 --iterations 20000 \
+  --repeats 3 --no-span-file --results-subdir trust-boundary
+./scripts/run-benchmark.sh --target direct-trust --vus 1 --iterations 20000 \
+  --repeats 3 --no-span-file --results-subdir trust-boundary
+```
+
 ```bash
 # Single run (immutable path under results/runs/); 3 repeats by default
 ./scripts/run-benchmark.sh --target direct            --vus 10 --iterations 5000 --no-span-file

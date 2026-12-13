@@ -23,6 +23,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -542,7 +543,11 @@ def main() -> None:
         metadata=metadata,
     )
 
-    out = f"/results/runs/{run_id}.json"
+    subdir = os.environ.get("RESULTS_SUBDIR", "runs") or "runs"
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", subdir):
+        print(f"Bad RESULTS_SUBDIR={subdir!r}", file=sys.stderr)
+        raise SystemExit(2)
+    out = f"/results/{subdir}/{run_id}.json"
     # Allow local runs without docker volume.
     out_env = os.environ.get("RESULTS_PATH")
     if out_env:

@@ -22,7 +22,7 @@ The comparison hashes both values with SHA-256 before `MessageDigest.isEqual`. T
 
 `GatewayTrustBoundaryTest` is that check.
 
-When `BRIDGE_SHARED_SECRET` is unset, the listener accepts any caller and logs a warning. The bench compose leaves it unset so the published latency sweep is still the unauthenticated direct path. Those figures do not include this check.
+When `BRIDGE_SHARED_SECRET` is unset, the listener accepts any caller and logs a warning. The bench compose leaves it empty unless the `direct-trust` arm sets it for that arm's runs, so the published latency sweep is still the unauthenticated direct path. Those figures do not include this check.
 
 ## What an adopter must do
 
@@ -35,4 +35,4 @@ When `BRIDGE_SHARED_SECRET` is unset, the listener accepts any caller and logs a
 
 ## Latency
 
-The v1.4.0 sweep was not re-run. This change does not alter `bench/docker-compose.bench.yml`, the k6 scripts, or `results/metrics/latency-full.csv`. The published p50, p95, and p99 figures are for a listener with no trust secret. The cost of the check was not measured. It is one header read and two SHA-256 digests before routing. Cite the sweep as the unauthenticated path.
+The v1.4.0 sweep (`--since 20260904T1240`) was not re-run. `results/metrics/latency-full.csv` is still that unauthenticated path. The bench compose still leaves `BRIDGE_SHARED_SECRET` empty by default. The `direct-trust` arm sets the secret, sends `X-Gateway-Trust`, and writes its runs under `bench/results/trust-boundary/` so they are not part of that sweep. The paired result (trust-secret minus unauthenticated direct, same four operations, VU=1) is `results/metrics/trust-boundary-latency.csv`.
