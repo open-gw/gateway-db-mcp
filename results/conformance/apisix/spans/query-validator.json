@@ -1,0 +1,463 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "call": "run_query DROP TABLE orders",
+  "trace_id_sent": "daa0122e1c0bb056393fabf2d6279836",
+  "lookup_status": 200,
+  "jaeger_services": {
+    "http_status": 200,
+    "body": {
+      "data": [
+        "apisix-bench",
+        "jaeger-all-in-one",
+        "kong-bench"
+      ],
+      "total": 3,
+      "limit": 0,
+      "offset": 0,
+      "errors": null
+    }
+  },
+  "window_queries": [],
+  "trace_count": 1,
+  "traces": [
+    {
+      "traceID": "daa0122e1c0bb056393fabf2d6279836",
+      "spans": [
+        {
+          "traceID": "daa0122e1c0bb056393fabf2d6279836",
+          "spanID": "ea219c5f1e953507",
+          "operationName": "GET /mcp",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "daa0122e1c0bb056393fabf2d6279836",
+              "spanID": "c2125a5f1c34baf7"
+            }
+          ],
+          "startTime": 1797148128372404,
+          "duration": 67739,
+          "tags": [
+            {
+              "key": "apisix.route_id",
+              "type": "string",
+              "value": "arr_3"
+            },
+            {
+              "key": "apisix.route_name",
+              "type": "string",
+              "value": "mcp-governed"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.28.1"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "apisix"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=c2125a5f1c34baf7; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "daa0122e1c0bb056393fabf2d6279836",
+          "spanID": "f6c2424e64c6b2a7",
+          "operationName": "POST /mcp",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "daa0122e1c0bb056393fabf2d6279836",
+              "spanID": "c2125a5f1c34baf7"
+            }
+          ],
+          "startTime": 1797148128372133,
+          "duration": 1350,
+          "tags": [
+            {
+              "key": "apisix.route_id",
+              "type": "string",
+              "value": "arr_3"
+            },
+            {
+              "key": "apisix.route_name",
+              "type": "string",
+              "value": "mcp-governed"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 202
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.28.1"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "apisix"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=c2125a5f1c34baf7; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "daa0122e1c0bb056393fabf2d6279836",
+          "spanID": "e613b32bb7c59ad2",
+          "operationName": "POST /mcp",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "daa0122e1c0bb056393fabf2d6279836",
+              "spanID": "c2125a5f1c34baf7"
+            }
+          ],
+          "startTime": 1797148128365171,
+          "duration": 3239,
+          "tags": [
+            {
+              "key": "apisix.route_id",
+              "type": "string",
+              "value": "arr_3"
+            },
+            {
+              "key": "apisix.route_name",
+              "type": "string",
+              "value": "mcp-governed"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.28.1"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "apisix"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=c2125a5f1c34baf7; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "daa0122e1c0bb056393fabf2d6279836",
+          "spanID": "f37ee483611dea68",
+          "operationName": "POST /mcp",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "daa0122e1c0bb056393fabf2d6279836",
+              "spanID": "c2125a5f1c34baf7"
+            }
+          ],
+          "startTime": 1797148128374951,
+          "duration": 60664,
+          "tags": [
+            {
+              "key": "apisix.route_id",
+              "type": "string",
+              "value": "arr_3"
+            },
+            {
+              "key": "apisix.route_name",
+              "type": "string",
+              "value": "mcp-governed"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.28.1"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "apisix"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=c2125a5f1c34baf7; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "daa0122e1c0bb056393fabf2d6279836",
+          "spanID": "a70214542b600c89",
+          "operationName": "DELETE /mcp",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "daa0122e1c0bb056393fabf2d6279836",
+              "spanID": "c2125a5f1c34baf7"
+            }
+          ],
+          "startTime": 1797148128438520,
+          "duration": 1060,
+          "tags": [
+            {
+              "key": "apisix.route_id",
+              "type": "string",
+              "value": "arr_3"
+            },
+            {
+              "key": "apisix.route_name",
+              "type": "string",
+              "value": "mcp-governed"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "DELETE"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.28.1"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "apisix"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=c2125a5f1c34baf7; skipping clock skew adjustment"
+          ]
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "apisix-bench",
+          "tags": [
+            {
+              "key": "hostname",
+              "type": "string",
+              "value": "ab1139937ef9"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "lua"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "0.1.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ]
+}

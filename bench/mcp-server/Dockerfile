@@ -11,7 +11,7 @@ RUN apt-get update \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY server.py conformance.py loadgen.py ./
+COPY server.py conformance.py loadgen.py gateway_conformance.py ./
 
 ENV PORT=8080
 EXPOSE 8080

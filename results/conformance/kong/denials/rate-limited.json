@@ -1,0 +1,157 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "kind": "rate-limited",
+  "mcp_url": "http://kong:8000/conformance-rl",
+  "observed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "statuses": [
+        200,
+        429,
+        429,
+        429
+      ],
+      "exception_type": "ClosedResourceError"
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://kong:8000/conformance-rl",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "0",
+        "x-ratelimit-limit-minute": "1",
+        "ratelimit-remaining": "0",
+        "ratelimit-reset": "16",
+        "ratelimit-limit": "1",
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "813b576b99e345109b9eade5213fcd5c",
+        "x-kong-upstream-latency": "3",
+        "x-kong-proxy-latency": "3",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "7b7ce1218ed0da00c8f6f96f6fbf8b2f"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "GET",
+      "url": "http://kong:8000/conformance-rl",
+      "status": 429,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "0",
+        "x-ratelimit-limit-minute": "1",
+        "ratelimit-remaining": "0",
+        "ratelimit-reset": "16",
+        "retry-after": "16",
+        "ratelimit-limit": "1",
+        "content-length": "92",
+        "x-kong-response-latency": "1",
+        "server": "kong/3.9.3",
+        "x-kong-request-id": "7716d345941b631cdc529508cd3a1301"
+      },
+      "authorization_sent": true,
+      "body": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"7716d345941b631cdc529508cd3a1301\"\n}",
+      "body_truncated": false
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/conformance-rl",
+      "status": 429,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "0",
+        "x-ratelimit-limit-minute": "1",
+        "ratelimit-remaining": "0",
+        "ratelimit-reset": "16",
+        "retry-after": "16",
+        "ratelimit-limit": "1",
+        "content-length": "92",
+        "x-kong-response-latency": "0",
+        "server": "kong/3.9.3",
+        "x-kong-request-id": "e9aa264be6353777a500c17b0572e76d"
+      },
+      "authorization_sent": true,
+      "body": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"e9aa264be6353777a500c17b0572e76d\"\n}",
+      "body_truncated": false
+    },
+    {
+      "method": "DELETE",
+      "url": "http://kong:8000/conformance-rl",
+      "status": 429,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "0",
+        "x-ratelimit-limit-minute": "1",
+        "ratelimit-remaining": "0",
+        "ratelimit-reset": "16",
+        "retry-after": "16",
+        "ratelimit-limit": "1",
+        "content-length": "92",
+        "x-kong-response-latency": "1",
+        "server": "kong/3.9.3",
+        "x-kong-request-id": "283bd96a15a9244038769808463e4e0d"
+      },
+      "authorization_sent": true,
+      "body": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"283bd96a15a9244038769808463e4e0d\"\n}",
+      "body_truncated": false
+    }
+  ],
+  "exception": {
+    "chain": [
+      {
+        "type": "ClosedResourceError",
+        "module": "anyio",
+        "message": ""
+      },
+      {
+        "type": "WouldBlock",
+        "module": "anyio._core._exceptions",
+        "message": ""
+      }
+    ]
+  },
+  "tool_is_error": null,
+  "tool_result": null,
+  "tool_shape": null,
+  "note": "Probe route /conformance-rl uses the gateway rate-limit plugin with a ceiling of 1. The published /mcp route was not lowered.",
+  "limiting_exchange": {
+    "method": "GET",
+    "url": "http://kong:8000/conformance-rl",
+    "status": 429,
+    "response_headers": {
+      "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+      "content-type": "application/json; charset=utf-8",
+      "connection": "keep-alive",
+      "x-ratelimit-remaining-minute": "0",
+      "x-ratelimit-limit-minute": "1",
+      "ratelimit-remaining": "0",
+      "ratelimit-reset": "16",
+      "retry-after": "16",
+      "ratelimit-limit": "1",
+      "content-length": "92",
+      "x-kong-response-latency": "1",
+      "server": "kong/3.9.3",
+      "x-kong-request-id": "7716d345941b631cdc529508cd3a1301"
+    },
+    "authorization_sent": true,
+    "body": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"7716d345941b631cdc529508cd3a1301\"\n}",
+    "body_truncated": false
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "mcp_url": "http://apisix:9080/mcp",
+  "tool_count": 8,
+  "tools": [
+    {
+      "name": "list_tables",
+      "title": null,
+      "description": "List all accessible tables in database: testdb",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "run_query",
+      "title": null,
+      "description": "Execute a parameterized SELECT statement",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "Parameterized SELECT statement. Only SELECT is accepted; DDL and write statements are rejected."
+          },
+          "params": {
+            "type": "array",
+            "items": {},
+            "description": "Optional positional bind parameters substituted for ? placeholders in order."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_customers_rows",
+      "title": null,
+      "description": "Retrieve rows from table: customers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_customers_schema",
+      "title": null,
+      "description": "Describe schema of table: customers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_orders_rows",
+      "title": null,
+      "description": "Retrieve rows from table: orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_orders_schema",
+      "title": null,
+      "description": "Describe schema of table: orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_products_rows",
+      "title": null,
+      "description": "Retrieve rows from table: products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_products_schema",
+      "title": null,
+      "description": "Describe schema of table: products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999999",
+        "x-ratelimit-reset": "60",
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "e3b905398b98455b9e51c4541ccab3b2",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "GET",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999998",
+        "x-ratelimit-reset": "60",
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "e3b905398b98455b9e51c4541ccab3b2",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 202,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999997",
+        "x-ratelimit-reset": "60",
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "mcp-session-id": "e3b905398b98455b9e51c4541ccab3b2",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999996",
+        "x-ratelimit-reset": "60",
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "e3b905398b98455b9e51c4541ccab3b2",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999995",
+        "x-ratelimit-reset": "60",
+        "date": "Sun, 13 Dec 2026 07:48:44 GMT",
+        "mcp-session-id": "e3b905398b98455b9e51c4541ccab3b2",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    }
+  ],
+  "exception": null
+}

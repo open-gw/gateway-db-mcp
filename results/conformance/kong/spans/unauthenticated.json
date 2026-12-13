@@ -1,0 +1,256 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "call": "unauthenticated tools/list",
+  "trace_id_sent": "6f884963a4fcbbfff540c33d99837d1e",
+  "lookup_status": 404,
+  "jaeger_services": {
+    "http_status": 200,
+    "body": {
+      "data": [
+        "kong-bench",
+        "apisix-bench",
+        "jaeger-all-in-one"
+      ],
+      "total": 3,
+      "limit": 0,
+      "offset": 0,
+      "errors": null
+    }
+  },
+  "window_queries": [
+    {
+      "service": "kong-bench",
+      "http_status": 200,
+      "trace_count": 30
+    }
+  ],
+  "trace_count": 1,
+  "traces": [
+    {
+      "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+      "spans": [
+        {
+          "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+          "spanID": "06ed76457a61ce9c",
+          "operationName": "kong",
+          "references": [],
+          "startTime": 1797148113233999,
+          "duration": 770,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 401
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "173df077dcfdd22ed434dd72f5ac2b5c"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+          "spanID": "78a6bf729d72e30a",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+              "spanID": "06ed76457a61ce9c"
+            }
+          ],
+          "startTime": 1797148113234573,
+          "duration": 47,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+          "spanID": "dda6925edd7857c1",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+              "spanID": "06ed76457a61ce9c"
+            }
+          ],
+          "startTime": 1797148113234477,
+          "duration": 41,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+          "spanID": "7fc2b07dd915f1fd",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "4d5e367bd40ad452e8d7ed0419f85bcb",
+              "spanID": "06ed76457a61ce9c"
+            }
+          ],
+          "startTime": 1797148113234736,
+          "duration": 6,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "kong-bench",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "fefd788c-7644-40f1-b94b-ffc3b3a274ae"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "3.9.3"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "window_trace_count": 30,
+  "selection": "Client trace id was not in Jaeger (lookup 404). The time window returned 30 kong-bench traces. Kept 1 whose http.status_code was not 200 or 202 (the 401 denial). The other traces are earlier authenticated calls still in the window, not this denial."
+}

@@ -1,0 +1,2604 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "call": "tools/call get_orders_rows",
+  "arguments": {
+    "limit": 3
+  },
+  "client_ok": true,
+  "result": "CallToolResult(content=[TextContent(type='text', text='{\"table\":\"orders\",\"limit\":3,\"offset\":0,\"rows\":[{\"id\":\"1\",\"customer_id\":\"1\",\"status\":\"refunded\",\"total\":\"1952.50\",\"placed_at\":null},{\"id\":\"2\",\"customer_id\":\"34\",\"status\":\"completed\",\"total\":\"1297.59\",\"placed_at\":null},{\"id\":\"3\",\"customer_id\":\"15\",\"status\":\"cancelled\",\"total\":\"1344.56\",\"placed_at\":null}],\"count\":3}', annotations=None, meta=None)], structured_content={'table': 'orders', 'limit': 3, 'offset': 0, 'rows': [{'id': '1', 'customer_id': '1', 'status': 'refunded', 'total': '1952.50', 'placed_at': None}, {'id': '2', 'customer_id': '34', 'status': 'completed', 'total': '1297.59', 'placed_at': None}, {'id': '3', 'customer_id': '15', 'status': 'cancelled', 'total': '1344.56', 'placed_at': None}], 'count': 3}, meta=None, data={'table': 'orders', 'limit': 3, 'offset': 0, 'rows': [{'id': '1', 'customer_id': '1', 'status': 'refunded', 'total': '1952.50', 'placed_at': None}, {'id': '2', 'customer_id': '34', 'status': 'completed', 'total': '1297.59', 'placed_at': None}, {'id': '3', 'customer_id': '15', 'status': 'cancelled', 'total': '1344.56', 'placed_at': None}], 'count': 3}, is_error=False)",
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999941",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999941",
+        "ratelimit-reset": "19",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:41 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "d716b4fd06b940348cbb7f632ed99a04",
+        "x-kong-upstream-latency": "5",
+        "x-kong-proxy-latency": "5",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "5524403b558fc32e09e3a16ed8c5ad7a"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "GET",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999940",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999940",
+        "ratelimit-reset": "19",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:41 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "d716b4fd06b940348cbb7f632ed99a04",
+        "x-kong-upstream-latency": "2",
+        "x-kong-proxy-latency": "1",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "1cc7c0224205a27370a863443304b11a"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 202,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999939",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999939",
+        "ratelimit-reset": "19",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:41 GMT",
+        "server": "uvicorn",
+        "mcp-session-id": "d716b4fd06b940348cbb7f632ed99a04",
+        "x-kong-upstream-latency": "1",
+        "x-kong-proxy-latency": "1",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "1e03752244dd403728b1dc76c07e8c48"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999938",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999938",
+        "ratelimit-reset": "19",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:41 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "d716b4fd06b940348cbb7f632ed99a04",
+        "x-kong-upstream-latency": "1",
+        "x-kong-proxy-latency": "1",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "09c5e83ae0ba5e5db6106c4f46ecbf2d"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999937",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999937",
+        "ratelimit-reset": "19",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:41 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "d716b4fd06b940348cbb7f632ed99a04",
+        "x-kong-upstream-latency": "2",
+        "x-kong-proxy-latency": "4",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "5ac615703435ff3ac50ee9524506ef42"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999936",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999936",
+        "ratelimit-reset": "19",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:41 GMT",
+        "server": "uvicorn",
+        "mcp-session-id": "d716b4fd06b940348cbb7f632ed99a04",
+        "x-kong-upstream-latency": "3",
+        "x-kong-proxy-latency": "3",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "fbdf5e4d364fc23bfa2c9b5b70203842"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    }
+  ],
+  "exception": null,
+  "trace_id_sent": "934160deb8a46c28309988b7a0b77cd6",
+  "lookup_status": 200,
+  "jaeger_services": {
+    "http_status": 200,
+    "body": {
+      "data": [
+        "kong-bench",
+        "apisix-bench",
+        "jaeger-all-in-one"
+      ],
+      "total": 3,
+      "limit": 0,
+      "offset": 0,
+      "errors": null
+    }
+  },
+  "window_queries": [],
+  "trace_count": 1,
+  "traces": [
+    {
+      "traceID": "934160deb8a46c28309988b7a0b77cd6",
+      "spans": [
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "2eb2e705f28df52c",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121574135,
+          "duration": 2,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "5b6edc40cd8f3dbd",
+          "operationName": "kong",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "7ef4985b7e016dec"
+            }
+          ],
+          "startTime": 1797148121575000,
+          "duration": 21829,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "09c5e83ae0ba5e5db6106c4f46ecbf2d"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=7ef4985b7e016dec; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "606c747026ba5e74",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121575274,
+          "duration": 17,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "449ce4c9450ca744",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121572637,
+          "duration": 257,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "2e14a46ef27cac31",
+          "operationName": "kong.access.plugin.rate-limiting",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121572905,
+          "duration": 30,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "16ff3e7f4a1cd274",
+          "operationName": "kong.access.plugin.rate-limiting",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121601579,
+          "duration": 81,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "c92c1777d869cac4",
+          "operationName": "kong",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "7ef4985b7e016dec"
+            }
+          ],
+          "startTime": 1797148121555000,
+          "duration": 11274,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "5524403b558fc32e09e3a16ed8c5ad7a"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=7ef4985b7e016dec; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "d74723c1e7c7891f",
+          "operationName": "kong.access.plugin.rate-limiting",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121557607,
+          "duration": 216,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "6adcf050b519ba53",
+          "operationName": "kong.access.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121638620,
+          "duration": 345,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "596cead14a14d60d",
+          "operationName": "kong.balancer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121604417,
+          "duration": 21945,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "try_count",
+              "type": "float64",
+              "value": 1
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "1c41cb06e4fe0bc5",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121637355,
+          "duration": 942,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "dc382358830b5916",
+          "operationName": "kong",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "7ef4985b7e016dec"
+            }
+          ],
+          "startTime": 1797148121569999,
+          "duration": 73422,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "1cc7c0224205a27370a863443304b11a"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=7ef4985b7e016dec; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "b5f3f39df5df2406",
+          "operationName": "kong.access.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121601675,
+          "duration": 956,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "a7423a276e5136f3",
+          "operationName": "kong",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "7ef4985b7e016dec"
+            }
+          ],
+          "startTime": 1797148121600000,
+          "duration": 26362,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "5ac615703435ff3ac50ee9524506ef42"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=7ef4985b7e016dec; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "ab7efd7f2d198afc",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121556309,
+          "duration": 1271,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "c67e7ad7a7bea7da",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121600978,
+          "duration": 574,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "99c8950f1448e24a",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121637080,
+          "duration": 139,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "0b4f34126f028942",
+          "operationName": "kong",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "7ef4985b7e016dec"
+            }
+          ],
+          "startTime": 1797148121636000,
+          "duration": 6765,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "DELETE"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "fbdf5e4d364fc23bfa2c9b5b70203842"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=7ef4985b7e016dec; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "1d6864d8c181b0c7",
+          "operationName": "kong.dns",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121639009,
+          "duration": 29,
+          "tags": [
+            {
+              "key": "dns.record.domain",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "dns.record.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "dns.record.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "6039316c3113ee9f",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121570807,
+          "duration": 349,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "f51b28c687c74688",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121555938,
+          "duration": 117,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "fb0d04e040723738",
+          "operationName": "kong.access.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121572952,
+          "duration": 64,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "dfb7b9bb904246f0",
+          "operationName": "kong.balancer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121559992,
+          "duration": 6282,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "try_count",
+              "type": "float64",
+              "value": 1
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "1439f4041c952289",
+          "operationName": "kong.access.plugin.jwt",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121575309,
+          "duration": 243,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "81c357502cb0bfc2",
+          "operationName": "kong.dns",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121602664,
+          "duration": 28,
+          "tags": [
+            {
+              "key": "dns.record.domain",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "dns.record.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "dns.record.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "c0423a3a3c1ab7b4",
+          "operationName": "kong.access.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121571318,
+          "duration": 80,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "4dc295d6b21cfd08",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121573346,
+          "duration": 4,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "dbea0a72e756b61a",
+          "operationName": "kong.access.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121557854,
+          "duration": 273,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "7552837df55c68f1",
+          "operationName": "kong.dns",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121558175,
+          "duration": 25,
+          "tags": [
+            {
+              "key": "dns.record.domain",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "dns.record.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "dns.record.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "0a6e069a691fc720",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121600882,
+          "duration": 44,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "23b57cbe78aa6703",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "a7423a276e5136f3"
+            }
+          ],
+          "startTime": 1797148121606079,
+          "duration": 7,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "4a95bf08d431a48b",
+          "operationName": "kong.access.plugin.rate-limiting",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121638335,
+          "duration": 239,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "c24c213b87d14087",
+          "operationName": "kong.balancer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121639078,
+          "duration": 3686,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "try_count",
+              "type": "float64",
+              "value": 1
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "1e558d383a6261d9",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121570721,
+          "duration": 30,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "cdb05858ef301452",
+          "operationName": "kong.balancer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121571456,
+          "duration": 71965,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "try_count",
+              "type": "float64",
+              "value": 1
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "080a5083560022f1",
+          "operationName": "kong.balancer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121573239,
+          "duration": 912,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "try_count",
+              "type": "float64",
+              "value": 1
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "5ee0e06ca09a62cd",
+          "operationName": "kong",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "7ef4985b7e016dec"
+            }
+          ],
+          "startTime": 1797148121572000,
+          "duration": 2151,
+          "tags": [
+            {
+              "key": "http.client_ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "kong"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 202
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://kong/mcp"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "kong.request.id",
+              "type": "string",
+              "value": "1e03752244dd403728b1dc76c07e8c48"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.10"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=7ef4985b7e016dec; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "ff894fb7478dbb80",
+          "operationName": "kong.dns",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121575813,
+          "duration": 11,
+          "tags": [
+            {
+              "key": "dns.record.domain",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "dns.record.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "dns.record.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "f48a90d3faf378b2",
+          "operationName": "kong.balancer",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121576426,
+          "duration": 20402,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "try_count",
+              "type": "float64",
+              "value": 1
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "cc59fcddda8bfa47",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "0b4f34126f028942"
+            }
+          ],
+          "startTime": 1797148121642661,
+          "duration": 13,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "16f475f60bbe639c",
+          "operationName": "kong.dns",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121571415,
+          "duration": 17,
+          "tags": [
+            {
+              "key": "dns.record.domain",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "dns.record.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "dns.record.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "68ebd9dfd9d19419",
+          "operationName": "kong.access.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121575662,
+          "duration": 121,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "eb1cae7d9b44a8d4",
+          "operationName": "kong.router",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121572594,
+          "duration": 22,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "f2dd3702a3d4ef53",
+          "operationName": "kong.access.plugin.rate-limiting",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121575564,
+          "duration": 88,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "170a981eaf3787d8",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5b6edc40cd8f3dbd"
+            }
+          ],
+          "startTime": 1797148121577169,
+          "duration": 4,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "b3560d7d4e009e6e",
+          "operationName": "kong.access.plugin.rate-limiting",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "dc382358830b5916"
+            }
+          ],
+          "startTime": 1797148121571220,
+          "duration": 82,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "9c544a591b8c1763",
+          "operationName": "kong.header_filter.plugin.opentelemetry",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "c92c1777d869cac4"
+            }
+          ],
+          "startTime": 1797148121565666,
+          "duration": 11,
+          "tags": [
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "934160deb8a46c28309988b7a0b77cd6",
+          "spanID": "4d5d8b9f5a8d405a",
+          "operationName": "kong.dns",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "934160deb8a46c28309988b7a0b77cd6",
+              "spanID": "5ee0e06ca09a62cd"
+            }
+          ],
+          "startTime": 1797148121573030,
+          "duration": 35,
+          "tags": [
+            {
+              "key": "dns.record.domain",
+              "type": "string",
+              "value": "mcp-server"
+            },
+            {
+              "key": "dns.record.ip",
+              "type": "string",
+              "value": "172.21.0.7"
+            },
+            {
+              "key": "dns.record.port",
+              "type": "float64",
+              "value": 8080
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "kong-internal"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.1.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "kong-bench",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "fefd788c-7644-40f1-b94b-ffc3b3a274ae"
+            },
+            {
+              "key": "service.version",
+              "type": "string",
+              "value": "3.9.3"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ]
+}

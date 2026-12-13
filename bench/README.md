@@ -32,6 +32,12 @@ not this project's contribution. What this harness validates is the bridge:
 that it emits a consumable MCP tool specification, that it behaves correctly
 behind a real policy chain, and what that chain costs.
 
+The conformance run (`./scripts/gateway-conformance.sh`) does not exercise a
+vendor MCP proxy. FastMCP 2.14.7 ingests the generated OpenAPI specification
+and exposes the operations as MCP tools. Kong Gateway 3.9 OSS and Apache
+APISIX 3.13 sit in front of that server. Neither gateway translates OpenAPI
+to MCP. APISIX has no OpenAPI-to-MCP translation.
+
 ## Reporting rule
 
 **Report deltas, not absolutes.**
@@ -361,6 +367,21 @@ deltas across different loadgens except the explicit pairs in the table above.
 ./scripts/mcp-conformance.sh
 # → results/mcp-conformance.txt
 
+# Both gateways, in front of FastMCP (not a vendor OpenAPI-to-MCP proxy):
+./scripts/gateway-conformance.sh
+# → ../results/conformance/{kong,apisix}/ and ../results/conformance/comparison.md
+```
+
+`gateway-conformance.sh` calls `tools/list` and `tools/call` through Kong
+`:8000/mcp` and APISIX `:9080/mcp`, then records an unauthenticated call, a
+rate-limited call, and a query-validator rejection, plus Jaeger spans for one
+success and one denial on each path. The published `/mcp` and `/db` ceilings
+stay at 1,000,000 per minute. The rate-limit denial is taken on
+`/conformance-rl`, a sibling route using the same plugin with the ceiling set
+to 1, so this run does not throttle the latency path. FastMCP translates the
+OpenAPI document. The gateways only proxy.
+
+```bash
 ./scripts/run-benchmark.sh --target direct       --vus 1 --iterations 5000 --no-span-file --force
 ./scripts/run-benchmark.sh --target rest-python  --vus 1 --iterations 5000 --no-span-file --force
 ./scripts/run-benchmark.sh --target mcp-direct   --vus 1 --iterations 5000 --no-span-file --force
@@ -403,7 +424,9 @@ config — this harness runs OSS APISIX **standalone** (file provider, no etcd,
 no ADC controller) and does **not** auto-load that output. See
 `results/apisix-import.txt` (and optional `results/apisix-generated.yaml`).
 Hand-written `apisix/apisix.yaml` stays the source of truth. MCP governed
-measurement uses Kong `/mcp`, not APISIX.
+measurement uses Kong `/mcp`, not APISIX. The APISIX `/mcp` route in that file
+is a reverse proxy to FastMCP for conformance only. It is not an
+OpenAPI-to-MCP import, and APISIX does not translate the specification.
 
 ## Platform coverage this produces
 

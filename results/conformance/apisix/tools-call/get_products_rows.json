@@ -1,0 +1,132 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "tool": "get_products_rows",
+  "arguments": {
+    "limit": 3
+  },
+  "ok": true,
+  "tool_is_error": false,
+  "result": "CallToolResult(content=[TextContent(type='text', text='{\"table\":\"products\",\"limit\":3,\"offset\":0,\"rows\":[{\"id\":\"1\",\"sku\":\"SKU-11-0001\",\"name\":\"Product 11-1\",\"price\":\"657.05\"},{\"id\":\"2\",\"sku\":\"SKU-11-0002\",\"name\":\"Product 11-2\",\"price\":\"663.28\"},{\"id\":\"3\",\"sku\":\"SKU-11-0003\",\"name\":\"Product 11-3\",\"price\":\"39.19\"}],\"count\":3}', annotations=None, meta=None)], structured_content={'table': 'products', 'limit': 3, 'offset': 0, 'rows': [{'id': '1', 'sku': 'SKU-11-0001', 'name': 'Product 11-1', 'price': '657.05'}, {'id': '2', 'sku': 'SKU-11-0002', 'name': 'Product 11-2', 'price': '663.28'}, {'id': '3', 'sku': 'SKU-11-0003', 'name': 'Product 11-3', 'price': '39.19'}], 'count': 3}, meta=None, data={'table': 'products', 'limit': 3, 'offset': 0, 'rows': [{'id': '1', 'sku': 'SKU-11-0001', 'name': 'Product 11-1', 'price': '657.05'}, {'id': '2', 'sku': 'SKU-11-0002', 'name': 'Product 11-2', 'price': '663.28'}, {'id': '3', 'sku': 'SKU-11-0003', 'name': 'Product 11-3', 'price': '39.19'}], 'count': 3}, is_error=False)",
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999958",
+        "x-ratelimit-reset": "59",
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "f4f92dc94db94fe5af54ea3f059e107a",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 202,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999957",
+        "x-ratelimit-reset": "59",
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "mcp-session-id": "f4f92dc94db94fe5af54ea3f059e107a",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999956",
+        "x-ratelimit-reset": "59",
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "f4f92dc94db94fe5af54ea3f059e107a",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999955",
+        "x-ratelimit-reset": "59",
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "f4f92dc94db94fe5af54ea3f059e107a",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999954",
+        "x-ratelimit-reset": "59",
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "f4f92dc94db94fe5af54ea3f059e107a",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999953",
+        "x-ratelimit-reset": "59",
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "mcp-session-id": "f4f92dc94db94fe5af54ea3f059e107a",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    }
+  ],
+  "exception": null
+}

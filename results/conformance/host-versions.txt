@@ -1,0 +1,9 @@
+=== kong version ===
+3.9.3
+=== kong image ===
+kong:3.9 sha256:2a8cf3b110cdaba1cb00adc665b8635ed1fc75c907f7a4298613c68e4976de0a
+=== apisix version ===
+/usr/local/openresty//luajit/bin/luajit ./apisix/cli/apisix.lua version
+3.13.0
+=== apisix image ===
+apache/apisix:3.13.0-debian sha256:c5c7a55ebb5c07abc210dbb963a37f41030e12c91d23bacedbaa168fec633bd7
