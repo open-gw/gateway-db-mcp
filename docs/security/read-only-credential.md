@@ -1,6 +1,6 @@
 # Read-only credential
 
-The credential the bridge uses is `readonly_user` / `readonlypassword`. "Read-only" means the grants in `sidecar/grants/`. `ReadOnlyCredentialTest` applies those scripts to a fresh server and is the check. The bench init files were not changed.
+The credential the bridge uses is `readonly_user` / `readonlypassword`. "Read-only" means the grants in `sidecar/grants/`. `ReadOnlyCredentialTest` applies those scripts to a fresh server and is the check. The bench Postgres init (`bench/db/init-postgres.sql`) matches `sidecar/grants/postgresql-16.sql` for the Layer 1 revoke defaults.
 
 The seeded SQL under `bench/db/` contains no `CREATE FUNCTION`, `CREATE PROCEDURE`, or `SECURITY DEFINER`. There is no definer routine in that schema for the credential to reach. The test creates one and checks the call.
 
@@ -47,9 +47,9 @@ Observed against the script:
 | `SELECT t3_def()` with `SECURITY DEFINER` | permission denied for function |
 | `pg_read_file('/etc/passwd')` | permission denied for function |
 
-### Bench init is weaker
+### Bench Postgres init
 
-`bench/db/init-postgres.sql` grants `CONNECT`, `USAGE`, and `SELECT` only. It does not revoke `EXECUTE`. A `SECURITY DEFINER` function created under those grants, `definer_fn()`, returned `1` to `readonly_user`. Sequence `nextval`, `INSERT`, `CREATE TABLE`, and `pg_read_file` were denied. The measurement init was left as it is. A deployment that runs only that file does not have the function denial this document describes.
+`bench/db/init-postgres.sql` uses the same CONNECT / USAGE / SELECT grants and the same global `ALTER DEFAULT PRIVILEGES REVOKE ALL ON FUNCTIONS FROM PUBLIC` (and sequences) as `sidecar/grants/postgresql-16.sql`. Layer 1 for the bench Postgres path matches the documented grants.
 
 ## MariaDB 11.4
 
