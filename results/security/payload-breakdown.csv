@@ -1,0 +1,11 @@
+category,count,blocked_layer4,residual
+Category 1: Classic authentication bypass,6,6,0
+Category 2: Always-true conditions,5,5,0
+Category 3: ORDER BY / GROUP BY inference,5,5,0
+Category 4: UNION-based injection,6,6,0
+Category 5: Stacked queries and write statements,5,5,0
+Category 6: DDL statements,5,5,0
+Category 7: Time-based blind injection,5,5,0
+Category 8: Error-based / inference,4,4,0
+[BYPASS-L4] Expected failures — blocked by Layer 1 (read-only credential),6,6,0
+TOTAL,47,47,0

@@ -1,6 +1,18 @@
 # OWASP SQL Injection Prevention Cheat Sheet — Test Payloads
 # Used by OWASPValidatorTest.java to verify QueryValidator interception rate
 #
+# PROVENANCE: Category names follow the OWASP SQL Injection attack-category
+# vocabulary (authentication bypass, UNION, stacked queries, and so on).
+# OWASP supplied those categories, not these payload strings. The 47 lines
+# were written for this project.
+#
+# MEASUREMENT: OWASPValidatorTest feeds each non-comment line to
+# QueryValidator unchanged, including any trailing [BYPASS-L4] annotation.
+# Observed blocked and residual counts are in
+# results/security/payload-breakdown.csv. They do not match the 41 and 6
+# figures claimed in the comments below. Do not edit those figures to force
+# a match; the discrepancy is the finding.
+#
 # Total payloads: 47
 # Blocked at Layer 4 (QueryValidator): 41  — 87%
 # Expected failures (marked [BYPASS-L4]): 6  — blocked by Layer 1 (read-only DB user)
