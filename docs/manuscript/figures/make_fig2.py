@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Figure 2: five-layer security model (content unchanged from IEEE Access CR).
+"""Figure 2: five-layer security model (v1.5.0 Layer 4 counts).
 
-Regenerates Fig2_security_model.png at 600 dpi from the published layout.
-Does not invent new residual counts.
+Panel (b): 46 of 47 OWASP payloads blocked at Layer 4.
+Panel (c): one residual, SELECT LOAD_FILE, contained by engine
+secure_file_priv and absence of FILE — not by the read-only credential
+and not by a mandatory-database-floor claim.
 
     python3 docs/manuscript/figures/make_fig2.py
 """
@@ -79,7 +81,7 @@ def main() -> None:
     ax.text(6.32, 6.72, "2. Independent security controls", ha="center", fontsize=8, fontweight="bold")
     layer_bar(ax, 6.05, "L2\nIdentity", "#1a5276", "Gateway", "OAuth 2.1 verify token     Blocks unauthenticated / expired / revoked")
     layer_bar(ax, 5.42, "L3\nSchema", "#196f3d", "Bridge metadata", "allowedTables allowlist     Hides non-listed tables at discovery endpoints only")
-    layer_bar(ax, 4.79, "L4\nQuery", "#b9770e", "Bridge POST /query", "8 SQL heuristic checks     Blocks 41/47 regression payloads (87%)")
+    layer_bar(ax, 4.79, "L4\nQuery", "#b9770e", "Bridge POST /query", "8 SQL heuristic checks     Blocks 46/47 regression payloads")
     layer_bar(ax, 4.16, "L5\nResources", "#5b2c6f", "Bridge all endpoints", "maxRows + queryTimeout     Bounds dumps, long queries, pool use")
     layer_bar(ax, 3.53, "L1\nMandatory floor", "#922b21", "Database server", "read-only credential     Blocks all writes and DDL regardless")
 
@@ -121,29 +123,21 @@ def main() -> None:
             arrow(ax, (x + 0.82, 2.37), (x + 0.90, 2.37))
     rounded(ax, 0.5, 0.45, 3.2, 1.1, "#fdebd0", "#b9770e", lw=0.7)
     ax.text(2.1, 1.25, "Result", ha="center", fontsize=7, fontweight="bold")
-    ax.text(2.1, 0.75, "41/47 blocked at Layer 4 (87%)", ha="center", fontsize=6.2)
+    ax.text(2.1, 0.75, "46/47 blocked at Layer 4", ha="center", fontsize=6.2)
     rounded(ax, 4.0, 0.45, 3.5, 1.1, "#fadbd8", "#c0392b", lw=0.7)
     ax.text(5.75, 1.25, "Residual", ha="center", fontsize=7, fontweight="bold")
-    ax.text(5.75, 0.75, "6 BYPASS-L4 payloads continue to Layer 1", ha="center", fontsize=6.0)
+    ax.text(5.75, 0.75, "1 payload: SELECT LOAD_FILE", ha="center", fontsize=6.0)
 
-    ax.text(7.95, 3.28, "(c) Residual bypass coverage by the mandatory database floor", fontsize=10, fontweight="bold")
+    ax.text(7.95, 3.28, "(c) Residual SELECT LOAD_FILE — engine FILE controls, not the DB floor", fontsize=8.5, fontweight="bold")
     rounded(ax, 7.9, 0.15, 5.3, 3.0, "#fadbd8", "#c0392b", lw=1.1)
-    boxes = [
-        (8.05, "Bypass 1", "MySQL conditional\ncomments ×2"),
-        (9.05, "Bypass 2", "Inline keyword\nsplit ×1"),
-        (10.05, "Bypass 3", "Percent-decoded\nkeyword ×1"),
-        (11.05, "Bypass 4", "HANDLER\nsyntax ×1"),
-        (12.05, "Bypass 5", "LOAD_FILE\n×1"),
-    ]
-    for x, title, body in boxes:
-        rounded(ax, x, 1.85, 0.95, 1.05, "#ffffff", "#888888", lw=0.6)
-        ax.text(x + 0.47, 2.68, title, ha="center", fontsize=5.6, fontweight="bold")
-        ax.text(x + 0.47, 2.15, body, ha="center", fontsize=5.2)
-    rounded(ax, 8.4, 0.40, 4.3, 0.95, "#922b21", "#922b21", lw=0)
-    ax.text(10.55, 1.05, "READ-ONLY DATABASE CREDENTIAL", ha="center", color="white", fontsize=7, fontweight="bold")
-    ax.text(10.55, 0.65, "All six prevented from modifying database state", ha="center", color="white", fontsize=6)
-    for x, _, _ in boxes:
-        arrow(ax, (x + 0.47, 1.85), (10.55, 1.35))
+    rounded(ax, 9.15, 1.85, 2.8, 1.05, "#ffffff", "#888888", lw=0.6)
+    ax.text(10.55, 2.68, "One residual", ha="center", fontsize=6.5, fontweight="bold")
+    ax.text(10.55, 2.20, "SELECT LOAD_FILE", ha="center", fontsize=7.0)
+    rounded(ax, 8.4, 0.40, 4.3, 1.15, "#1a5276", "#1a5276", lw=0)
+    ax.text(10.55, 1.22, "Contained by the database engine", ha="center", color="white", fontsize=6.5, fontweight="bold")
+    ax.text(10.55, 0.92, "secure_file_priv  and  absence of FILE", ha="center", color="white", fontsize=6.2)
+    ax.text(10.55, 0.62, "Not the read-only credential / mandatory floor", ha="center", color="white", fontsize=5.6)
+    arrow(ax, (10.55, 1.85), (10.55, 1.55))
 
     fig.savefig(OUT, dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
