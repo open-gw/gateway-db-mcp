@@ -33,6 +33,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- Documentation and setup templates: correct the OWASP SQLi Layer 4 figure to **46 of 47
+  blocked, 1 residual** (`SELECT LOAD_FILE`). The previously published **41 of 47 (87%)**
+  figure was **never produced by any release** when the suite is run with parsed payloads from
+  `src/test/resources/owasp-sqli.txt`. Bisection across **v1.0.0–v1.4.0** is recorded in
+  `results/security/validator-version-history.csv` (typically 46 blocked / 1 residual for current
+  corpus revisions). Payloads 42–46 were incorrectly marked as Layer 4 bypasses until 2026-12-13
+  (T1d); the lone suite residual remains payload 47, contained by MySQL `secure_file_priv` and
+  Layer 1 `FILE` privilege denial, not by the heuristic validator.
+
 - `GET /tables` now emits an `x-mcp-tool` annotation named `list_tables`, matching
   Table 2 / the manuscript. Prior releases (including the archived `v1.3.0`
   two-gateway evaluation) generated seven MCP tools and omitted this one; the
