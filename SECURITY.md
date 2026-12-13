@@ -52,10 +52,17 @@ Understanding the security architecture helps scope valid reports:
 - Weakening or bypass of the default JDBC TLS verification posture (see below)
 
 **Out of scope (known limitations, documented):**
-- MySQL / MariaDB executable comments (`/*!50000 SELECT */`, and MariaDB-only `/*M! … */`) bypassing the regex validator — documented; mitigated by Layer 1 (read-only DB user). MariaDB executes MySQL-style `/*! … */` comments; versioned `/*!50000 … */` is still executed (MariaDB only ignores the `50700..99999` range).
-- Unicode normalization bypass of keyword detection — documented
-- Database-specific syntax not in the denylist — documented
-- Full SQL injection prevention without a read-only database credential — the validator is explicitly documented as defence-in-depth requiring Layer 1
+- **Observed OWASP suite (47 parsed payloads):** Layer 4 (`QueryValidator`) blocks 46; the single
+  residual observed pass is `SELECT LOAD_FILE` (payload 47 in `src/test/resources/owasp-sqli.txt`).
+  It is **not** blocked by the heuristic (valid `SELECT` syntax). File-read impact is bounded by
+  MySQL/MariaDB `secure_file_priv` and by provisioning the read-only user **without** `FILE`
+  privilege — not by Layer 4 regex rules.
+- Heuristic gaps for syntax variants **not** in the regression corpus (executable comments, Unicode
+  normalization, vendor-specific statements, and similar) — documented in the README and corpus risk
+  note; representative strings for payloads 42–46 are **blocked** in the current suite.
+- Full SQL injection or confidentiality guarantees without a read-only database credential and
+  deployment-appropriate engine hardening — the validator is explicitly documented as
+  defence-in-depth requiring Layer 1
 
 **Not our responsibility:**
 - Security of the Apigee, Kong, or Azure APIM gateway layer, once `BRIDGE_SHARED_SECRET` is set and the gateway injects `X-Gateway-Trust`. An unset secret leaves port 8080 open to any caller. See [docs/security/gateway-trust-boundary.md](docs/security/gateway-trust-boundary.md).

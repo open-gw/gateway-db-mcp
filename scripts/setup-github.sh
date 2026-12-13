@@ -320,16 +320,13 @@ gh issue create \
   --label "enhancement,component: security,priority: high,help wanted" \
   --body "## Summary
 
-Replace the current regex-based \`QueryValidator\` with an Apache Calcite AST-based SQL parser. This eliminates the 13% OWASP bypass gap caused by MySQL conditional comments and Unicode normalization bypasses.
+Replace the current regex-based \`QueryValidator\` with an Apache Calcite AST-based SQL parser to tighten defence-in-depth beyond regex heuristics.
 
 ## Current limitation
 
-The heuristic validator blocked 41/47 (87%) OWASP SQLi payloads. The 6 unblocked payloads bypass regex detection via:
-- MySQL conditional comments: \`/*!50000 SELECT */\`
-- Unicode normalization on keyword spelling
-- Database-specific syntax not in the denylist (\`HANDLER\`, \`OPENROWSET\`)
+With parsed payloads from \`owasp-sqli.txt\`, Layer 4 currently blocks **46/47**; the lone observed pass is \`SELECT LOAD_FILE\` (contained by \`secure_file_priv\` / no \`FILE\` privilege, not by regex). A previously published **41/47 (87%)** figure was never produced by any v1.0.0–v1.4.0 release (see \`results/security/validator-version-history.csv\`).
 
-These are currently mitigated by Layer 1 (read-only DB user) but a full AST parser would eliminate the residual risk entirely.
+Heuristic gaps for syntax outside the corpus (conditional comments, Unicode normalization, vendor-specific statements) remain a motivation for AST validation even though representative corpus strings for payloads 42–46 are blocked today.
 
 ## Approach
 
@@ -362,7 +359,7 @@ Work in progress in \`/dev/calcite-validator\`. Check that branch before startin
 
 ## Acceptance criteria
 
-- All 47/47 OWASP SQLi payloads blocked (up from 41/47)
+- All 47/47 OWASP SQLi payloads blocked at Layer 4 (current observed: 46/47; residual \`LOAD_FILE\` may still require engine-level containment)
 - No regression on legitimate SELECT queries (existing test suite passes)
 - \`OWASPValidatorTest\` interception floor raised from 85% to 100%
 - Calcite dependency added to \`pom.xml\` with appropriate shading

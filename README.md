@@ -218,19 +218,23 @@ Security is enforced in five independent layers. **Layer 1 is mandatory and cann
 | **1 — DB credential** | Read-only database user | Database server | None (DB enforces) |
 | **2 — Gateway auth** | OAuth 2.1 token validation | Gateway | Token theft. A caller who skips the gateway also skips this layer unless the path control above is set. |
 | **3 — Allowlist** | `allowedTables` filter at JDBC `getTables()` | Bridge | Discovery filter only; **not** enforced against the SQL target in `POST /query` |
-| **4 — SQL validator** | Heuristic DDL/write/injection blocking | Bridge | 6 of 47 OWASP payloads bypass; Layer 1 preserves write integrity, confidentiality exposure remains |
+| **4 — SQL validator** | Heuristic DDL/write/injection blocking | Bridge | 1 of 47 OWASP payloads passes Layer 4 (`SELECT LOAD_FILE`); write integrity via Layer 1; file read bounded by MySQL `secure_file_priv` and absence of `FILE` privilege |
 | **5 — Resource caps** | `maxRows` + `queryTimeout` | Bridge | None |
 
 > **Critical — read this before deploying against sensitive data.**
-> Layer 4 blocked 41 of 47 (87%) OWASP SQL injection payloads in the regression suite. The six
-> residual payloads are documented at `src/test/resources/owasp-sqli.txt` and marked `[BYPASS-L4]`.
+> Layer 4 blocked **46 of 47** (98%) OWASP SQL injection payloads in the parsed-payload regression
+> suite (`mvn test`, corpus at `src/test/resources/owasp-sqli.txt`). The single residual observed
+> pass is payload 47 (`SELECT LOAD_FILE`), marked `[BYPASS-L4]` — it is not blocked by the
+> heuristic because it is a syntactically valid `SELECT`. Containment is **not** a Layer 4 claim:
+> production deployments rely on the database engine (`secure_file_priv`, no `FILE` privilege on
+> the read-only credential) rather than the bridge regex.
 >
-> **Layer 1 is an integrity control, not a confidentiality control.** All six residual payloads
-> issue read-only `SELECT` operations, so the mandatory read-only database credential prevents
-> every one of them from modifying database state. It does not prevent them from reading data.
-> Because `allowedTables` is applied as a discovery filter at `getTables()` and is not enforced
-> against the SQL target in `POST /query`, a payload that defeats the Layer 4 heuristic and issues
-> a crafted `SELECT` against a non-listed table will execute and return rows.
+> **Layer 1 is an integrity control, not a confidentiality control.** The residual `LOAD_FILE`
+> payload is read-only at the SQL layer; the mandatory read-only database credential still
+> prevents writes. It does not, by itself, prevent reading table data. Because `allowedTables` is
+> applied as a discovery filter at `getTables()` and is not enforced against the SQL target in
+> `POST /query`, a crafted `SELECT` against a non-listed table can still execute and return rows
+> if it passes Layer 4.
 >
 > You **must** provision a read-only database user. The SQL validator is a defence-in-depth layer,
 > not a standalone security guarantee. Until the v2.0 Apache Calcite AST validator lands, treat
@@ -259,22 +263,23 @@ SELECT * FROM users UNION SELECT * FROM passwords  (UNION injection)
 
 ### Known limitations
 
-The validator uses regex-based heuristics, not a full SQL AST parser. Six payloads in the 47-payload
-OWASP regression suite defeat it. They are checked into the repository as expected failures marked
-`[BYPASS-L4]` at `src/test/resources/owasp-sqli.txt`, in five categories:
+The validator uses regex-based heuristics, not a full SQL AST parser. In the current 47-payload OWASP
+regression suite, **one** payload is observed to pass Layer 4 and is marked `[BYPASS-L4]` at
+`src/test/resources/owasp-sqli.txt`:
 
 | Category | Count | Example |
 |---|---|---|
-| MySQL / MariaDB executable comments | 2 | `/*!50000 SELECT */` (also `/*M! … */` on MariaDB) |
-| Inline-comment keyword split | 1 | `SEL/**/ECT` |
-| Percent-encoded keyword decoded upstream of the bridge | 1 | `%53ELECT` |
-| Vendor-specific `HANDLER` statement | 1 | `HANDLER tbl OPEN` |
-| MySQL file-read function | 1 | `LOAD_FILE()` |
+| MySQL file-read function | 1 | `LOAD_FILE()` (payload 47) |
 
-MariaDB accepts MySQL-style executable comments (`/*! … */`). The documented
-`/*!50000 … */` bypass therefore applies to MariaDB as well (MariaDB only ignores
-versioned MySQL comments in the `50700..99999` range). MariaDB also supports
-`/*M! … */`, which the heuristic does not special-case either.
+Payloads 42–46 (executable comments, inline-comment splits, percent-encoded keywords, `HANDLER`) are
+**blocked at Layer 4** for the checked-in strings; they were wrongly annotated as bypasses until
+2026-12-13 (see corpus header). Those classes may still be risks for other variants or engines — see
+the risk note in `owasp-sqli.txt` — but they are not counted as Layer 4 residuals in the suite.
+
+MariaDB accepts MySQL-style executable comments (`/*! … */`). Versioned `/*!50000 … */` still
+executes on MariaDB (MariaDB only ignores comments in the `50700..99999` range). MariaDB also
+supports `/*M! … */`, which the heuristic does not special-case; the corpus includes representative
+strings for regression, not a completeness proof.
 
 This is a regression suite against one published payload set. It is **not** a penetration test and
 makes no claim of completeness against SQL injection in general. Database-specific syntax outside
