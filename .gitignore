@@ -29,6 +29,9 @@ bench/results/*.log
 # Immutable provenance-bearing runs ARE tracked:
 #   bench/results/runs/*.json
 #   bench/results/runs/index.jsonl
+# Trust-boundary paired runs are tracked, and are not part of the v1.4.0 sweep:
+#   bench/results/trust-boundary/*.json
+#   bench/results/trust-boundary/index.jsonl
 
 __pycache__/
 *.pyc

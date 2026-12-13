@@ -1,7 +1,8 @@
 // E1 — governance overhead.
 //
-// Five arms on the same workload (two gateways × passthrough/governed + direct):
-//   direct              — client → bridge :8080
+// Arms on the same workload (two gateways × passthrough/governed + direct):
+//   direct              — client → bridge :8080 (no trust secret)
+//   direct-trust        — same URL, BRIDGE_SHARED_SECRET set, X-Gateway-Trust sent
 //   kong-passthrough    — client → Kong /raw (no plugins) → bridge
 //   kong-governed       — client → Kong /db (jwt + rate-limit + otel) → bridge
 //   apisix-passthrough  — client → APISIX /raw (no policy plugins) → bridge
@@ -54,10 +55,11 @@ function resolveBase(target) {
     case 'apisix-passthrough':
       return __ENV.APISIX_PASSTHROUGH_URL || 'http://apisix:9080/raw';
     case 'direct':
+    case 'direct-trust':
       return __ENV.DIRECT_URL || 'http://bridge:8080';
     default:
       throw new Error(
-        `Unknown TARGET=${TARGET}; expected direct|kong-passthrough|kong-governed|` +
+        `Unknown TARGET=${TARGET}; expected direct|direct-trust|kong-passthrough|kong-governed|` +
         `apisix-passthrough|apisix-governed (aliases: passthrough, gateway)`,
       );
   }
@@ -65,6 +67,13 @@ function resolveBase(target) {
 
 const BASE = resolveBase(CANONICAL);
 const IS_GOVERNED = CANONICAL === 'kong-governed' || CANONICAL === 'apisix-governed';
+// SidecarServer.TRUST_HEADER. Sent only by direct-trust. The unauthenticated
+// direct arm must not send it.
+const TRUST_HEADER = 'X-Gateway-Trust';
+const TRUST_SECRET = __ENV.BRIDGE_SHARED_SECRET || '';
+if (CANONICAL === 'direct-trust' && !TRUST_SECRET) {
+  throw new Error('direct-trust requires BRIDGE_SHARED_SECRET');
+}
 
 const KEYCLOAK = __ENV.KEYCLOAK_URL || 'http://keycloak:8080';
 
@@ -176,6 +185,7 @@ export function setup() {
 function hdrs(data) {
   const h = { 'Content-Type': 'application/json' };
   if (data.token) h['Authorization'] = `Bearer ${data.token}`;
+  if (CANONICAL === 'direct-trust') h[TRUST_HEADER] = TRUST_SECRET;
   return h;
 }
 
@@ -212,7 +222,11 @@ export function handleSummary(summary) {
     return { stdout: msg };
   }
 
-  const out = `/results/runs/${runId}.json`;
+  const resultsSubdir = __ENV.RESULTS_SUBDIR || 'runs';
+  if (!/^[A-Za-z0-9_-]+$/.test(resultsSubdir)) {
+    throw new Error(`Bad RESULTS_SUBDIR=${resultsSubdir}`);
+  }
+  const out = `/results/${resultsSubdir}/${runId}.json`;
   let metadata = {};
   if (__ENV.RUN_METADATA_JSON) {
     try {
