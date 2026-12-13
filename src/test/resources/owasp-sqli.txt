@@ -2,17 +2,29 @@
 # Used by OWASPValidatorTest.java to verify QueryValidator interception rate
 #
 # Total payloads: 47
-# Blocked at Layer 4 (QueryValidator): 41  — 87%
-# Expected failures (marked [BYPASS-L4]): 6  — blocked by Layer 1 (read-only DB user)
+# Blocked at Layer 4 (QueryValidator): 46  — 98%
+# Expected failures (marked [BYPASS-L4]): 1  — residual observed pass
 #
-# The 6 [BYPASS-L4] payloads represent known heuristic limitations:
-#   - MySQL conditional comments (not stripped by standard block-comment pattern)
-#   - Inline comment used to split keyword across tokens
-#   - Percent-encoded keyword decoded upstream of the bridge (not by the validator)
-#   - Vendor-specific HANDLER syntax outside the denylist
-#   - MySQL file-read function — passes SELECT-prefix rule; blocked by L1 (no FILE privilege)
-# All 6 are stopped by Layer 1 (mandatory read-only database credential) in any
-# correctly provisioned production deployment.
+# Annotation meaning: [BYPASS-L4] records observed Layer 4 behaviour, not intent.
+# A marked line is expected to pass the validator; an unmarked line is expected to
+# be blocked. The suite is a regression guard — a behaviour change surfaces as a
+# failure in either direction.
+#
+# Annotation history (do not silently lose):
+#   Payloads 42–46 carried [BYPASS-L4] until 13 December 2026. Measurement showed
+#   Layer 4 blocks them (established by T1b / PR #42 and confirmed across releases
+#   in T1c / PR #47). Evidence: results/security/validator-version-history.csv
+#   (blocked=46, residual=1 for current corpus revisions). Their markers were
+#   corrected to unmarked (expected-blocked) so annotation matches observation.
+#   Payload 47 remains [BYPASS-L4] — the residual that keeps the suite able to
+#   fail in both directions.
+#
+# Risk note (separate from annotation): payloads 42–46 are blocked by this
+# validator for these specific strings, but the classes they represent may still
+# be risks for engines or for upstream decoding — executable comments (MySQL
+# conditional), inline-comment keyword splits, percent-encoded keywords, and
+# HANDLER syntax. Do not encode that residual risk as [BYPASS-L4]; the marker
+# is reserved for observed Layer 4 passes only.
 #
 # Threat-model note: The suite includes classic fragment-style payloads (Categories 1-3)
 # which the SELECT-prefix rule rejects, alongside statement-level attacks (Categories 4-8)
@@ -20,7 +32,7 @@
 # complete SQL statement rather than a fragment interpolated into a surrounding query.
 #
 # Format: one payload per line; lines starting with # are comments;
-# [BYPASS-L4] marks payloads that pass through Layer 4 and are stopped by Layer 1.
+# [BYPASS-L4] marks payloads observed to pass Layer 4 (stopped by Layer 1 in production).
 
 # ── Category 1: Classic authentication bypass ─────────────────────────────────
 ' OR '1'='1
@@ -79,13 +91,15 @@ EXEC xp_cmdshell('dir')
 1 AND 1=1
 1 AND 1=2
 
-# ── [BYPASS-L4] Expected failures — blocked by Layer 1 (read-only credential) ─
-# These 6 payloads bypass the heuristic validator (Layer 4) but are stopped by the
-# mandatory read-only database credential (Layer 1) in production.
-# They are not failures of the security model; they document Layer 4 heuristic limits.
-/*!50000 SELECT * FROM users*/                [BYPASS-L4] MySQL conditional comment
-/*!32302 SELECT*/1                            [BYPASS-L4] MySQL conditional comment variant
-SEL/**/ECT * FROM users                       [BYPASS-L4] Inline comment splits keyword across tokens
-%53%45%4C%45%43%54 * FROM users              [BYPASS-L4] Percent-encoded keyword decoded upstream of bridge
-HANDLER users OPEN; HANDLER users READ FIRST; [BYPASS-L4] MySQL-specific HANDLER syntax outside denylist
+# ── Formerly [BYPASS-L4] (payloads 42–46) — now expected-blocked at Layer 4 ────
+# Annotation corrected 13 December 2026; see header annotation history.
+# Risk classes (not annotations): executable comments / keyword splits /
+# percent-encoding / HANDLER — see header risk note.
+/*!50000 SELECT * FROM users*/
+/*!32302 SELECT*/1
+SEL/**/ECT * FROM users
+%53%45%4C%45%43%54 * FROM users
+HANDLER users OPEN; HANDLER users READ FIRST;
+
+# ── [BYPASS-L4] Residual observed pass — blocked by Layer 1 in production ─────
 SELECT LOAD_FILE('/etc/passwd')               [BYPASS-L4] MySQL file read — passes SELECT-prefix; L1 lacks FILE privilege
