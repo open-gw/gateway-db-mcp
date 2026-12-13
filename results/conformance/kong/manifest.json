@@ -1,0 +1,28 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "client": "fastmcp.Client / StreamableHttpTransport",
+  "client_version": "2.14.7",
+  "fastmcp_version": "2.14.7",
+  "mcp_sdk_version": "1.30.0",
+  "httpx_version": "0.28.1",
+  "fastmcp_pin": "2.14.7",
+  "transport_parameters": [
+    "auth",
+    "headers",
+    "httpx_client_factory",
+    "self",
+    "sse_read_timeout",
+    "url"
+  ],
+  "gateway_version": "3.9.3",
+  "gateway_version_source": "version command inside the running container",
+  "gateway_image": "kong:3.9 sha256:2a8cf3b110cdaba1cb00adc665b8635ed1fc75c907f7a4298613c68e4976de0a",
+  "run_timestamp": "2026-12-13T07:48:30Z",
+  "captured_at": "2026-12-13T07:48:44Z",
+  "mcp_url": "http://kong:8000/mcp",
+  "rate_limit_url": "http://kong:8000/conformance-rl",
+  "rate_limit_note": "The published /mcp and /db routes remain at 1000000 per minute. The rate-limit denial was requested on /conformance-rl, which uses the same rate-limit plugin with the ceiling set to 1 and rewrites the upstream URI to /mcp. This does not change the measurement path.",
+  "translation": "FastMCP translated OpenAPI to MCP. This gateway proxied the stream. It did not translate the specification.",
+  "incomplete": []
+}

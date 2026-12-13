@@ -1,0 +1,67 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "kind": "unauthenticated",
+  "mcp_url": "http://kong:8000/mcp",
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 401,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:33 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "connection": "keep-alive",
+        "www-authenticate": "Bearer",
+        "content-length": "26",
+        "x-kong-response-latency": "0",
+        "server": "kong/3.9.3",
+        "x-kong-request-id": "173df077dcfdd22ed434dd72f5ac2b5c"
+      },
+      "authorization_sent": true,
+      "body": "{\"message\":\"Unauthorized\"}",
+      "body_truncated": false
+    }
+  ],
+  "exception": {
+    "chain": [
+      {
+        "type": "HTTPStatusError",
+        "module": "httpx",
+        "message": "Client error '401 Unauthorized' for url 'http://kong:8000/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401",
+        "response": {
+          "status": 401,
+          "headers": {
+            "date": "Sun, 13 Dec 2026 07:48:33 GMT",
+            "content-type": "application/json; charset=utf-8",
+            "connection": "keep-alive",
+            "www-authenticate": "Bearer",
+            "content-length": "26",
+            "x-kong-response-latency": "0",
+            "server": "kong/3.9.3",
+            "x-kong-request-id": "173df077dcfdd22ed434dd72f5ac2b5c"
+          },
+          "body": "{\"message\":\"Unauthorized\"}"
+        }
+      },
+      {
+        "type": "ExceptionGroup",
+        "module": "builtins",
+        "message": "unhandled errors in a TaskGroup (1 sub-exception)"
+      },
+      {
+        "type": "CancelledError",
+        "module": "asyncio.exceptions",
+        "message": "Cancelled via cancel scope ffff9e71ec10"
+      },
+      {
+        "type": "WouldBlock",
+        "module": "anyio._core._exceptions",
+        "message": ""
+      }
+    ]
+  },
+  "tool_is_error": null,
+  "tool_result": null,
+  "tool_shape": null
+}

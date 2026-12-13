@@ -1,0 +1,139 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "call": "unauthenticated tools/list",
+  "trace_id_sent": "a64367ed54c94643f6ae5207ac6632a8",
+  "lookup_status": 200,
+  "jaeger_services": {
+    "http_status": 200,
+    "body": {
+      "data": [
+        "kong-bench",
+        "apisix-bench",
+        "jaeger-all-in-one"
+      ],
+      "total": 3,
+      "limit": 0,
+      "offset": 0,
+      "errors": null
+    }
+  },
+  "window_queries": [],
+  "trace_count": 1,
+  "traces": [
+    {
+      "traceID": "a64367ed54c94643f6ae5207ac6632a8",
+      "spans": [
+        {
+          "traceID": "a64367ed54c94643f6ae5207ac6632a8",
+          "spanID": "ce54d82ed9f554ef",
+          "operationName": "POST /mcp",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "a64367ed54c94643f6ae5207ac6632a8",
+              "spanID": "e7179e44a91db9a6"
+            }
+          ],
+          "startTime": 1797148125328908,
+          "duration": 241,
+          "tags": [
+            {
+              "key": "apisix.route_id",
+              "type": "string",
+              "value": "arr_3"
+            },
+            {
+              "key": "apisix.route_name",
+              "type": "string",
+              "value": "mcp-governed"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/mcp"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.28.1"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.name",
+              "type": "string",
+              "value": "apisix"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=e7179e44a91db9a6; skipping clock skew adjustment"
+          ]
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "apisix-bench",
+          "tags": [
+            {
+              "key": "hostname",
+              "type": "string",
+              "value": "ab1139937ef9"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "lua"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry-lua"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "0.1.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ]
+}

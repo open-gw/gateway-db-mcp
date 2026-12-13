@@ -1,0 +1,363 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "mcp_url": "http://kong:8000/mcp",
+  "tool_count": 8,
+  "tools": [
+    {
+      "name": "list_tables",
+      "title": null,
+      "description": "List all accessible tables in database: testdb",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "run_query",
+      "title": null,
+      "description": "Execute a parameterized SELECT statement",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "Parameterized SELECT statement. Only SELECT is accepted; DDL and write statements are rejected."
+          },
+          "params": {
+            "type": "array",
+            "items": {},
+            "description": "Optional positional bind parameters substituted for ? placeholders in order."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_customers_rows",
+      "title": null,
+      "description": "Retrieve rows from table: customers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_customers_schema",
+      "title": null,
+      "description": "Describe schema of table: customers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_orders_rows",
+      "title": null,
+      "description": "Retrieve rows from table: orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_orders_schema",
+      "title": null,
+      "description": "Describe schema of table: orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_products_rows",
+      "title": null,
+      "description": "Retrieve rows from table: products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_products_schema",
+      "title": null,
+      "description": "Describe schema of table: products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999999",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999999",
+        "ratelimit-reset": "28",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:31 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "c22d9484ee6c45629f2485253f28fcf3",
+        "x-kong-upstream-latency": "106",
+        "x-kong-proxy-latency": "75",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "7f926d637b56ec7656490e0110f5177b"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 202,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999998",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999998",
+        "ratelimit-reset": "28",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:31 GMT",
+        "server": "uvicorn",
+        "mcp-session-id": "c22d9484ee6c45629f2485253f28fcf3",
+        "x-kong-upstream-latency": "5",
+        "x-kong-proxy-latency": "6",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "ad0fc45661d920469607ed153a786e12"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999997",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999997",
+        "ratelimit-reset": "28",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:31 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "c22d9484ee6c45629f2485253f28fcf3",
+        "x-kong-upstream-latency": "44",
+        "x-kong-proxy-latency": "3",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "bc801b46c205753eb7c2cd46b3520c42"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999996",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999996",
+        "ratelimit-reset": "28",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:31 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "c22d9484ee6c45629f2485253f28fcf3",
+        "x-kong-upstream-latency": "39",
+        "x-kong-proxy-latency": "2",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "6bcc7e3918d91c7d54b7f45b6681fd08"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999995",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999995",
+        "ratelimit-reset": "28",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:31 GMT",
+        "server": "uvicorn",
+        "mcp-session-id": "c22d9484ee6c45629f2485253f28fcf3",
+        "x-kong-upstream-latency": "3",
+        "x-kong-proxy-latency": "2",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "ce7f432681a0727fd046f0537fbe3743"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    }
+  ],
+  "exception": null
+}

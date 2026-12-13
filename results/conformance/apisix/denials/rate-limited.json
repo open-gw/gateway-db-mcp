@@ -1,0 +1,131 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "kind": "rate-limited",
+  "mcp_url": "http://apisix:9080/conformance-rl",
+  "observed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "statuses": [
+        200,
+        503,
+        503,
+        503
+      ],
+      "exception_type": "ClosedResourceError"
+    }
+  ],
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/conformance-rl",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "60",
+        "date": "Sun, 13 Dec 2026 07:48:54 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "0c45d2ad528b4076a5cef93d15703cd1",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/conformance-rl",
+      "status": 503,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:54 GMT",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "269",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "60",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>openresty</center>\r\n<p><em>Powered by <a href=\"https://apisix.apache.org/\">APISIX</a>.</em></p></body>\r\n</html>\r\n",
+      "body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://apisix:9080/conformance-rl",
+      "status": 503,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:54 GMT",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "269",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "60",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>openresty</center>\r\n<p><em>Powered by <a href=\"https://apisix.apache.org/\">APISIX</a>.</em></p></body>\r\n</html>\r\n",
+      "body_truncated": false
+    },
+    {
+      "method": "DELETE",
+      "url": "http://apisix:9080/conformance-rl",
+      "status": 503,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:54 GMT",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "269",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "60",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>openresty</center>\r\n<p><em>Powered by <a href=\"https://apisix.apache.org/\">APISIX</a>.</em></p></body>\r\n</html>\r\n",
+      "body_truncated": false
+    }
+  ],
+  "exception": {
+    "chain": [
+      {
+        "type": "ClosedResourceError",
+        "module": "anyio",
+        "message": ""
+      },
+      {
+        "type": "WouldBlock",
+        "module": "anyio._core._exceptions",
+        "message": ""
+      }
+    ]
+  },
+  "tool_is_error": null,
+  "tool_result": null,
+  "tool_shape": null,
+  "note": "Probe route /conformance-rl uses the gateway rate-limit plugin with a ceiling of 1. The published /mcp route was not lowered.",
+  "limiting_exchange": {
+    "method": "POST",
+    "url": "http://apisix:9080/conformance-rl",
+    "status": 503,
+    "response_headers": {
+      "date": "Sun, 13 Dec 2026 07:48:54 GMT",
+      "content-type": "text/html; charset=utf-8",
+      "content-length": "269",
+      "connection": "keep-alive",
+      "x-ratelimit-limit": "1",
+      "x-ratelimit-remaining": "0",
+      "x-ratelimit-reset": "60",
+      "server": "APISIX/3.13.0"
+    },
+    "authorization_sent": true,
+    "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>openresty</center>\r\n<p><em>Powered by <a href=\"https://apisix.apache.org/\">APISIX</a>.</em></p></body>\r\n</html>\r\n",
+    "body_truncated": false
+  }
+}

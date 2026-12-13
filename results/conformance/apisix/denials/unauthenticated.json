@@ -1,0 +1,61 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "kind": "unauthenticated",
+  "mcp_url": "http://apisix:9080/mcp",
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 401,
+      "response_headers": {
+        "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+        "content-type": "text/plain; charset=utf-8",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "{\"message\":\"Missing JWT token in request\"}\n",
+      "body_truncated": false
+    }
+  ],
+  "exception": {
+    "chain": [
+      {
+        "type": "HTTPStatusError",
+        "module": "httpx",
+        "message": "Client error '401 Unauthorized' for url 'http://apisix:9080/mcp'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401",
+        "response": {
+          "status": 401,
+          "headers": {
+            "date": "Sun, 13 Dec 2026 07:48:45 GMT",
+            "content-type": "text/plain; charset=utf-8",
+            "transfer-encoding": "chunked",
+            "connection": "keep-alive",
+            "server": "APISIX/3.13.0"
+          },
+          "body": "{\"message\":\"Missing JWT token in request\"}\n"
+        }
+      },
+      {
+        "type": "ExceptionGroup",
+        "module": "builtins",
+        "message": "unhandled errors in a TaskGroup (1 sub-exception)"
+      },
+      {
+        "type": "CancelledError",
+        "module": "asyncio.exceptions",
+        "message": "Cancelled via cancel scope ffff9e71def0"
+      },
+      {
+        "type": "WouldBlock",
+        "module": "anyio._core._exceptions",
+        "message": ""
+      }
+    ]
+  },
+  "tool_is_error": null,
+  "tool_result": null,
+  "tool_shape": null
+}

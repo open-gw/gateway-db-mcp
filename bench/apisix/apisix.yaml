@@ -1,9 +1,11 @@
 # APISIX routing — standalone file provider.
 # MUST end with #END or APISIX will not load the file.
 #
-# Mirrors Kong's two-route layout (bench/kong/kong.yml):
+# Mirrors Kong's route layout (bench/kong/kong.yml):
 #   /db  — governed: jwt-auth + limit-count + opentelemetry
 #   /raw — passthrough: zero auth/limit/otel plugins (proxy-rewrite only)
+#   /mcp — reverse proxy to FastMCP. APISIX does not translate OpenAPI to MCP.
+#   /conformance-rl — same proxy with limit-count of 1 (conformance denial only)
 #
 # Both forward to the same bridge:8080. Policy intent matches Kong; syntax
 # and algorithms differ — see bench/README.md "APISIX vs Kong policy equivalence".
@@ -109,6 +111,83 @@ routes:
       type: roundrobin
       nodes:
         "bridge:8080": 1
+      timeout:
+        connect: 6
+        send: 60
+        read: 60
+
+  # Reverse proxy to FastMCP. APISIX does not translate OpenAPI into MCP tools.
+  # FastMCP (mcp-server) already did that from the bridge OpenAPI document.
+  # No path rewrite: the client calls /mcp and FastMCP serves /mcp.
+  # Same jwt-auth + limit-count + opentelemetry intent as /db. The ceiling
+  # stays at 1_000_000 so this route does not throttle latency runs. The
+  # latency harness does not call this route (mcp-governed remains Kong).
+  - name: mcp-governed
+    uris:
+      - /mcp
+      - /mcp/*
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+      - HEAD
+      - OPTIONS
+    plugins:
+      jwt-auth:
+        key_claim_name: iss
+      limit-count:
+        count: 1000000
+        time_window: 60
+        rejected_code: 503
+        key: remote_addr
+        policy: local
+      opentelemetry:
+        sampler:
+          name: always_on
+    upstream:
+      type: roundrobin
+      nodes:
+        "mcp-server:8080": 1
+      timeout:
+        connect: 6
+        send: 60
+        read: 60
+
+  # Conformance-only rate-limit probe. /mcp stays at 1_000_000. This route
+  # uses the same plugins with count: 1 and rewrites the upstream URI to /mcp.
+  # run-benchmark.sh, k6, and loadgen do not call this path.
+  - name: mcp-ratelimit-probe
+    uris:
+      - /conformance-rl
+      - /conformance-rl/*
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+      - HEAD
+      - OPTIONS
+    plugins:
+      jwt-auth:
+        key_claim_name: iss
+      limit-count:
+        count: 1
+        time_window: 60
+        rejected_code: 503
+        key: remote_addr
+        policy: local
+      opentelemetry:
+        sampler:
+          name: always_on
+      proxy-rewrite:
+        uri: /mcp
+    upstream:
+      type: roundrobin
+      nodes:
+        "mcp-server:8080": 1
       timeout:
         connect: 6
         send: 60

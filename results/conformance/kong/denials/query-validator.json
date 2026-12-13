@@ -1,0 +1,147 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "kong",
+  "kind": "query-validator",
+  "mcp_url": "http://kong:8000/mcp",
+  "tool": "run_query",
+  "arguments": {
+    "sql": "DROP TABLE orders",
+    "params": []
+  },
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999946",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999946",
+        "ratelimit-reset": "22",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:37 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "96e4648c419b4d6d8d3e9e32d845b53f",
+        "x-kong-upstream-latency": "5",
+        "x-kong-proxy-latency": "5",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "a17b1726c5e7a703b8098266f691df06"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 202,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999945",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999945",
+        "ratelimit-reset": "22",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:37 GMT",
+        "server": "uvicorn",
+        "mcp-session-id": "96e4648c419b4d6d8d3e9e32d845b53f",
+        "x-kong-upstream-latency": "1",
+        "x-kong-proxy-latency": "2",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "3d27d7727a0bb7127e24936b7f222925"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999944",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999944",
+        "ratelimit-reset": "22",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:37 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "96e4648c419b4d6d8d3e9e32d845b53f",
+        "x-kong-upstream-latency": "2",
+        "x-kong-proxy-latency": "0",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "eb3fd952c6aa5f127140d968b526ac18"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999943",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999943",
+        "ratelimit-reset": "22",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:37 GMT",
+        "server": "uvicorn",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "96e4648c419b4d6d8d3e9e32d845b53f",
+        "x-kong-upstream-latency": "1",
+        "x-kong-proxy-latency": "1",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "7540d974452d1f6693a33f2558d6c12d"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://kong:8000/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-remaining-minute": "999942",
+        "x-ratelimit-limit-minute": "1000000",
+        "ratelimit-remaining": "999942",
+        "ratelimit-reset": "22",
+        "ratelimit-limit": "1000000",
+        "date": "Sun, 13 Dec 2026 07:48:37 GMT",
+        "server": "uvicorn",
+        "mcp-session-id": "96e4648c419b4d6d8d3e9e32d845b53f",
+        "x-kong-upstream-latency": "3",
+        "x-kong-proxy-latency": "1",
+        "via": "1.1 kong/3.9.3",
+        "x-kong-request-id": "f442aa0de945f844cc24692c6d930959"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    }
+  ],
+  "exception": null,
+  "tool_is_error": true,
+  "tool_result": "CallToolResult(content=[TextContent(type='text', text=\"Error calling tool 'run_query': HTTP error 403: Forbidden - {'error': {'code': 'FORBIDDEN', 'message': 'DDL and admin statements are not permitted (DROP, ALTER, CREATE, etc.)'}}\", annotations=None, meta=None)], structured_content=None, meta=None, data=None, is_error=True)",
+  "tool_shape": {
+    "type": "string"
+  }
+}

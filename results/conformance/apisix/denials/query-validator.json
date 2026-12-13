@@ -1,0 +1,117 @@
+{
+  "_caption": "FastMCP 2.14.7 ingests the generated OpenAPI specification and exposes the operations as MCP tools. No vendor MCP proxy is exercised. Kong's MCP proxy requires its commercial AI Gateway tier and is not used. APISIX has no OpenAPI-to-MCP translation. The gateway only proxies the MCP stream to that FastMCP server.",
+  "gateway": "apisix",
+  "kind": "query-validator",
+  "mcp_url": "http://apisix:9080/mcp",
+  "tool": "run_query",
+  "arguments": {
+    "sql": "DROP TABLE orders",
+    "params": []
+  },
+  "http_exchanges": [
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999946",
+        "x-ratelimit-reset": "56",
+        "date": "Sun, 13 Dec 2026 07:48:48 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "eb0bf3253d9348f9ba6b7bef91c3b56e",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 202,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999945",
+        "x-ratelimit-reset": "56",
+        "date": "Sun, 13 Dec 2026 07:48:48 GMT",
+        "mcp-session-id": "eb0bf3253d9348f9ba6b7bef91c3b56e",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    },
+    {
+      "method": "GET",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999944",
+        "x-ratelimit-reset": "56",
+        "date": "Sun, 13 Dec 2026 07:48:48 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "eb0bf3253d9348f9ba6b7bef91c3b56e",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "POST",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999943",
+        "x-ratelimit-reset": "56",
+        "date": "Sun, 13 Dec 2026 07:48:48 GMT",
+        "cache-control": "no-cache, no-transform",
+        "mcp-session-id": "eb0bf3253d9348f9ba6b7bef91c3b56e",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": null,
+      "body_omitted": "event-stream left unread so the MCP client can consume it"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://apisix:9080/mcp",
+      "status": 200,
+      "response_headers": {
+        "content-type": "application/json",
+        "content-length": "0",
+        "connection": "keep-alive",
+        "x-ratelimit-limit": "1000000",
+        "x-ratelimit-remaining": "999942",
+        "x-ratelimit-reset": "56",
+        "date": "Sun, 13 Dec 2026 07:48:48 GMT",
+        "mcp-session-id": "eb0bf3253d9348f9ba6b7bef91c3b56e",
+        "server": "APISIX/3.13.0"
+      },
+      "authorization_sent": true,
+      "body": "",
+      "body_truncated": false
+    }
+  ],
+  "exception": null,
+  "tool_is_error": true,
+  "tool_result": "CallToolResult(content=[TextContent(type='text', text=\"Error calling tool 'run_query': HTTP error 403: Forbidden - {'error': {'code': 'FORBIDDEN', 'message': 'DDL and admin statements are not permitted (DROP, ALTER, CREATE, etc.)'}}\", annotations=None, meta=None)], structured_content=None, meta=None, data=None, is_error=True)",
+  "tool_shape": {
+    "type": "string"
+  }
+}
