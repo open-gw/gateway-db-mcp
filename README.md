@@ -197,6 +197,7 @@ All properties are set in `JC-DBBridge.xml` `<Properties>` (embedded mode) or en
 | `security.allowedTables` | `SECURITY_ALLOWED_TABLES` | all | Comma-separated table whitelist. Empty = all accessible tables. |
 | `security.maxRows` | `SECURITY_MAX_ROWS` | `1000` | Hard row cap on all operations (1–100,000) |
 | `security.queryTimeout` | `SECURITY_QUERY_TIMEOUT` | `30` | Query timeout in seconds (1–300) |
+| — | `BRIDGE_SHARED_SECRET` | unset | Sidecar only. When set, every request must send it in `X-Gateway-Trust`. Unset, the listener accepts any caller. |
 
 ### OpenAPI generation
 
@@ -209,12 +210,13 @@ All properties are set in `JC-DBBridge.xml` `<Properties>` (embedded mode) or en
 
 ## Security model
 
-Security is enforced in five independent layers. **Layer 1 is mandatory and cannot be bypassed by failure at any other layer.**
+Security is enforced in five independent layers. **Layer 1 is mandatory and cannot be bypassed by failure at any other layer.** Layers 2 and the gateway's rate limit and audit export apply only to callers who reach the bridge through the gateway. That path is not implied by the architecture. Set `BRIDGE_SHARED_SECRET` so a direct request to the sidecar is refused. See [docs/security/gateway-trust-boundary.md](docs/security/gateway-trust-boundary.md).
 
 | Layer | Control | Where enforced | Bypass risk |
 |---|---|---|---|
+| **Path** | `X-Gateway-Trust` shared secret on the sidecar | Bridge, when `BRIDGE_SHARED_SECRET` is set | Reaching port 8080 without the secret. Unset, the listener accepts any caller. See [docs/security/gateway-trust-boundary.md](docs/security/gateway-trust-boundary.md). |
 | **1 — DB credential** | Read-only database user | Database server | None (DB enforces) |
-| **2 — Gateway auth** | OAuth 2.1 token validation | Gateway | Token theft |
+| **2 — Gateway auth** | OAuth 2.1 token validation | Gateway | Token theft. A caller who skips the gateway also skips this layer unless the path control above is set. |
 | **3 — Allowlist** | `allowedTables` filter at JDBC `getTables()` | Bridge | Discovery filter only; **not** enforced against the SQL target in `POST /query` |
 | **4 — SQL validator** | Heuristic DDL/write/injection blocking | Bridge | 6 of 47 OWASP payloads bypass; Layer 1 preserves write integrity, confidentiality exposure remains |
 | **5 — Resource caps** | `maxRows` + `queryTimeout` | Bridge | None |

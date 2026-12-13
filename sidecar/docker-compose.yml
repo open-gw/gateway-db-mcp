@@ -39,13 +39,15 @@ services:
       SECURITY_MAX_ROWS:       "500"
       SECURITY_QUERY_TIMEOUT:  "30"
       API_TITLE:               "Test DB MCP Bridge"
+      # Required. The bridge refuses every request without X-Gateway-Trust.
+      BRIDGE_SHARED_SECRET:    ${BRIDGE_SHARED_SECRET:?Set BRIDGE_SHARED_SECRET}
     ports:
       - "8080:8080"
     depends_on:
       mysql:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      test: ["CMD-SHELL", "curl -fsS -H \"X-Gateway-Trust: $$BRIDGE_SHARED_SECRET\" http://localhost:8080/health"]
       interval: 10s
       timeout: 5s
       retries: 5
