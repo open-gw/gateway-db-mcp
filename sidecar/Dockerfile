@@ -36,7 +36,7 @@ USER dbmcp
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD curl -fsS http://localhost:8080/health || exit 1
+  CMD sh -c 'if [ -n "$BRIDGE_SHARED_SECRET" ]; then curl -fsS -H "X-Gateway-Trust: $BRIDGE_SHARED_SECRET" http://localhost:8080/health; else curl -fsS http://localhost:8080/health; fi'
 
 ENTRYPOINT ["java", \
   "-Djava.security.egd=file:/dev/./urandom", \

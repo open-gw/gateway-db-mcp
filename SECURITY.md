@@ -58,7 +58,7 @@ Understanding the security architecture helps scope valid reports:
 - Full SQL injection prevention without a read-only database credential — the validator is explicitly documented as defence-in-depth requiring Layer 1
 
 **Not our responsibility:**
-- Security of the Apigee, Kong, or Azure APIM gateway layer
+- Security of the Apigee, Kong, or Azure APIM gateway layer, once `BRIDGE_SHARED_SECRET` is set and the gateway injects `X-Gateway-Trust`. An unset secret leaves port 8080 open to any caller. See [docs/security/gateway-trust-boundary.md](docs/security/gateway-trust-boundary.md).
 - Security of the database server itself
 - Operator failure to provision a read-only database credential (this is documented as mandatory)
 - Operator choice to relax `db.sslMode` / `DB_SSL_MODE` for lab or private-CA environments

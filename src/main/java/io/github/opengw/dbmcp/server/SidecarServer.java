@@ -20,6 +20,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.sql.Connection;
 import java.util.HashMap;
 import java.util.Map;
@@ -38,6 +39,8 @@ import java.util.logging.Logger;
 public final class SidecarServer {
 
     private static final Logger LOGGER = Logger.getLogger(SidecarServer.class.getName());
+    /** Gateway-injected header. Not the caller's OAuth bearer token. */
+    static final String TRUST_HEADER = "X-Gateway-Trust";
 
     static {
         // JDK HttpServer flushes response headers before the body write
@@ -53,6 +56,8 @@ public final class SidecarServer {
     private final java.util.concurrent.atomic.AtomicReference<DataSource> dataSource;
     private final int port;
     private final int threads;
+    /** Null when unset: the listener does not authenticate. Deployment must set it. */
+    private final String sharedSecret;
 
     private HttpServer httpServer;
     private ExecutorService executor;
@@ -63,17 +68,30 @@ public final class SidecarServer {
      * while the database is still coming up.
      */
     public SidecarServer(CalloutConfig config, int port, int threads) {
-        this(config, (DataSource) null, port, threads);
+        this(config, (DataSource) null, port, threads, null);
     }
 
     /**
      * Injectable constructor for tests (e.g. in-memory H2 DataSource).
+     * No trust secret: the listener accepts any caller.
      */
     public SidecarServer(CalloutConfig config, DataSource dataSource, int port, int threads) {
+        this(config, dataSource, port, threads, null);
+    }
+
+    /**
+     * @param sharedSecret value of {@code BRIDGE_SHARED_SECRET}. Blank means the
+     *                     listener does not authenticate. When set, every request
+     *                     must carry {@value #TRUST_HEADER}.
+     */
+    public SidecarServer(CalloutConfig config, DataSource dataSource, int port, int threads,
+                         String sharedSecret) {
         this.config = config;
         this.dataSource = new java.util.concurrent.atomic.AtomicReference<>(dataSource);
         this.port = port;
         this.threads = threads;
+        this.sharedSecret = (sharedSecret == null || sharedSecret.isBlank())
+                ? null : sharedSecret;
     }
 
     /** Attach the live pool after successful startup retry. */
@@ -124,7 +142,8 @@ public final class SidecarServer {
         }
 
         // HTTP first — /health returns 503 until the pool attaches.
-        SidecarServer server = new SidecarServer(config, port, threads);
+        String trustSecret = envOr("BRIDGE_SHARED_SECRET", "");
+        SidecarServer server = new SidecarServer(config, null, port, threads, trustSecret);
         try {
             server.start();
         } catch (IOException e) {
@@ -202,6 +221,13 @@ public final class SidecarServer {
                 + " — db.type=" + config.dbType
                 + " database=" + config.database
                 + " allowedTables=" + allow);
+        if (sharedSecret == null) {
+            LOGGER.warning("[gateway-db-mcp] BRIDGE_SHARED_SECRET is unset. "
+                    + "Any caller who can reach this port bypasses the gateway.");
+        } else {
+            LOGGER.info("[gateway-db-mcp] " + TRUST_HEADER
+                    + " is required on every request.");
+        }
     }
 
     public synchronized void stop() {
@@ -235,6 +261,12 @@ public final class SidecarServer {
         if (path == null || path.isBlank()) path = "/";
 
         try {
+            if (!trusted(exchange)) {
+                writeError(exchange, 401, "UNAUTHORIZED",
+                        "Gateway trust secret is required");
+                return;
+            }
+
             if ("GET".equals(method) && isHealth(path)) {
                 writeHealth(exchange);
                 return;
@@ -290,6 +322,27 @@ public final class SidecarServer {
             LOGGER.warning("[gateway-db-mcp] Health check failed: " + e.getMessage());
         }
         writeJson(exchange, 503, "{\"status\":\"unavailable\"}");
+    }
+
+    private boolean trusted(HttpExchange exchange) {
+        if (sharedSecret == null) {
+            return true;
+        }
+        String presented = exchange.getRequestHeaders().getFirst(TRUST_HEADER);
+        if (presented == null) {
+            presented = "";
+        }
+        return MessageDigest.isEqual(
+                sha256(sharedSecret.getBytes(StandardCharsets.UTF_8)),
+                sha256(presented.getBytes(StandardCharsets.UTF_8)));
+    }
+
+    private static byte[] sha256(byte[] input) {
+        try {
+            return MessageDigest.getInstance("SHA-256").digest(input);
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is required", e);
+        }
     }
 
     private static boolean isHealth(String path) {
