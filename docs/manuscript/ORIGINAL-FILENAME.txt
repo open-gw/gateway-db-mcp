@@ -1,0 +1,10 @@
+Original author filename (as provided):
+GatewayDB-MCP — SoftwareX OSP, revised draft.pdf
+
+Stable repo copy:
+docs/manuscript/GatewayDB-MCP-SoftwareX-OSP-revised-draft.pdf
+
+Source located at (sibling tree, separate clone of open-gw/gateway-db-mcp):
+/Users/rinudhanaraj/m3pro/workspace/gateway-db-mcp/docs/manuscript/
+Also present in Downloads:
+/Users/rinudhanaraj/Downloads/GatewayDB-MCP — SoftwareX OSP, revised draft.pdf
