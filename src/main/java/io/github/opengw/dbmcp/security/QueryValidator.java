@@ -6,9 +6,15 @@ import java.util.regex.Pattern;
  * Heuristic SQL security validator.
  *
  * <p><strong>Important:</strong> This is a defence-in-depth layer, not a standalone
- * security guarantee. The validator blocked 41/47 (87%) OWASP SQLi payloads in testing.
- * The remaining 13% are stopped by Layer 1 (read-only database credential).
- * You MUST provision a read-only database user regardless of this validator.
+ * security guarantee. In the OWASP SQLi regression corpus (47 parsed payloads), Layer 4
+ * blocks 46; the single residual observed pass is {@code SELECT LOAD_FILE}, which these
+ * heuristics do not reject (valid {@code SELECT} syntax). That statement is contained in
+ * reference deployments by the database engine's {@code secure_file_priv} setting and by
+ * the absence of {@code FILE} privilege on the read-only credential — not by Layer 4
+ * blocking it. You MUST provision a read-only database user regardless of this validator.
+ *
+ * <p>Syntax variants that may still pass Layer 4 are mitigated by Layer 1 (read-only
+ * credential) and engine hardening:
  *
  * <p>Known bypass vectors (mitigated by Layer 1):
  * <ul>
