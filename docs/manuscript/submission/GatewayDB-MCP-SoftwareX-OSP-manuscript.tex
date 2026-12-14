@@ -57,7 +57,7 @@ The bridge exposes five REST endpoints (Table 2). The \texttt{/openapi} endpoint
 Against the three-table allowlist used throughout this article the generated manifest contains eight tools: \texttt{list\_tables}, \texttt{run\_query}, and per-table \texttt{describe} and \texttt{get\_rows} tools.
 
 \subsubsection{Layered security model}
-\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{../figures/Fig2-v3.png}\caption{Five-layer security model.}\label{fig:2}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{../figures/Fig2-v4.png}\caption{Five-layer security model.}\label{fig:2}\end{figure*}
 Security is enforced through five independent layers (Fig. 2). The numbering below is identical to the repository's security model table, and the two are maintained together.
 
 \textbf{Layer 1, mandatory floor.} A read-only database credential provisioned at the database server prevents all write operations and DDL execution regardless of the state of any other layer. It cannot be bypassed by failures at Layers 2 to 5.

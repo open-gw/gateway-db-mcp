@@ -16,4 +16,4 @@ Supporting:
 Template provenance: `../templates/TEMPLATE-SOURCE.md`.
 
 **Content source of truth:** `../GatewayDB-MCP-SoftwareX-OSP-v2.md` (markdown), **not** the PDF.
-Figures: Task F redraws in `../figures/` (Fig1–3 at ~600 dpi; Fig3 includes layout fix a40caf2).
+Figures: Task F redraws in `../figures/` (Fig2–Fig3 at 1000 dpi; Fig1 as scripted).

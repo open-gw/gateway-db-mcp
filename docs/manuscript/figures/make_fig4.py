@@ -29,7 +29,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 CSV_PATH = ROOT / "results" / "metrics" / "latency-full.csv"
 OUT = Path(__file__).resolve().parent / "Fig3_governance_overhead.png"
-DPI = 600
+# Camera-ready rule shared with Fig. 2: real PNG at ≥1000 dpi and ≥7480 px wide.
+DPI = 1000
 
 OPS = ("list_tables", "describe_schema", "get_rows", "run_query")
 OP_LABELS = {
@@ -103,8 +104,9 @@ def main() -> None:
         kong_p95.append(float(np.mean(k95)))
         apisix_p95.append(float(np.mean(a95)))
 
+    # Wide enough that bbox-tight export stays ≥7480 px at 1000 dpi.
     fig, (ax0, ax1) = plt.subplots(
-        1, 2, figsize=(12.6, 5.0), dpi=DPI, gridspec_kw={"wspace": 0.30}
+        1, 2, figsize=(13.2, 5.4), dpi=DPI, gridspec_kw={"wspace": 0.30}
     )
     x = np.arange(len(OPS))
     w = 0.18
@@ -141,36 +143,32 @@ def main() -> None:
     ax0.set_xticks(x)
     ax0.set_xticklabels([OP_LABELS[op] for op in OPS], fontsize=7.5)
     ax0.set_ylabel("Incremental latency (ms)")
-    # Bars peak ~0.26 ms; keep headroom for value labels only (legend sits above).
-    ax0.set_ylim(0, 0.30)
-    # Keep the panel title inside the axes (empty band above the ~0.26 bars)
-    # so the above-axes stack is only legend → annotation.
+    # Bars peak ~0.26 ms. Keep 0.30 as a labeled tick with headroom above it so
+    # the title (outside the axes) never shares the tick's baseline.
+    ax0.set_ylim(0, 0.33)
+    ax0.set_yticks([0.00, 0.10, 0.20, 0.30])
+    # Stack above axes: title, then legend — both outside the data area.
     ax0.set_title(
         "(a) Per-request cost at single-user concurrency, p50",
         loc="left",
         fontsize=10,
-        y=0.98,
-        pad=0,
+        pad=40,
     )
-    leg = ax0.legend(
+    ax0.legend(
         ncol=4,
         fontsize=6.5,
         frameon=False,
         loc="lower center",
-        bbox_to_anchor=(0.5, 1.20),
+        bbox_to_anchor=(0.5, 1.02),
         columnspacing=0.9,
         handlelength=1.4,
         handletextpad=0.4,
         borderaxespad=0.0,
     )
-    # Place the note just below the legend bbox (renderer needed for the box).
-    fig.canvas.draw()
-    leg_box = leg.get_window_extent(fig.canvas.get_renderer()).transformed(
-        ax0.transAxes.inverted()
-    )
+    # Orange note under the x-axis — clear of the legend and the 0.30 tick.
     ax0.text(
         0.5,
-        leg_box.y0 - 0.015,
+        -0.22,
         "Δ policy near-constant across a 3× baseline range; gateways agree within 0.02 ms",
         transform=ax0.transAxes,
         ha="center",
@@ -226,10 +224,26 @@ def main() -> None:
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.76, bottom=0.18, wspace=0.28)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.84, bottom=0.20, wspace=0.28)
     fig.savefig(OUT, dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"wrote {OUT.relative_to(ROOT)} at {DPI} dpi")
+
+    try:
+        from PIL import Image
+
+        im = Image.open(OUT)
+        w_px, h_px = im.size
+        dpi_info = im.info.get("dpi", (DPI, DPI))
+        print(
+            f"wrote {OUT.relative_to(ROOT)} at {DPI} dpi  "
+            f"pixels={w_px}x{h_px}  dpi_meta={dpi_info}  format={im.format}"
+        )
+        if im.format != "PNG":
+            raise SystemExit(f"expected PNG, got {im.format}")
+        if w_px < 7480:
+            raise SystemExit(f"PNG width {w_px} < 7480 — widen figsize or raise DPI")
+    except ImportError:
+        print(f"wrote {OUT.relative_to(ROOT)} at {DPI} dpi")
     print(
         f"panel (b) VU=50 mean Δ policy p50: Kong={kong_p50[-1]:.6f} "
         f"APISIX={apisix_p50[-1]:.6f} ratio={kong_p50[-1]/apisix_p50[-1]:.6f} "

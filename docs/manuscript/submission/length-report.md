@@ -19,7 +19,7 @@ Total words in source `GatewayDB-MCP-SoftwareX-OSP-v2.md`: **5434**.
 
 ## Notes
 - Content source of truth: `GatewayDB-MCP-SoftwareX-OSP-v2.md` (markdown), not the PDF.
-- Figures: Task F redraws from `docs/manuscript/figures/` (~600 dpi), including Fig3 fix a40caf2.
+- Figures: Task F redraws from `docs/manuscript/figures/` (Fig2–Fig3 at 1000 dpi; Fig1 as scripted).
 - Guide for Authors live fetch returned HTTPS 403; template used is Version 6 (March 2026) — see `docs/manuscript/templates/TEMPLATE-SOURCE.md`.
 
 ## Strip / note log
