@@ -11,8 +11,8 @@
     it is **not** a distinct “August 2026 template”.
 - LaTeX companion (local): `softwarex-osp-template.tex` (elsarticle; Copyright 2026 Elsevier Ltd)
 
-## Guide for Authors fetch (2026-12-13)
-Attempted URLs (HTTPS via environment proxy returned **403 Forbidden** to this agent):
+## Guide for Authors fetch (2026-12-13, W5 re-run from v2 md)
+Attempted URLs (HTTPS returned **403 Forbidden** to this agent):
 - https://www.elsevier.com/journals/softwarex/2352-7110/guide-for-authors
 - https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors
 
@@ -25,7 +25,9 @@ the Version 6 template body itself:
   Illustrative examples; Impact; Conclusions (+ metadata table)
 
 ## Submission manuscript format
-Because PDF body edits are not clean inside the author PDF, the upload manuscript is
-produced as Word (from the Version 6 template structure) plus a LaTeX working copy.
-Source of truth for content: W4-cleaned `osp-revised-draft.extracted.md` + W1 Table 3
-+ `docs/manuscript/figures/` + `docs/manuscript/references.md`.
+The upload manuscript is produced as Word (Version 6 structure) plus a LaTeX working
+copy and cleaned Markdown. **Content source of truth:** 
+`docs/manuscript/GatewayDB-MCP-SoftwareX-OSP-v2.md` (ASCII copy of author package
+`GatewayDB-MCP — SoftwareX OSP-v2.md`). The revised-draft PDF is retained for
+history but is **not** the W5 conversion source on this re-run.
+Figures: Task F redraws in `docs/manuscript/figures/` (~600 dpi).

@@ -58,8 +58,10 @@ structure (Motivation and significance; Software description; Illustrative
 examples; Impact; Conclusions; metadata Table 1). Live re-fetch of the Guide for
 Authors was blocked in the build environment (HTTPS 403); the author should
 confirm on Elsevier's Guide for Authors that Version 6 remains current before
-upload. Length versus the 4,000-word OSP limit is reported in
-`docs/manuscript/submission/length-report.md` (over limit; not cut in this pass).
+upload. Content for this conversion was taken from the author markdown
+`GatewayDB-MCP-SoftwareX-OSP-v2.md` (not the PDF). Length versus the 4,000-word
+OSP limit is reported in `docs/manuscript/submission/length-report.md` (over
+limit; not cut in this pass).
 
 Thank you for considering this resubmission.
 

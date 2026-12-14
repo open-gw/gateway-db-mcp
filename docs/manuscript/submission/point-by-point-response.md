@@ -4,6 +4,8 @@ Manuscript: GatewayDB-MCP (SoftwareX OSP resubmission)
 Software version discussed: **v1.5.0**  
 Archive: version DOI **10.5281/zenodo.25161940** (primary); concept DOI **10.5281/zenodo.20174425** (secondary)
 
+Manuscript conversion source: `docs/manuscript/GatewayDB-MCP-SoftwareX-OSP-v2.md` (markdown; not the PDF). Figures: Task F redraws at ~600 dpi.
+
 Substitutions relative to the first-submission package: security figures are
 **46 of 47** (not 41 of 47); the **trust boundary** (shared-secret refusal of
 direct bridge callers) and the **audit boundary** (tool-level denials invisible
