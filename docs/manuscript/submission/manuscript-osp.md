@@ -93,7 +93,7 @@ Against the three-table allowlist used throughout this article the generated man
 
 #### 2.2.2 Layered security model
 
-[FIGURE 2 — docs/manuscript/figures/Fig2_security_model.png, 600 dpi]
+[FIGURE 2 — docs/manuscript/figures/Fig2-v3.png, 1000 dpi]
 
 *Fig. 2. Five-layer security model.*
 
