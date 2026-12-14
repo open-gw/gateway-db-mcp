@@ -20,6 +20,9 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -138,18 +141,43 @@ def main() -> None:
     ax0.set_xticks(x)
     ax0.set_xticklabels([OP_LABELS[op] for op in OPS], fontsize=7.5)
     ax0.set_ylabel("Incremental latency (ms)")
-    ax0.set_ylim(0, 0.42)
-    ax0.set_title("(a) Per-request cost at single-user concurrency, p50", loc="left", fontsize=10)
-    ax0.legend(ncol=2, fontsize=7, frameon=False, loc="upper right")
+    # Bars peak ~0.26 ms; keep headroom for value labels only (legend sits above).
+    ax0.set_ylim(0, 0.30)
+    # Keep the panel title inside the axes (empty band above the ~0.26 bars)
+    # so the above-axes stack is only legend → annotation.
+    ax0.set_title(
+        "(a) Per-request cost at single-user concurrency, p50",
+        loc="left",
+        fontsize=10,
+        y=0.98,
+        pad=0,
+    )
+    leg = ax0.legend(
+        ncol=4,
+        fontsize=6.5,
+        frameon=False,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.20),
+        columnspacing=0.9,
+        handlelength=1.4,
+        handletextpad=0.4,
+        borderaxespad=0.0,
+    )
+    # Place the note just below the legend bbox (renderer needed for the box).
+    fig.canvas.draw()
+    leg_box = leg.get_window_extent(fig.canvas.get_renderer()).transformed(
+        ax0.transAxes.inverted()
+    )
     ax0.text(
-        0.02,
-        0.98,
+        0.5,
+        leg_box.y0 - 0.015,
         "Δ policy near-constant across a 3× baseline range; gateways agree within 0.02 ms",
         transform=ax0.transAxes,
-        ha="left",
+        ha="center",
         va="top",
-        fontsize=7,
+        fontsize=6.5,
         color="#d94801",
+        clip_on=False,
     )
     ax0.spines["top"].set_visible(False)
     ax0.spines["right"].set_visible(False)
@@ -198,10 +226,15 @@ def main() -> None:
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.90, bottom=0.18, wspace=0.28)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.76, bottom=0.18, wspace=0.28)
     fig.savefig(OUT, dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"wrote {OUT.relative_to(ROOT)} at {DPI} dpi")
+    print(
+        f"panel (b) VU=50 mean Δ policy p50: Kong={kong_p50[-1]:.6f} "
+        f"APISIX={apisix_p50[-1]:.6f} ratio={kong_p50[-1]/apisix_p50[-1]:.6f} "
+        f"annotated={kong_p50[-1]/apisix_p50[-1]:.1f}×"
+    )
 
 
 if __name__ == "__main__":
