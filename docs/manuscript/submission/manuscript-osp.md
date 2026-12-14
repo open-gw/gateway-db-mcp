@@ -4,7 +4,7 @@
 
 - Template: SoftwareX article template Version 6 (March 2026); see `docs/manuscript/templates/TEMPLATE-SOURCE.md`
 - Content source of truth: `docs/manuscript/GatewayDB-MCP-SoftwareX-OSP-v2.md` (not the PDF)
-- Figures: Task F redraws in `docs/manuscript/figures/` at ~600 dpi (Fig3 includes a40caf2 layout fix)
+- Figures: Task F redraws in `docs/manuscript/figures/` (Fig2–Fig3 at 1000 dpi; Fig1 as scripted)
 - Version DOI (primary): 10.5281/zenodo.25161940 · Concept DOI: 10.5281/zenodo.20174425 · Tag: v1.5.0
 
 ---
@@ -93,7 +93,7 @@ Against the three-table allowlist used throughout this article the generated man
 
 #### 2.2.2 Layered security model
 
-[FIGURE 2 — docs/manuscript/figures/Fig2-v3.png, 1000 dpi]
+[FIGURE 2 — docs/manuscript/figures/Fig2-v4.png, 1000 dpi]
 
 *Fig. 2. Five-layer security model.*
 
@@ -271,7 +271,7 @@ Whether that is practical turns on what delegation costs. Measured on a single-h
 
 The policy cost is near-constant across a threefold range of baseline latencies, and the two gateways agree within 0.02 ms at single-user concurrency. Under load they do not: at ten and fifty virtual users the two diverge by factors of 3.4 and 4.1 respectively. That divergence is an upper bound on the implementation difference rather than a measurement of it, because a gateway consuming more CPU per request is penalised more than proportionally on a saturated single host. Separating policy execution from resource contention would require the gateway on separate hardware, which this evaluation did not have.
 
-[FIGURE 3 — docs/manuscript/figures/Fig3_governance_overhead.png, 600 dpi]
+[FIGURE 3 — docs/manuscript/figures/Fig3_governance_overhead.png, 1000 dpi]
 
 *Fig. 3. Governance overhead. (a) Per-request cost at single-user concurrency, p50, decomposed into the proxy hop and policy execution for each gateway. (b) Policy cost at p50 and p95 against concurrency, log scale: the gateways converge within 0.02 ms at one virtual user and diverge by a factor of 4.1 at fifty.*
 

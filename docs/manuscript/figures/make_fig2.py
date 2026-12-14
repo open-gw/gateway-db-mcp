@@ -27,9 +27,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[3]
-# New filename so the prior Fig2_security_model.png bytes cannot be confused.
-OUT = Path(__file__).resolve().parent / "Fig2-v3.png"
-# Camera-ready rule shared with Fig. 1 v3 target: ≥1000 dpi and ≥7480 px wide.
+# v4: drop L1→(c) callout arrow; match L1 tag size; strengthen panel (c) last line.
+OUT = Path(__file__).resolve().parent / "Fig2-v4.png"
+# Camera-ready rule: real PNG at ≥1000 dpi and ≥7480 px wide (not JPEG).
 DPI = 1000
 
 
@@ -149,16 +149,14 @@ def main() -> None:
         "maxRows + queryTimeout     Bounds dumps, long queries, pool use",
         h=0.48,
     )
-    # Slightly smaller tag font so "L1 / Floor" clears the red cell edges
     layer_bar(
         ax,
         4.18,
-        "L1\nFloor",
+        "L1 /\nFloor",
         "#922b21",
         "Database server",
         "read-only credential (no FILE)     Blocks writes/DDL; contains LOAD_FILE → NULL",
         h=0.48,
-        tag_fs=4.6,
     )
 
     # Outcomes — lengthened so residual + L1 note sit inside the border
@@ -317,12 +315,13 @@ def main() -> None:
         0.42,
         "(Layer 1 FILE absence alone is sufficient)",
         ha="center",
-        fontsize=5.4,
-        color="#6c757d",
+        fontsize=6.2,
+        fontweight="bold",
+        color="#343a40",
     )
 
-    # Visual callout from L1 bar down toward panel (c)
-    arrow(ax, (6.32, 4.18), (8.50, 3.40), color="#922b21", lw=1.0, ms=9)
+    # No L1→(c) callout arrow: Outcome already says "see panel c"; a diagonal
+    # tip into empty top-left of (c) was worse than relying on that note.
 
     fig.savefig(OUT, dpi=DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
