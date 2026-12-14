@@ -1,0 +1,235 @@
+{
+  "captured_at": "2026-12-14T02:50:11Z",
+  "fastmcp_version": "2.14.7",
+  "method": "fastmcp.Client + StreamableHttpTransport tools/list",
+  "note": "Canonical tools array only (sorted by name). Gateway paths used Keycloak client_credentials token for mcp-agent.",
+  "path": "kong",
+  "mcp_url": "http://kong:8000/mcp",
+  "tool_count": 8,
+  "tools": [
+    {
+      "name": "describe_customers_schema",
+      "title": null,
+      "description": "Describe schema of table: customers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_orders_schema",
+      "title": null,
+      "description": "Describe schema of table: orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "describe_products_schema",
+      "title": null,
+      "description": "Describe schema of table: products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_customers_rows",
+      "title": null,
+      "description": "Retrieve rows from table: customers",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_orders_rows",
+      "title": null,
+      "description": "Retrieve rows from table: orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "get_products_rows",
+      "title": null,
+      "description": "Retrieve rows from table: products",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "type": "integer",
+            "description": "Max rows (capped at 500)"
+          },
+          "offset": {
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Pagination offset"
+          },
+          "orderBy": {
+            "type": "string",
+            "description": "Column to order by"
+          },
+          "dir": {
+            "type": "string",
+            "description": "asc or desc"
+          }
+        },
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "list_tables",
+      "title": null,
+      "description": "List all accessible tables in database: testdb",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    },
+    {
+      "name": "run_query",
+      "title": null,
+      "description": "Execute a parameterized SELECT statement",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": "Parameterized SELECT statement. Only SELECT is accepted; DDL and write statements are rejected."
+          },
+          "params": {
+            "type": "array",
+            "items": {},
+            "description": "Optional positional bind parameters substituted for ? placeholders in order."
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "outputSchema": null,
+      "icons": null,
+      "annotations": null,
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      },
+      "execution": null
+    }
+  ]
+}
