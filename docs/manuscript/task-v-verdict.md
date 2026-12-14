@@ -67,4 +67,4 @@ QueryValidator, corpus, or harness (except throwaway MySQL for V2).
 | V3 | `v3-manifest-comparison` | https://github.com/open-gw/gateway-db-mcp/pull/63 |
 | V4 | `v4-fastmcp-placement` | https://github.com/open-gw/gateway-db-mcp/pull/64 |
 | V5 | `v5-measurement-environment` | https://github.com/open-gw/gateway-db-mcp/pull/65 |
-| V6 | `v6-table5-sourcing` | (this PR) |
+| V6 | `v6-table5-sourcing` | https://github.com/open-gw/gateway-db-mcp/pull/66 |
