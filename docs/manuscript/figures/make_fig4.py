@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Governance overhead figure from results/metrics/latency-full.csv.
+"""Figure 3: governance overhead from results/metrics/latency-full.csv.
 
-Historical name: Fig4_governance_overhead.png. Manuscript Figure 3 is this
-chart renumbered. Does not invent measurements.
+Output filename: Fig3_governance_overhead.png (historical Fig4 renumbered).
+Script kept as make_fig4.py so generation stays reproducible from prior
+docs; values are computed from the CSV — never hand-painted.
+
+Panel (a): per-request cost VU=1 p50, proxy hop vs policy per gateway
+(Kong and APISIX shown separately — not a merged proxy range).
+Panel (b): policy cost p50/p95 vs concurrency, log scale.
+
+Manuscript cross-check (VU=1 proxy hop ranges from the CSV):
+  Kong   0.15–0.18 ms
+  APISIX 0.16–0.22 ms
 
     python3 docs/manuscript/figures/make_fig4.py
 """
