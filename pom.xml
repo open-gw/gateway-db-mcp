@@ -33,7 +33,7 @@
   <properties>
     <maven.compiler.release>11</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <hikari.version>5.0.1</hikari.version>
+    <hikari.version>7.0.2</hikari.version>
     <jackson.version>2.15.2</jackson.version>
     <mysql.version>8.0.33</mysql.version>
     <mariadb.version>3.3.3</mariadb.version>
