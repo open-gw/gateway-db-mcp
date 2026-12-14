@@ -151,7 +151,12 @@ had been wrong.
 (2026-11-29) was also fetched. Its README still contains the same
 `DB_MCP_OIDC_ISSUER`, `DB_MCP_OIDC_AUDIENCE`, `DB_MCP_API_SCOPES`,
 `max_rows`, `query_timeout`, and `DB_MCP_AUDIT_LOG` sentences quoted
-from the v1.15.1 tag. Quotations below are from the tag.
+from the v1.15.1 tag. Quotations below are from the tag. V6
+(2026-12-14) re-fetched the v1.15.1 README: no match for rate limit /
+throttle / requests-per-unit language. `max_rows` and `query_timeout`
+are row and statement caps in the `limits` column, not request rate
+limiting. A manuscript Table 5 "Rate limiting" cell that lists those
+keys for FreePeak is wrong; use "not established".
 
 #### Maturity
 
@@ -515,6 +520,10 @@ database access via MCP with a policy layer.
 (https://github.com/tvtdev94/dbread/releases/tag/v0.7.3). That tag is
 behind the inspected commit. PyPI project dbread reported version
 0.10.0 on the same date (https://pypi.org/pypi/dbread/json).
+V6 (2026-12-14) re-read the same commit README: `rate_limit_per_min`
+is documented (example 60) as Layer 2 with `statement_timeout_s`. A
+manuscript Table 5 "Rate limiting" cell of "Not established" for
+dbread is wrong relative to this file's `limits` quotations.
 
 #### Maturity
 
@@ -835,7 +844,16 @@ overhead measurement.
 
 ## Systems assessed and not given a row
 
-None. Each assessed system met the inclusion test and has a row.
+- **CentralMind/Gateway** (https://github.com/centralmind/gateway): Named in manuscript §1.2 as compared in Table 5, but this sources.yaml
+matrix has never carried CentralMind cells. V6 (2026-12-14) confirmed
+the public README at commit 82eaeff describes an MCP/OpenAPI database
+gateway with API keys, OAuth, OTel, and RLS plugins; that is not a
+sourced cell set. Either add a fully quoted column in a follow-up or
+remove the §1.2 claim that CentralMind is compared in Table 5.
+- **PostgREST** (https://github.com/PostgREST/postgrest): Manuscript Table 5 includes a PostgREST column, but this sources.yaml
+matrix does not. References list PostgREST; V6 does not invent cells.
+Author must either source a PostgREST column here or drop it from
+Table 5 / the §1.2 "compared in Table 5" list.
 
 ## Overhead literature checked on the inspection date
 
@@ -1001,3 +1019,26 @@ Value now: Included. Policy layer with allowlists, masks, row caps, and a JSONL 
 Prior characterisation: Not in the matrix. A same-name repository, assessed separately from narekmalk/safedb-mcp.
 
 Value now: Included. PostgreSQL MCP server with a four-layer SQL policy and security modes. Query audit log is listed under a paid Pro section. Caller authentication was not established.
+
+### FreePeak rate limiting (manuscript Table 5)
+
+Prior characterisation: Manuscript Table 5 Rate limiting cell listed max_rows and query_timeout.
+
+Value now: V6 re-fetch of FreePeak v1.15.1 README found no rate-limit language.
+max_rows and query_timeout stay in the limits column. Manuscript Rate
+limiting for FreePeak must be "not established" (author edit).
+
+### dbread rate limiting (manuscript Table 5)
+
+Prior characterisation: Manuscript Table 5 Rate limiting cell said Not established.
+
+Value now: V6 re-read of dbread 0.10.0 commit documents rate_limit_per_min (Layer 2).
+Manuscript Rate limiting for dbread must cite that key (author edit).
+
+### CentralMind / PostgREST vs Table 5
+
+Prior characterisation: §1.2 said CentralMind and PostgREST are compared in Table 5.
+
+Value now: sources.yaml omits both from the generated matrix (include false).
+Manuscript Table 5 has PostgREST but no CentralMind column. Author
+must add sourced columns or remove the §1.2 / Table 5 claims.
