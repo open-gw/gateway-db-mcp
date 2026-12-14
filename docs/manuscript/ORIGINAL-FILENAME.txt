@@ -1,10 +1,12 @@
-Original author filename (as provided):
-GatewayDB-MCP — SoftwareX OSP, revised draft.pdf
+Original author filename (Unicode em dash / space):
+GatewayDB-MCP — SoftwareX OSP-v2.md
 
-Stable repo copy:
+Stable repo copy (ASCII):
+docs/manuscript/GatewayDB-MCP-SoftwareX-OSP-v2.md
+
+Source path (author package):
+/Users/rinudhanaraj/Downloads/EB1A/GatewayDB-MCP/Rewrite-09032026-GatewayDB-MCP-EmpiricalData/SoftwareX - GatewayDB-MCP-EmpiricalData/GatewayDB-MCP — SoftwareX OSP-v2.md
+
+Prior PDF (superseded as content source of truth for W5 conversion):
 docs/manuscript/GatewayDB-MCP-SoftwareX-OSP-revised-draft.pdf
-
-Source located at (sibling tree, separate clone of open-gw/gateway-db-mcp):
-/Users/rinudhanaraj/m3pro/workspace/gateway-db-mcp/docs/manuscript/
-Also present in Downloads:
-/Users/rinudhanaraj/Downloads/GatewayDB-MCP — SoftwareX OSP, revised draft.pdf
+Original PDF title: GatewayDB-MCP — SoftwareX OSP, revised draft.pdf
