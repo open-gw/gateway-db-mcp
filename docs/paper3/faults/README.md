@@ -3,6 +3,7 @@
 Evidence consolidation only. No new faults; no SoftX manuscript body edits; no QueryValidator / corpus / harness logic changes in this task.
 
 Files: `W1-response-write-stall.md` … `W8-figure-never-produced.md`, plus `W8-bisection.log`.
+Task X adds `derived-figures.md` (script output) and `X3-wall-clock-throughput.md` (artifacts-block item 3; not a W-number).
 
 ## Summary
 
@@ -39,6 +40,7 @@ Components between the system under test and a reported number. “Own-behaviour
 ## Evidence gaps (cross-cutting)
 
 - SoftX **first-submission** full body not stored in this repo; reach for W1–W3/W6 first-submission latency wording uses cover letter / point-by-point / revision contrast.
-- Exact run id underlying RESULTS “~83%” warmup claim not separately cited beyond RESULTS / `75e1102` prose.
+- Exact run id underlying RESULTS “~83%” warmup claim not separately cited beyond RESULTS / `75e1102` prose. **Task X:** figure remains **unverifiable** from committed runs; post-fix warmup-share distribution is a different quantity (`derived-figures.md`).
 - Live SSRN HTML after Dec 2026 revision not re-fetched in this task.
 - W4/W8: no-strip re-score yields 47/47, not 41 — 41 is documentation arithmetic (flagged in W4).
+- Artifacts block says **six** faults; Paper 3 packs **eight** (W1–W8). Overlap is only W1/W2; wall-clock throughput is block item 3 without a W-number (see X3). Derived ranges and the six-vs-eight map: `derived-figures.md`.

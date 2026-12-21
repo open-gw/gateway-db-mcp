@@ -21,3 +21,15 @@
 ## Flag vs task narrative
 
 “Most samples fell inside the phase intended to be discarded” — **established** for the pre-tag / RESULTS narrative (~83%) and for short main windows; on the long citable VU=1 20k run the untagged warmup share is lower (~55%) but still a majority of the *discarded* phase relative to a 30 s warmup. Published SoftX figures computed over contaminated samples: **not established** for the revision Table 6 (post-fix).
+
+## Task X derived figures (committed runs)
+
+Full derivation: [`derived-figures.md`](derived-figures.md). **Do not** treat post-fix warmup share as a substitute for the authored ~83%.
+
+| Derived claim | Observed |
+| --- | --- |
+| Pre-fix ~83% | **Unverifiable** — no pre-phase-tag contaminated percentile series on HEAD; cited `20260901T065042Z-direct-vus10-iter5000` absent. |
+| Post-fix warmup share | `(untagged − phase:main) / untagged` over 324 runs × 4 endpoints (n=1296): min **0.0477**, median **0.4468**, max **1.0000**. |
+| By VU (mean share / run) | VU=1 median 0.4116; VU=10 median 0.4770; VU=50 median 0.4754. |
+| Correct W2 statement | Fault existed in harness; fixed before citable sweep; never reached a published SoftX figure from contaminated series in this tree. |
+| Narrative gap | RESULTS ~83% remains authored; post-fix distribution is a different quantity — gap left for the paper. |
