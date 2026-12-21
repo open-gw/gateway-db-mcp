@@ -1,0 +1,128 @@
+# W8 bisection — parsed-payload Layer 4 counts per release tag
+# Date: 2026-12-21T19:55:12Z
+# Host: Darwin 25.5.0 arm64
+# Method: disposable worktree; compile each tag's QueryValidator; strip [BYPASS-L4] from payload lines before QueryValidator.validate(payload, true)
+# Scorer source: ScoreCorpus.java (this run); not committed to production tree
+# Repo: /Users/rinudhanaraj/m3pro/workspace/open-gw/gateway-db-mcp
+# Note: corpus_BYPASS_payload_lines counts non-comment lines carrying [BYPASS-L4], not comment mentions
+#
+
+===== TAG v1.0.0 =====
+command: git -C <worktree> checkout --detach v1.0.0
+Previous HEAD position was 93d9a65 Add LICENSE.txt alongside LICENSE for SoftwareX submission requirement
+HEAD is now at 1124341 fix: owasp-sqli.txt — correct 6th bypass payload and percent-encoded label
+commit: 11243410fd85197033c12ef7ef019c6f93088364
+corpus_blob: c110c89b716179eb760a5162cf5781b924923280
+QueryValidator_blob: e7805bdab46a62d73d01da6ae0a8b42d014deea9
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 6
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+
+===== TAG v1.0.1 =====
+command: git -C <worktree> checkout --detach v1.0.1
+Previous HEAD position was 1124341 fix: owasp-sqli.txt — correct 6th bypass payload and percent-encoded label
+HEAD is now at 054f4ed chore: add Dependabot config and GitHub setup script
+commit: 054f4ed01c65dc964e69525134bd5f05ccbff89a
+corpus_blob: 074f208c3fef9af8c7606eba672b8aad4e7de10e
+QueryValidator_blob: e7805bdab46a62d73d01da6ae0a8b42d014deea9
+corpus_payload_lines: 45
+corpus_BYPASS_payload_lines: 0
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=45 blocked=45 residual=0 annotations_on_payload_lines=0
+
+===== TAG v1.0.2 =====
+command: git -C <worktree> checkout --detach v1.0.2
+Previous HEAD position was 054f4ed chore: add Dependabot config and GitHub setup script
+HEAD is now at 0b61c60 Update README.md
+commit: 0b61c60808c95ffc8b08f78d57f6efc129d0d10a
+corpus_blob: c110c89b716179eb760a5162cf5781b924923280
+QueryValidator_blob: e7805bdab46a62d73d01da6ae0a8b42d014deea9
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 6
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+
+===== TAG v1.1.0 =====
+command: git -C <worktree> checkout --detach v1.1.0
+Previous HEAD position was 0b61c60 Update README.md
+HEAD is now at b800d48 bench: citable three-arm sweep on main, VU 1/10/50, three repeats
+commit: b800d4818947b08bb49e992d725c2d6e609399ff
+corpus_blob: c110c89b716179eb760a5162cf5781b924923280
+QueryValidator_blob: e7805bdab46a62d73d01da6ae0a8b42d014deea9
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 6
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+
+===== TAG v1.2.0 =====
+command: git -C <worktree> checkout --detach v1.2.0
+Previous HEAD position was b800d48 bench: citable three-arm sweep on main, VU 1/10/50, three repeats
+HEAD is now at 510321f Merge pull request #29 from open-gw/chore/untrack-apigee-jar
+commit: 510321faeb679ed8d5fb1780691f64aa8fbf230d
+corpus_blob: c110c89b716179eb760a5162cf5781b924923280
+QueryValidator_blob: 05cf09607d47ce2069f6af82cfda320ba224a121
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 6
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+
+===== TAG v1.3.0 =====
+command: git -C <worktree> checkout --detach v1.3.0
+Previous HEAD position was 510321f Merge pull request #29 from open-gw/chore/untrack-apigee-jar
+HEAD is now at e28d2a0 bench: two-gateway citable sweep, VU 1/10/50, three repeats
+commit: e28d2a036f01067bc5d61466a90872ea391d29c5
+corpus_blob: c110c89b716179eb760a5162cf5781b924923280
+QueryValidator_blob: 05cf09607d47ce2069f6af82cfda320ba224a121
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 6
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+
+===== TAG v1.4.0 =====
+command: git -C <worktree> checkout --detach v1.4.0
+Previous HEAD position was e28d2a0 bench: two-gateway citable sweep, VU 1/10/50, three repeats
+HEAD is now at de2e2d2 bench: v1.4.0 citable sweep, seven arms, two protocols
+commit: de2e2d28149d2c14d048eb45ee51f3cf3f68333b
+corpus_blob: c110c89b716179eb760a5162cf5781b924923280
+QueryValidator_blob: 05cf09607d47ce2069f6af82cfda320ba224a121
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 6
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+
+===== TAG v1.5.0 =====
+command: git -C <worktree> checkout --detach v1.5.0
+Previous HEAD position was de2e2d2 bench: v1.4.0 citable sweep, seven arms, two protocols
+HEAD is now at d29fd0d chore(release): prepare v1.5.0
+commit: d29fd0d097823e464595fccd11696b8d5f797b52
+corpus_blob: 124f071b4561c084503f49d99c424ec4d0233553
+QueryValidator_blob: 13451442fc1fd15355813ffa6604cd4db5c80174
+corpus_payload_lines: 47
+corpus_BYPASS_payload_lines: 1
+command: javac io/.../QueryValidator.java && javac ScoreCorpus.java && java ScoreCorpus owasp-sqli.txt
+total=47 blocked=46 residual=1 annotations_on_payload_lines=1
+
+===== SUMMARY (tag -> figure) =====
+v1.0.0: total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+v1.0.1: total=45 blocked=45 residual=0 annotations_on_payload_lines=0
+v1.0.2: total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+v1.1.0: total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+v1.2.0: total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+v1.3.0: total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+v1.4.0: total=47 blocked=46 residual=1 annotations_on_payload_lines=6
+v1.5.0: total=47 blocked=46 residual=1 annotations_on_payload_lines=1
+
+===== CROSS-CHECK vs committed results/security/validator-version-history.csv =====
+version,blocked,residual,corpus revision
+v1.0.0,46,1,c110c89b716179eb760a5162cf5781b924923280
+v1.0.1,45,0,074f208c3fef9af8c7606eba672b8aad4e7de10e
+v1.0.2,46,1,c110c89b716179eb760a5162cf5781b924923280
+v1.1.0,46,1,c110c89b716179eb760a5162cf5781b924923280
+v1.2.0,46,1,c110c89b716179eb760a5162cf5781b924923280
+v1.3.0,46,1,c110c89b716179eb760a5162cf5781b924923280
+v1.4.0,46,1,c110c89b716179eb760a5162cf5781b924923280
+
+===== NARRATIVE CHECK =====
+Published 41 of 47 = 47 minus six expectation annotations; no tag above yields blocked=41.
+Only QueryValidator change in v1.0.0..v1.4.0 range is comment/Javadoc (blob e7805bd -> 05cf096 at v1.2.0).
