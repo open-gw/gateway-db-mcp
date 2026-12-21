@@ -23,3 +23,15 @@ Larger-body endpoints on the same runs were not at the floor (get_rows / run_que
 ## Flag vs task narrative
 
 Task text says the floor appeared “only on small response bodies” — **observed** and consistent with the three acceptance runs above. Claim that a published percentile table carried the floor: **not established** from committed manuscript artifacts in this tree.
+
+## Task X derived figures (committed runs)
+
+Full derivation: [`derived-figures.md`](derived-figures.md) (from `bench/scripts/derive-fault-figures.py`). Narrative in `generate-results-doc.py` / RESULTS was **not** edited to match.
+
+| Derived claim | Observed |
+| --- | --- |
+| Boundary | Last with floor: `20260901T061141Z-gateway-vus10-iter1000` (2026-09-01T06:11:41Z). First without: `20260901T073524Z-direct-vus10-iter5000` (2026-09-01T07:35:24Z). |
+| describe_schema before | Untagged med **43.86 / 44.06 / 45.31 ms** (n=3 floor runs above). |
+| describe_schema after | First three after-boundary untagged med **1.20 / 1.20 / 1.36 ms**; VU≤10 after-boundary distribution median **1.66 ms** (n=238). |
+| Small-body confinement | Floor runs: list_tables + describe_schema ≥ 30 ms; get_rows + run_query stay 1–3 ms. Archive supports the **timing pattern**, not Content-Length causation (headers absent from run JSON). |
+| Narrative ~45→~1.3 | **Consistent** with derived values (unsourced-but-correct). Gap left open for the paper. |
