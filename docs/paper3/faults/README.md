@@ -1,11 +1,19 @@
-# Paper 3 — instrumentation fault evidence (Task W)
+# Paper 3 — instrumentation fault evidence (Tasks W / X / Y)
 
-Evidence consolidation only. No new faults; no SoftX manuscript body edits; no QueryValidator / corpus / harness logic changes in this task.
+Evidence consolidation only. No SoftX manuscript body edits; no QueryValidator /
+corpus / harness logic changes in these tasks.
 
-Files: `W1-response-write-stall.md` … `W8-figure-never-produced.md`, plus `W8-bisection.log`.
-Task X adds `derived-figures.md` (script output) and `X3-wall-clock-throughput.md` (artifacts-block item 3; not a W-number).
+**Settled catalogue (Task Y):** **13** distinct faults under the membership
+criterion in [`INVENTORY.md`](INVENTORY.md) (reconciles RESULTS artifacts
+register A with W1–W8; admits the mitigation finding; collapses A1≡W1 and
+A2≡W2). Figure provenance classes: [`derived-figures.md`](derived-figures.md).
 
-## Summary
+Files: `W1-response-write-stall.md` … `W8-figure-never-produced.md`, plus
+`W8-bisection.log`. Task X adds `derived-figures.md` (script output) and
+`X3-wall-clock-throughput.md` (artifacts-block item 3; not a W-number). Task Y
+extends the derivation script / `derived-figures.md` and adds `INVENTORY.md`.
+
+## Summary (W-register)
 
 | Fault | Detection route | Reader-detectability | Published reach | Correction status |
 | --- | --- | --- | --- | --- |
@@ -43,4 +51,4 @@ Components between the system under test and a reported number. “Own-behaviour
 - Exact run id underlying RESULTS “~83%” warmup claim not separately cited beyond RESULTS / `75e1102` prose. **Task X:** figure remains **unverifiable** from committed runs; post-fix warmup-share distribution is a different quantity (`derived-figures.md`).
 - Live SSRN HTML after Dec 2026 revision not re-fetched in this task.
 - W4/W8: no-strip re-score yields 47/47, not 41 — 41 is documentation arithmetic (flagged in W4).
-- Artifacts block says **six** faults; Paper 3 packs **eight** (W1–W8). Overlap is only W1/W2; wall-clock throughput is block item 3 without a W-number (see X3). Derived ranges and the six-vs-eight map: `derived-figures.md`.
+- Artifacts block says **six** faults (+ mitigation paragraph); Paper 3 packs **eight** (W1–W8). Overlap is only W1/W2. Settled union under membership criterion: **13** — see `INVENTORY.md`. Derived figures and provenance class totals: `derived-figures.md`.
