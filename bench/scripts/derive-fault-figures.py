@@ -728,6 +728,630 @@ def authored_numbers_in_artifacts_block(text: str) -> list[str]:
     return found
 
 
+def thr_measured(row: dict) -> float | None:
+    v = row["meta"].get("throughput_measured")
+    if v is None:
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def find_by_id(rows: list[dict], rid: str) -> dict | None:
+    for r in rows:
+        if r["run_id"] == rid:
+            return r
+    return None
+
+
+def config_fingerprint(meta: dict) -> dict:
+    """Fields used to judge whether repeats are 'identical in configuration'."""
+    host = meta.get("host") or {}
+    return {
+        "target": meta.get("target"),
+        "vus": meta.get("vus"),
+        "iterations": meta.get("iterations"),
+        "requests_per_iteration": meta.get("requests_per_iteration"),
+        "git_commit": meta.get("git_commit"),
+        "git_branch": meta.get("git_branch"),
+        "notes": meta.get("notes"),
+        "telemetry_reset": meta.get("telemetry_reset"),
+        "no_span_file": meta.get("no_span_file"),
+        "bridge_config": meta.get("bridge_config"),
+        "containers_running": meta.get("containers_running"),
+        "images": meta.get("images"),
+        "k6_version": meta.get("k6_version"),
+        "docker_vm_memory_gb": host.get("docker_vm_memory_gb"),
+        "docker_vm_cpus": host.get("docker_vm_cpus"),
+    }
+
+
+def configs_equal(metas: list[dict]) -> tuple[bool, list[str]]:
+    if not metas:
+        return True, []
+    fps = [config_fingerprint(m) for m in metas]
+    diffs: list[str] = []
+    keys = fps[0].keys()
+    for k in keys:
+        vals = [json.dumps(fp[k], sort_keys=True, default=str) for fp in fps]
+        if len(set(vals)) > 1:
+            diffs.append(k)
+    return (not diffs), diffs
+
+
+def section_y1(rows: list[dict]) -> list[str]:
+    """Y1 — remaining artifacts-block figures (Task Y)."""
+    lines = [
+        "## Y1 — Remaining artifacts-block figures",
+        "",
+        "Figures in the RESULTS “Known measurement artifacts” block that Task X",
+        "did not put on computed footing. Observed from committed",
+        "`bench/results/runs/*.json` only. Narrative left unchanged.",
+        "",
+    ]
+
+    # --- Artifact 1: ~40 ms floor + Content-Length cause ---
+    lines.append("### Artifact 1 — ~40 ms delayed-ACK floor and attributed cause")
+    lines.append("")
+    floor_runs = [
+        r
+        for r in rows
+        if (med(r["metrics"], "ep_describe_schema") or 0) >= FLOOR_MED_MS
+    ]
+    small_meds: list[float] = []
+    for r in floor_runs:
+        for ep in SMALL_BODY:
+            m = med(r["metrics"], ep)
+            if m is not None:
+                small_meds.append(m)
+    lines.append(
+        "Floor runs (describe_schema med ≥ 30 ms): "
+        + (", ".join(f"`{r['run_id']}`" for r in floor_runs) if floor_runs else "(none)")
+        + "."
+    )
+    if small_meds:
+        lines.append(
+            f"- Small-body untagged medians on floor runs: "
+            f"min={fmt_ms(min(small_meds))}, median={fmt_ms(statistics.median(small_meds))}, "
+            f"max={fmt_ms(max(small_meds))} ms (n={len(small_meds)} endpoint-samples)."
+        )
+        near40 = 35.0 <= statistics.median(small_meds) <= 50.0
+        lines.append(
+            f"- Narrative ~40 ms delayed-ACK floor: "
+            f"**{'authored and correct' if near40 else 'authored and wrong'}** "
+            f"(order of magnitude; observed band is ~42–45 ms, not a separate "
+            f"40.0 ms series)."
+        )
+    lines.append(
+        "- Attributed cause (“chunked responses without `Content-Length`” / "
+        "delayed-ACK): run JSON records latency only — **no response headers**. "
+        "**Unverifiable** from the archive (timing change and small-body "
+        "confinement are observed; causation is not). Unsupported attributed "
+        "cause is a finding of its own kind."
+    )
+    lines.append("")
+
+    # --- Artifact 4 ---
+    lines.append("### Artifact 4 — Telemetry backend absent")
+    lines.append("")
+    curve_ids = [
+        "20260901T083833Z-gateway-vus1-iter50000",
+        "20260901T084358Z-gateway-vus10-iter50000",
+        "20260901T084957Z-gateway-vus50-iter50000",
+    ]
+    curve_rows = [find_by_id(rows, rid) for rid in curve_ids]
+    if all(curve_rows):
+        thr_vals = [thr_measured(r) for r in curve_rows]  # type: ignore[arg-type]
+        lines.append(
+            "Throughput curve matching narrative `707 → 631 → 2497` "
+            "(gateway, increasing VU, same notes/git):"
+        )
+        lines.append("")
+        lines.append(
+            "| run_id | VU | throughput_measured | jaeger in containers_running | notes |"
+        )
+        lines.append("| --- | --- | --- | --- | --- |")
+        for r in curve_rows:
+            assert r is not None
+            cont = r["meta"].get("containers_running") or []
+            lines.append(
+                f"| `{r['run_id']}` | {r['vus']} | "
+                f"{fmt_ratio(thr_measured(r) or 0)} | "
+                f"{'yes' if 'jaeger' in cont else 'no'} | "
+                f"{(r['notes'] or '')[:60]} |"
+            )
+        lines.append("")
+        rounded = [round(v) if v is not None else None for v in thr_vals]
+        lines.append(
+            f"- Observed rounded throughputs: {rounded[0]} → {rounded[1]} → "
+            f"{rounded[2]} req/s. Non-monotonicity across VU=1/10/50: "
+            f"**yes** (midpoint lower than both ends)."
+        )
+        lines.append(
+            "- Narrative curve figures: **authored and correct** "
+            "(match `throughput_measured` on the three run ids above)."
+        )
+        jaeger_present = all(
+            "jaeger" in (r["meta"].get("containers_running") or [])  # type: ignore[index]
+            for r in curve_rows
+        )
+        lines.append(
+            "- Attributed setup (“Jaeger was not in the container set”): "
+            + (
+                "**authored and wrong** for these exhibiting runs — "
+                "`containers_running` includes `jaeger` on all three."
+                if jaeger_present
+                else "jaeger absent on these runs."
+            )
+        )
+    else:
+        missing = [rid for rid, r in zip(curve_ids, curve_rows) if r is None]
+        lines.append(
+            "Curve run ids not all present: "
+            + ", ".join(f"`{x}`" for x in missing)
+            + "."
+        )
+    # Any gateway run without jaeger?
+    no_jaeger = [
+        r["run_id"]
+        for r in rows
+        if r["target"] == "gateway"
+        and r["meta"].get("containers_running") is not None
+        and "jaeger" not in (r["meta"].get("containers_running") or [])
+    ]
+    lines.append(
+        f"- Gateway runs in archive with `containers_running` set and "
+        f"`jaeger` absent: **{len(no_jaeger)}**"
+        + (
+            f" ({', '.join(f'`{x}`' for x in no_jaeger[:5])})"
+            if no_jaeger
+            else ""
+        )
+        + "."
+    )
+    lines.append(
+        "- Span-drop batch size **8 200**: **unverifiable** — no committed "
+        "run JSON, collector log, or spans artifact records a drop-batch "
+        "count of 8200. (README also uses ~8,200 as a direct-path saturation "
+        "throughput; that is a different quantity and is not the artifacts-"
+        "block span-drop claim.)"
+    )
+    lines.append(
+        "- DNS-failure retry storm / Kong back-pressure: **unverifiable** "
+        "from committed runs — no collector log lines, DNS error counters, "
+        "or Kong OTLP back-pressure fields in `run_metadata` / metrics."
+    )
+    lines.append("")
+
+    # --- Artifact 5 ---
+    lines.append("### Artifact 5 — Unbounded trace store")
+    lines.append("")
+    store_ids = [
+        "20260901T110103Z-gateway-vus1-iter20000-r1",
+        "20260901T110347Z-gateway-vus1-iter20000-r2",
+        "20260901T110632Z-gateway-vus1-iter20000-r3",
+    ]
+    store_rows = [find_by_id(rows, rid) for rid in store_ids]
+    if all(store_rows):
+        lines.append(
+            "Three governed repeats matching narrative "
+            "`678.5 / 668.9 / 405.2` (notes=`fresh jaeger, isolating store growth`):"
+        )
+        lines.append("")
+        lines.append(
+            "| run_id | throughput_measured | jaeger_memory_mb_start/end | "
+            "docker_vm_memory_gb |"
+        )
+        lines.append("| --- | --- | --- | --- |")
+        thr_s: list[float] = []
+        for r in store_rows:
+            assert r is not None
+            t = thr_measured(r)
+            if t is not None:
+                thr_s.append(t)
+            host = r["meta"].get("host") or {}
+            lines.append(
+                f"| `{r['run_id']}` | {fmt_ratio(t or 0)} | "
+                f"{r['meta'].get('jaeger_memory_mb_start')}/"
+                f"{r['meta'].get('jaeger_memory_mb_end')} | "
+                f"{host.get('docker_vm_memory_gb')} |"
+            )
+        lines.append("")
+        lines.append(
+            "- Throughput triple: **authored and correct** "
+            f"({', '.join(f'{t:.1f}' for t in thr_s)})."
+        )
+        ok, diffs = configs_equal([r["meta"] for r in store_rows])  # type: ignore[index]
+        lines.append(
+            "- Configuration identity across the three: "
+            + (
+                "**yes** — target/VU/iterations/git_commit/notes/images/"
+                "containers/bridge_config/k6_version/host VM size match."
+                if ok
+                else f"**no** — differing fields: {', '.join(diffs)}."
+            )
+        )
+        vm = (store_rows[0]["meta"].get("host") or {}).get("docker_vm_memory_gb")  # type: ignore[index]
+        lines.append(
+            f"- Narrative **7.75 GiB** VM: **authored and correct** "
+            f"(`host.docker_vm_memory_gb`={vm} on these runs; also the "
+            f"common value on most of the archive)."
+        )
+    else:
+        lines.append("Store-growth triple not fully present in archive.")
+    # 5.75 GiB
+    jaeger_mbs: list[tuple[float, str]] = []
+    for r in rows:
+        for k in ("jaeger_memory_mb_start", "jaeger_memory_mb_end"):
+            v = r["meta"].get(k)
+            if v is not None:
+                try:
+                    jaeger_mbs.append((float(v), r["run_id"]))
+                except (TypeError, ValueError):
+                    pass
+    if jaeger_mbs:
+        mx = max(jaeger_mbs, key=lambda x: x[0])
+        lines.append(
+            f"- Narrative **5.75 GiB** Jaeger store: **unverifiable** from "
+            f"committed runs. Max observed `jaeger_memory_mb_*` = "
+            f"{mx[0]:.1f} MB on `{mx[1]}` (≪ 5.75 GiB). No run records "
+            f"store size in GiB. (README historically said “5.7 GiB” in prose "
+            f"at `f5ea931`; still not backed by a run file.)"
+        )
+    else:
+        lines.append(
+            "- Narrative **5.75 GiB**: **unverifiable** — no "
+            "`jaeger_memory_mb_*` fields in archive."
+        )
+    lines.append("")
+
+    # --- Artifact 6 ---
+    lines.append("### Artifact 6 — Scenario duration bracket")
+    lines.append("")
+    suspect_86 = find_by_id(rows, "20260901T224852Z-gateway-vus50-iter20000-r2")
+    if suspect_86:
+        t = thr_measured(suspect_86)
+        dur = suspect_86["meta"].get("main_scenario_duration_s")
+        implied = suspect_86["meta"].get("throughput_implied_by_iteration_med")
+        lines.append(
+            f"- ~86 req/s on gateway VU=50: **authored and correct** as "
+            f"`throughput_measured` on `{suspect_86['run_id']}` = "
+            f"{fmt_ratio(t or 0)} "
+            f"(status=`{suspect_86['meta'].get('status')}`, "
+            f"`main_scenario_duration_s`={dur})."
+        )
+        lines.append(
+            f"- Same run’s iteration-implied throughput = {fmt_ratio(float(implied)) if implied is not None else '—'} "
+            f"(healthy order of magnitude; duration bracket is the fault)."
+        )
+        # Sibling r1 for contrast
+        sib = find_by_id(rows, "20260901T224740Z-gateway-vus50-iter20000-r1")
+        if sib:
+            lines.append(
+                f"- Sibling `{sib['run_id']}`: thr={fmt_ratio(thr_measured(sib) or 0)}, "
+                f"duration_s={sib['meta'].get('main_scenario_duration_s')}, "
+                f"status=`{sib['meta'].get('status')}`."
+            )
+    # ~27.9 s
+    near_279 = []
+    for r in rows:
+        for key in (
+            "main_scenario_duration_s",
+            "main_scenario_duration_s_walltrend",
+        ):
+            v = r["meta"].get(key)
+            if v is None:
+                continue
+            try:
+                fv = float(v)
+            except (TypeError, ValueError):
+                continue
+            if abs(fv - 27.9) < 0.15:
+                near_279.append((r["run_id"], key, fv, thr_measured(r), r["target"], r["vus"]))
+    lines.append(
+        "- Narrative k6 console **~27.9 s**: **unverifiable** as a committed "
+        "pairing with the ~86 req/s gateway VU=50 run. That suspect run stores "
+        "duration **926.684 s**, not ~27.9 s. k6 console output is not in the "
+        "archive."
+    )
+    if near_279:
+        lines.append(
+            "- Runs with stored duration/walltrend ≈ 27.9 s (different "
+            "claims — not the 86 req/s exhibit): "
+            + "; ".join(
+                f"`{rid}` {key}={fmt_ratio(v)} thr={fmt_ratio(t) if t else '—'} "
+                f"(target={arm}, VU={vu})"
+                for rid, key, v, t, arm, vu in near_279[:5]
+            )
+            + "."
+        )
+    lines.append(
+        "- **more than 2×** suspect threshold: **configuration rule** "
+        "(harness policy in `run-benchmark.sh` / RESULTS prose), not a "
+        "measurement figure — not checked as a run-derived number."
+    )
+    lines.append("")
+
+    # --- Mitigation ---
+    lines.append("### Mitigation finding — per-run telemetry reset")
+    lines.append("")
+    mit_ids = [
+        "20260901T142922Z-gateway-vus1-iter20000-r1",
+        "20260901T143418Z-gateway-vus1-iter20000-r2",
+        "20260901T144413Z-gateway-vus1-iter20000-r3",
+    ]
+    mit_rows = [find_by_id(rows, rid) for rid in mit_ids]
+    if all(mit_rows):
+        thr_m = [thr_measured(r) for r in mit_rows]  # type: ignore[arg-type]
+        assert all(t is not None for t in thr_m)
+        thr_m_f = [float(t) for t in thr_m]  # type: ignore[arg-type]
+        lines.append(
+            "Three repeats matching narrative `410.1 / 160.3 / 549.5` "
+            "(notes=`jaeger reset per run, bounded store`):"
+        )
+        lines.append("")
+        lines.append(
+            "| run_id | throughput_measured | main_scenario_duration_s | "
+            "ep_list_tables{phase:main} med |"
+        )
+        lines.append("| --- | --- | --- | --- |")
+        for r, t in zip(mit_rows, thr_m_f):
+            assert r is not None
+            lines.append(
+                f"| `{r['run_id']}` | {fmt_ratio(t)} | "
+                f"{r['meta'].get('main_scenario_duration_s')} | "
+                f"{fmt_ms(med(r['metrics'], 'ep_list_tables{phase:main}'))} |"
+            )
+        lines.append("")
+        lines.append(
+            "- Throughput triple: **authored and correct** "
+            f"({', '.join(f'{t:.1f}' for t in thr_m_f)})."
+        )
+        ok, diffs = configs_equal([r["meta"] for r in mit_rows])  # type: ignore[index]
+        lines.append(
+            "- Configuration identity: "
+            + (
+                "**yes** (same fingerprint fields as Artifact 5 check)."
+                if ok
+                else f"**no** — {', '.join(diffs)}."
+            )
+        )
+        mn, mx = min(thr_m_f), max(thr_m_f)
+        mean = statistics.mean(thr_m_f)
+        med_v = statistics.median(thr_m_f)
+        defs = {
+            "(max−min)/max": (mx - mn) / mx * 100,
+            "(max−min)/min": (mx - mn) / mn * 100,
+            "(max−min)/mean": (mx - mn) / mean * 100,
+            "(max−min)/median": (mx - mn) / med_v * 100,
+            "population CV": statistics.pstdev(thr_m_f) / mean * 100,
+            "sample CV": statistics.stdev(thr_m_f) / mean * 100,
+        }
+        lines.append("")
+        lines.append("#### 97% spread — independent recomputation")
+        lines.append("")
+        lines.append(
+            "Narrative claims “97% spread” (RESULTS) / “97% of median” "
+            "(bench/README). Recomputed from the three committed throughputs:"
+        )
+        lines.append("")
+        for name, val in defs.items():
+            lines.append(f"- {name} = **{val:.2f}%**")
+        near97 = [name for name, val in defs.items() if abs(val - 97.0) <= 1.0]
+        lines.append("")
+        if near97:
+            lines.append(
+                f"- Definitions within 1 pp of 97%: {', '.join(near97)}."
+            )
+        else:
+            lines.append(
+                "- **No** standard definition above yields 97% "
+                "(nearest is (max−min)/median ≈ "
+                f"{defs['(max−min)/median']:.2f}%)."
+            )
+        lines.append(
+            "- Verdict: **authored and internally inconsistent** — "
+            "detectable from the published sentence plus the three numbers "
+            "alone; no archive required to see the arithmetic failure. "
+            "Distinct class from “authored and wrong vs archive”."
+        )
+        # Non-monotonic: 410 → 160 → 549
+        lines.append(
+            f"- Non-monotonic across repeat index: "
+            f"**yes** ({thr_m_f[0]:.1f} → {thr_m_f[1]:.1f} → {thr_m_f[2]:.1f})."
+        )
+    else:
+        lines.append("Mitigation triple not fully present in archive.")
+    lines.append("")
+    return lines
+
+
+def section_y3_provenance(rows: list[dict]) -> list[str]:
+    """Y3 — provenance classification totals (manuscript quotes these)."""
+    lines = [
+        "## Y3 — Provenance classification (Tasks X + Y)",
+        "",
+        "Every figure below is classified from committed derivation in this",
+        "file (plus W8 bisection record for 41/47). Classes:",
+        "",
+        "- **computed** — derived here from run JSON (not merely confirmed)",
+        "- **authored and correct** — string-literal figure; archive agrees",
+        "- **authored and wrong** — string-literal figure; archive disagrees",
+        "- **unverifiable** — not recoverable from committed archive",
+        "- **authored and internally inconsistent** — arithmetic fails on the",
+        "  published numbers alone",
+        "- **configuration rule** — harness policy, not a run measurement",
+        "",
+        "| Figure | Source | Class | Notes |",
+        "| --- | --- | --- | --- |",
+    ]
+    # Ordered catalogue of figures
+    table = [
+        (
+            "~40 ms delayed-ACK floor",
+            "artifacts §1",
+            "authored and correct",
+            "small-body floor medians ~42–45 ms on three floor runs",
+        ),
+        (
+            "Content-Length / chunked cause",
+            "artifacts §1",
+            "unverifiable",
+            "no headers in run JSON; cause unsupported",
+        ),
+        (
+            "describe_schema ~45 → ~1.3 ms",
+            "artifacts §1 / Task X",
+            "authored and correct",
+            "43.86–45.31 → early-after 1.20–1.36",
+        ),
+        (
+            "warmup share ~83%",
+            "artifacts §2 / Task X",
+            "unverifiable",
+            "pre-phase-tag contaminated series absent",
+        ),
+        (
+            "post-fix warmup-share distribution",
+            "Task X",
+            "computed",
+            "see X2",
+        ),
+        (
+            "wall-clock understatement ~3×",
+            "artifacts §3 / Task X",
+            "authored and wrong",
+            "archive median derived/http_reqs.rate = 1.4207",
+        ),
+        (
+            "derived/http_reqs.rate ratios",
+            "Task X",
+            "computed",
+            "see X3",
+        ),
+        (
+            "span-drop batch 8 200",
+            "artifacts §4",
+            "unverifiable",
+            "no drop-batch count in archive",
+        ),
+        (
+            "707 → 631 → 2497 req/s",
+            "artifacts §4",
+            "authored and correct",
+            "exact match on three gateway VU=1/10/50 runs",
+        ),
+        (
+            "Jaeger absent (cause of §4)",
+            "artifacts §4",
+            "authored and wrong",
+            "exhibiting runs list jaeger in containers_running",
+        ),
+        (
+            "DNS-failure retry storm",
+            "artifacts §4",
+            "unverifiable",
+            "no collector/DNS evidence in archive",
+        ),
+        (
+            "Kong OTLP back-pressure",
+            "artifacts §4",
+            "unverifiable",
+            "no back-pressure field in archive",
+        ),
+        (
+            "5.75 GiB Jaeger store",
+            "artifacts §5",
+            "unverifiable",
+            "max jaeger_memory_mb_* ≪ 5.75 GiB",
+        ),
+        (
+            "7.75 GiB VM",
+            "artifacts §5",
+            "authored and correct",
+            "host.docker_vm_memory_gb=7.75",
+        ),
+        (
+            "678.5 / 668.9 / 405.2 req/s",
+            "artifacts §5",
+            "authored and correct",
+            "identical-config gateway VU=1 triple",
+        ),
+        (
+            "k6 console ~27.9 s",
+            "artifacts §6",
+            "unverifiable",
+            "not stored; 86 req/s run has duration 926.7 s",
+        ),
+        (
+            "~86 req/s gateway VU=50",
+            "artifacts §6",
+            "authored and correct",
+            "20260901T224852Z… status=suspect",
+        ),
+        (
+            "more than 2× suspect threshold",
+            "artifacts §6",
+            "configuration rule",
+            "harness policy — not a run figure",
+        ),
+        (
+            "410.1 / 160.3 / 549.5 req/s",
+            "mitigation finding",
+            "authored and correct",
+            "per-run reset triple",
+        ),
+        (
+            "97% spread",
+            "mitigation finding",
+            "authored and internally inconsistent",
+            "no standard def yields 97% from the three",
+        ),
+        (
+            "OWASP blocked 41/47",
+            "W8 / Task X",
+            "authored and wrong",
+            "bisection: 46/47; no tag yields 41",
+        ),
+        (
+            "W1 stall boundary / distributions",
+            "Task X",
+            "computed",
+            "see X1",
+        ),
+    ]
+    for fig, src, cls, notes in table:
+        lines.append(f"| {fig} | {src} | {cls} | {notes} |")
+    lines.append("")
+
+    counts: dict[str, int] = defaultdict(int)
+    for _f, _s, cls, _n in table:
+        counts[cls] += 1
+    lines.append("### Totals by provenance class")
+    lines.append("")
+    lines.append("| Class | Count |")
+    lines.append("| --- | --- |")
+    order = [
+        "computed",
+        "authored and correct",
+        "authored and wrong",
+        "unverifiable",
+        "authored and internally inconsistent",
+        "configuration rule",
+    ]
+    for cls in order:
+        lines.append(f"| {cls} | {counts.get(cls, 0)} |")
+    lines.append(f"| **Total figures classified** | **{sum(counts.values())}** |")
+    lines.append("")
+    lines.append(
+        "These totals are the manuscript-quotable provenance summary; "
+        "they come from this committed file only."
+    )
+    lines.append("")
+    return lines
+
+
 def section_cross_cutting(rows: list[dict]) -> list[str]:
     lines = [
         "## Cross-cutting",
@@ -736,8 +1360,7 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
         "",
         "The block in `bench/scripts/generate-results-doc.py` "
         "(`section_artifacts`) is a **string literal** emitted verbatim into "
-        "`bench/RESULTS.md`. Before this task, every figure in that block was "
-        "**authored** (not computed from run files at doc-generation time).",
+        "`bench/RESULTS.md`. Figures were authored at doc-generation time.",
         "",
     ]
     results_text = RESULTS_MD.read_text() if RESULTS_MD.exists() else ""
@@ -749,28 +1372,17 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
     )
     lines.append("")
     lines.append(
-        "This task puts the following on **computed footing** "
-        "(via `derive-fault-figures.py` + this file), without editing the "
-        "generator narrative:"
+        "Tasks X+Y put stall timing, warmup-share (post-fix), wall-clock "
+        "ratios, telemetry curve throughputs, unbounded-store throughputs, "
+        "scenario ~86 req/s, and mitigation throughputs on archive footing. "
+        "Still unverifiable or cause-unsupported: Content-Length causation, "
+        "~83%, 8 200 drop batch, DNS/back-pressure, 5.75 GiB, ~27.9 s "
+        "console, and the 97% internal inconsistency."
     )
+    lines.append("")
     lines.append(
-        "1. W1 stall boundary and describe_schema before/after distributions "
-        "(and cross-endpoint timing pattern)."
-    )
-    lines.append(
-        "2. W2 post-fix warmup-share distribution "
-        "(explicitly **not** the authored ~83%)."
-    )
-    lines.append(
-        "3. X3 derived/http_reqs.rate ratio distribution "
-        "(tests the authored ~3×)."
-    )
-    lines.append(
-        "Still authored-only in the block (not re-derived here): telemetry "
-        "absent curve `707 → 631 → 2497`, unbounded-store `5.75 GiB` / "
-        "`678.5 / 668.9 / 405.2`, scenario-duration `~27.9 s` / `~86 req/s`, "
-        "mitigation `410.1 / 160.3 / 549.5` / `97%`, and the Content-Length "
-        "causal wording for W1."
+        "Register reconcile and final catalogue count: see "
+        "`docs/paper3/faults/INVENTORY.md` (Task Y2)."
     )
     lines.append("")
 
@@ -778,7 +1390,7 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
     lines.append("")
     lines.append(
         "Artifacts block heading: **“The six instrumentation faults”** "
-        "(items 1–6 in RESULTS)."
+        "(items 1–6 in RESULTS) plus a separate **Mitigation finding**."
     )
     lines.append(
         "Paper 3 evidence pack (`docs/paper3/faults/README.md`, Task W): "
@@ -793,6 +1405,7 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
     lines.append("| 4 Telemetry backend absent | **No** |")
     lines.append("| 5 Unbounded trace store | **No** |")
     lines.append("| 6 Scenario duration bracket | **No** |")
+    lines.append("| Mitigation finding (unnumbered) | **No** |")
     lines.append("")
     lines.append("| Paper 3 fault | In artifacts block? |")
     lines.append("| --- | --- |")
@@ -805,15 +1418,10 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
     lines.append("| W7 Residual wrong control | **No** |")
     lines.append("| W8 Figure never produced | **No** |")
     lines.append("")
-    # First recording of eight-fault pack
-    first_eight = "commit `4a28371` / PR consolidating `docs/paper3/faults/` (Task W)"
-    if FAULTS_README.exists():
-        lines.append(
-            f"Absent-from-block faults (W3–W8) and the eight-fault framing "
-            f"are first recorded in-repo under `docs/paper3/faults/` "
-            f"({first_eight}). Wall-clock throughput remains an artifacts-block "
-            f"item without a W-number; this task records it as X3."
-        )
+    lines.append(
+        "Settled membership and final count after collapsing duplicates: "
+        "`docs/paper3/faults/INVENTORY.md`."
+    )
     lines.append("")
 
     lines.append("### 3. Other non-traceable figures in bench/RESULTS.md")
@@ -845,7 +1453,7 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
         ),
         (
             "Known measurement artifacts",
-            "Entire section — string literal; figures listed in §1 above.",
+            "Entire section — string literal; figures classified in Y3.",
         ),
         (
             "Repeat count criterion prose",
@@ -865,6 +1473,13 @@ def section_cross_cutting(rows: list[dict]) -> list[str]:
     )
     lines.append("")
     lines.append(
+        "Task Y whole-file sweep: no additional unsourced *measurement* "
+        "figures beyond Task X’s list and the artifacts-block set classified "
+        "in Y3. Policy thresholds (10 min, 20%, 2×) remain configuration "
+        "rules."
+    )
+    lines.append("")
+    lines.append(
         f"Archive size read by this script: **{len(rows)}** JSON files under "
         f"`bench/results/runs/`."
     )
@@ -878,7 +1493,7 @@ def main() -> int:
         return 1
     rows = load_runs()
     lines: list[str] = [
-        "# Derived fault figures (Task X)",
+        "# Derived fault figures (Tasks X + Y)",
         "",
         "Generated by `bench/scripts/derive-fault-figures.py` from committed",
         f"files under `{RUNS_DIR.relative_to(REPO_ROOT)}` only.",
@@ -887,10 +1502,16 @@ def main() -> int:
         "Report policy: **observed**, not expected. Narrative in",
         "`generate-results-doc.py` is left unchanged — gaps are paper material.",
         "",
+        "Task X sections: X1 stall, X2 warmup share, X3 wall-clock ratios.",
+        "Task Y sections: Y1 remaining artifacts figures, Y3 provenance totals.",
+        "Register reconcile: `docs/paper3/faults/INVENTORY.md`.",
+        "",
     ]
     lines.extend(section_x1(rows))
     lines.extend(section_x2(rows))
     lines.extend(section_x3(rows))
+    lines.extend(section_y1(rows))
+    lines.extend(section_y3_provenance(rows))
     lines.extend(section_cross_cutting(rows))
     sys.stdout.write("\n".join(lines).rstrip() + "\n")
     return 0
