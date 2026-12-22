@@ -1,0 +1,5411 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-09-15T15:34:56.689683Z",
+  "commit": "c2a8816d",
+  "frameworkVersion": "1.0.0",
+  "summary": {
+    "overallAdvantage": 1.32,
+    "programCount": 217,
+    "metricCount": 8,
+    "calorWins": 7,
+    "cSharpWins": 1,
+    "statisticalRunCount": 30
+  },
+  "metrics": {
+    "TokenEconomics": {
+      "ratio": 1.42,
+      "winner": "calor",
+      "ci95": [
+        1.417,
+        1.417
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": -0.431,
+      "effectInterpretation": "small"
+    },
+    "GenerationAccuracy": {
+      "ratio": 1.02,
+      "winner": "calor",
+      "ci95": [
+        1.017,
+        1.017
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": 0.452,
+      "effectInterpretation": "small"
+    },
+    "Comprehension": {
+      "ratio": 1.84,
+      "winner": "calor",
+      "ci95": [
+        1.836,
+        1.836
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": 1.796,
+      "effectInterpretation": "large"
+    },
+    "EditPrecision": {
+      "ratio": 1.36,
+      "winner": "calor",
+      "ci95": [
+        1.358,
+        1.358
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": 4.903,
+      "effectInterpretation": "large"
+    },
+    "ErrorDetection": {
+      "ratio": 1.49,
+      "winner": "calor",
+      "ci95": [
+        1.492,
+        1.492
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": 1.206,
+      "effectInterpretation": "large"
+    },
+    "InformationDensity": {
+      "ratio": 0.97,
+      "winner": "csharp",
+      "ci95": [
+        0.97,
+        0.97
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": -0.528,
+      "effectInterpretation": "medium"
+    },
+    "RefactoringStability": {
+      "ratio": 1.38,
+      "winner": "calor",
+      "ci95": [
+        1.378,
+        1.378
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": 7.089,
+      "effectInterpretation": "large"
+    },
+    "Correctness": {
+      "ratio": 1.29,
+      "winner": "calor",
+      "ci95": [
+        1.295,
+        1.295
+      ],
+      "significant": true,
+      "pValue": 0.0001,
+      "effectSize": 1.323,
+      "effectInterpretation": "large"
+    }
+  },
+  "programs": [
+    {
+      "id": "001",
+      "name": "HelloWorld",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "console_write",
+        "effects"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.396,
+      "metrics": {
+        "TokenEconomics": 1.575,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.612,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 0.943,
+        "RefactoringStability": 1.389,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "002",
+      "name": "Calculator",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "parameters",
+        "return_type",
+        "arithmetic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.094,
+      "metrics": {
+        "TokenEconomics": 1.213,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.295,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.524,
+        "RefactoringStability": 1.373,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "003",
+      "name": "FizzBuzz",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "loop",
+        "modulo"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.232,
+      "metrics": {
+        "TokenEconomics": 1.854,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.179,
+        "EditPrecision": 1.266,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 0.26,
+        "RefactoringStability": 1.562,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "004",
+      "name": "Factorial",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.142,
+      "metrics": {
+        "TokenEconomics": 1.149,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.315,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.788,
+        "RefactoringStability": 1.37,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "005",
+      "name": "Fibonacci",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.137,
+      "metrics": {
+        "TokenEconomics": 0.859,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.406,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.75,
+        "RefactoringStability": 1.37,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "006",
+      "name": "ContractedDivide",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "contracts",
+        "requires",
+        "ensures"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.31,
+      "metrics": {
+        "TokenEconomics": 1.963,
+        "GenerationAccuracy": 1,
+        "Comprehension": 0.866,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.686,
+        "RefactoringStability": 1.186,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "007",
+      "name": "StringUtils",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "multiple_methods"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.083,
+      "metrics": {
+        "TokenEconomics": 1.299,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.295,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.513,
+        "RefactoringStability": 1.373,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "008",
+      "name": "MathOperations",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "contracts",
+        "effects",
+        "pure"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.321,
+      "metrics": {
+        "TokenEconomics": 2.399,
+        "GenerationAccuracy": 1,
+        "Comprehension": 0.824,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1.111,
+        "InformationDensity": 0.91,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "009",
+      "name": "ArraySum",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.186,
+      "metrics": {
+        "TokenEconomics": 1.398,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.475,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.233,
+        "RefactoringStability": 1.321,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "010",
+      "name": "MaxValue",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.097,
+      "metrics": {
+        "TokenEconomics": 1.117,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.333,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 0.667,
+        "InformationDensity": 1.203,
+        "RefactoringStability": 1.228,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "011",
+      "name": "IsPrime",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "conditional",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.216,
+      "metrics": {
+        "TokenEconomics": 1.452,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.183,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1.222,
+        "InformationDensity": 0.626,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "012",
+      "name": "BinarySearch",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.191,
+      "metrics": {
+        "TokenEconomics": 1.946,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.316,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.661,
+        "RefactoringStability": 1.4,
+        "Correctness": 0.857
+      }
+    },
+    {
+      "id": "013",
+      "name": "TemperatureConverter",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "multiple_methods"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.107,
+      "metrics": {
+        "TokenEconomics": 1.291,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.276,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.625,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "014",
+      "name": "LeapYear",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.177,
+      "metrics": {
+        "TokenEconomics": 1.486,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.364,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.414,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "015",
+      "name": "GCD",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.096,
+      "metrics": {
+        "TokenEconomics": 1.126,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.236,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.72,
+        "RefactoringStability": 1.37,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "016",
+      "name": "ReverseString",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "loop"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.222,
+      "metrics": {
+        "TokenEconomics": 1.801,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.404,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.105,
+        "RefactoringStability": 1.321,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "017",
+      "name": "CountVowels",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "loop",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.113,
+      "metrics": {
+        "TokenEconomics": 1.179,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.499,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.65,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "018",
+      "name": "Palindrome",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "loop",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.177,
+      "metrics": {
+        "TokenEconomics": 1.261,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.486,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.007,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "019",
+      "name": "Power",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.262,
+      "metrics": {
+        "TokenEconomics": 1.696,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.065,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1.222,
+        "InformationDensity": 0.893,
+        "RefactoringStability": 1.272,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "020",
+      "name": "Clamp",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "contracts",
+        "ensures"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.435,
+      "metrics": {
+        "TokenEconomics": 2.061,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.335,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.917,
+        "RefactoringStability": 1.25,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "021",
+      "name": "Stack",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "effects"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.328,
+      "metrics": {
+        "TokenEconomics": 2.461,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.152,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 0.992,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "022",
+      "name": "Queue",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "effects"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.299,
+      "metrics": {
+        "TokenEconomics": 2.292,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.216,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 1.091,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "023",
+      "name": "LinkedList",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "nested_types",
+        "optional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.605,
+      "metrics": {
+        "TokenEconomics": 4.483,
+        "GenerationAccuracy": 1,
+        "Comprehension": 0.999,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 1.07,
+        "RefactoringStability": 1.667,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "024",
+      "name": "BinaryTree",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "state",
+        "contracts",
+        "tree"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.472,
+      "metrics": {
+        "TokenEconomics": 3.924,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.046,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 0.817,
+        "RefactoringStability": 1.842,
+        "Correctness": 0.923
+      }
+    },
+    {
+      "id": "025",
+      "name": "Singleton",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.169,
+      "metrics": {
+        "TokenEconomics": 1.705,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.311,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.83,
+        "RefactoringStability": 1.373,
+        "Correctness": 0.769
+      }
+    },
+    {
+      "id": "026",
+      "name": "Factory",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "contracts",
+        "polymorphism",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.632,
+      "metrics": {
+        "TokenEconomics": 2.207,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.991,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.97,
+        "RefactoringStability": 1.892,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "027",
+      "name": "ShoppingCart",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "domain_logic",
+        "business_rules"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.714,
+      "metrics": {
+        "TokenEconomics": 3.228,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.896,
+        "EditPrecision": 1.277,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.056,
+        "RefactoringStability": 1.926,
+        "Correctness": 1.188
+      }
+    },
+    {
+      "id": "028",
+      "name": "QuickSort",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "contracts",
+        "algorithm",
+        "in_place"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.571,
+      "metrics": {
+        "TokenEconomics": 3.695,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.444,
+        "EditPrecision": 1.266,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.897,
+        "RefactoringStability": 1.556,
+        "Correctness": 1.143
+      }
+    },
+    {
+      "id": "029",
+      "name": "SumRange",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "arithmetic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.306,
+      "metrics": {
+        "TokenEconomics": 1.705,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.483,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.951,
+        "RefactoringStability": 1.344,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "030",
+      "name": "Average",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop",
+        "arithmetic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.38,
+      "metrics": {
+        "TokenEconomics": 1.443,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.88,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 1.532,
+        "RefactoringStability": 1.296,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "031",
+      "name": "Abs",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.313,
+      "metrics": {
+        "TokenEconomics": 1.036,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.683,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.906,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "032",
+      "name": "Sign",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.105,
+      "metrics": {
+        "TokenEconomics": 1.232,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.381,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.615,
+        "RefactoringStability": 1.296,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "033",
+      "name": "MinTwo",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.259,
+      "metrics": {
+        "TokenEconomics": 0.949,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.696,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.755,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "034",
+      "name": "MaxTwo",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.259,
+      "metrics": {
+        "TokenEconomics": 0.949,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.696,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.755,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "035",
+      "name": "IsEven",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "modulo",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.144,
+      "metrics": {
+        "TokenEconomics": 1.615,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.205,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.524,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "036",
+      "name": "IsOdd",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "modulo",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.12,
+      "metrics": {
+        "TokenEconomics": 1.624,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.205,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.524,
+        "RefactoringStability": 1.296,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "037",
+      "name": "CelsiusToKelvin",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "arithmetic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.51,
+      "metrics": {
+        "TokenEconomics": 1.552,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.267,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.01,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "038",
+      "name": "AreaOfCircle",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.497,
+      "metrics": {
+        "TokenEconomics": 1.586,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.267,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.039,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "039",
+      "name": "Hypotenuse",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.474,
+      "metrics": {
+        "TokenEconomics": 0.955,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.69,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.891,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "040",
+      "name": "DigitCount",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.526,
+      "metrics": {
+        "TokenEconomics": 0.519,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.637,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.904,
+        "RefactoringStability": 1.439,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "041",
+      "name": "SumDigits",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "modulo"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.549,
+      "metrics": {
+        "TokenEconomics": 0.419,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.87,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.949,
+        "RefactoringStability": 1.439,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "042",
+      "name": "ReverseArray",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.535,
+      "metrics": {
+        "TokenEconomics": 1.016,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.87,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.593,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "043",
+      "name": "Contains",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.137,
+      "metrics": {
+        "TokenEconomics": 1.164,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.437,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.658,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "044",
+      "name": "CountOccurrences",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "array",
+        "loop",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.349,
+      "metrics": {
+        "TokenEconomics": 0.94,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.901,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 1.051,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "045",
+      "name": "TruncateString",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.259,
+      "metrics": {
+        "TokenEconomics": 1.037,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.855,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.93,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.071
+      }
+    },
+    {
+      "id": "046",
+      "name": "IsAlpha",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.11,
+      "metrics": {
+        "TokenEconomics": 0.818,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.909,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.368,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "047",
+      "name": "Capitalize",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.301,
+      "metrics": {
+        "TokenEconomics": 0.904,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.818,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.642,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "048",
+      "name": "CompoundInterest",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.464,
+      "metrics": {
+        "TokenEconomics": 1.302,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.207,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.93,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "049",
+      "name": "PriorityQueue",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "conditional",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.537,
+      "metrics": {
+        "TokenEconomics": 2.772,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.709,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 1.055,
+        "RefactoringStability": 1.489,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "050",
+      "name": "Deque",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.578,
+      "metrics": {
+        "TokenEconomics": 1.848,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.332,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.149,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "051",
+      "name": "CircularBuffer",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "modulo",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.518,
+      "metrics": {
+        "TokenEconomics": 1.623,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.24,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.175,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.286
+      }
+    },
+    {
+      "id": "052",
+      "name": "HashMap",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "modulo",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.618,
+      "metrics": {
+        "TokenEconomics": 1.947,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.939,
+        "EditPrecision": 1.277,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.352,
+        "RefactoringStability": 1.425,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "053",
+      "name": "MinStack",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "conditional",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.307,
+      "metrics": {
+        "TokenEconomics": 2.118,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.386,
+        "EditPrecision": 1.606,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 1.006,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "054",
+      "name": "Trie",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "string_operations"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.617,
+      "metrics": {
+        "TokenEconomics": 2.313,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.803,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.112,
+        "RefactoringStability": 1.458,
+        "Correctness": 1.385
+      }
+    },
+    {
+      "id": "055",
+      "name": "Graph",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.636,
+      "metrics": {
+        "TokenEconomics": 1.483,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.65,
+        "EditPrecision": 1.606,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.031,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "056",
+      "name": "DisjointSet",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.29,
+      "metrics": {
+        "TokenEconomics": 2.131,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.235,
+        "EditPrecision": 1.523,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.863,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "057",
+      "name": "MaxHeap",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "contracts"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.484,
+      "metrics": {
+        "TokenEconomics": 2.44,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.626,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 1.278,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "058",
+      "name": "SortedList",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "conditional"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.366,
+      "metrics": {
+        "TokenEconomics": 1.502,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.646,
+        "EditPrecision": 1.592,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.974,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.25
+      }
+    },
+    {
+      "id": "059",
+      "name": "BitSet",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "boolean"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.505,
+      "metrics": {
+        "TokenEconomics": 0.599,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.706,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.687,
+        "RefactoringStability": 1.439,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "060",
+      "name": "Observer",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.291,
+      "metrics": {
+        "TokenEconomics": 2.095,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.404,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.862,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "061",
+      "name": "Strategy",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.263,
+      "metrics": {
+        "TokenEconomics": 2.122,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.332,
+        "EditPrecision": 1.501,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.747,
+        "RefactoringStability": 1.4,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "062",
+      "name": "Builder",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.253,
+      "metrics": {
+        "TokenEconomics": 2.074,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.058,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 0.983,
+        "RefactoringStability": 1.489,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "063",
+      "name": "Decorator",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.63,
+      "metrics": {
+        "TokenEconomics": 1.604,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.067,
+        "EditPrecision": 1.708,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.93,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "064",
+      "name": "Command",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.289,
+      "metrics": {
+        "TokenEconomics": 1.902,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.556,
+        "EditPrecision": 1.677,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.946,
+        "RefactoringStability": 1.4,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "065",
+      "name": "State",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.438,
+      "metrics": {
+        "TokenEconomics": 1.242,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.052,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1,
+        "InformationDensity": 2.069,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "066",
+      "name": "Adapter",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.546,
+      "metrics": {
+        "TokenEconomics": 2.127,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.574,
+        "EditPrecision": 1.661,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.05,
+        "RefactoringStability": 1.522,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "067",
+      "name": "Proxy",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.304,
+      "metrics": {
+        "TokenEconomics": 1.591,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.411,
+        "EditPrecision": 1.677,
+        "ErrorDetection": 1.143,
+        "InformationDensity": 0.876,
+        "RefactoringStability": 1.531,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "068",
+      "name": "Iterator",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.409,
+      "metrics": {
+        "TokenEconomics": 1.422,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.754,
+        "EditPrecision": 1.342,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.201,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "069",
+      "name": "Mediator",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.3,
+      "metrics": {
+        "TokenEconomics": 2.459,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.395,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 1.117,
+        "RefactoringStability": 1.373,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "070",
+      "name": "ChainOfResponsibility",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.317,
+      "metrics": {
+        "TokenEconomics": 1.914,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.332,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.691,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.231
+      }
+    },
+    {
+      "id": "071",
+      "name": "Composite",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.662,
+      "metrics": {
+        "TokenEconomics": 2.033,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.76,
+        "EditPrecision": 1.677,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.041,
+        "RefactoringStability": 1.489,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "072",
+      "name": "Flyweight",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.571,
+      "metrics": {
+        "TokenEconomics": 1.543,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.881,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.322,
+        "RefactoringStability": 1.458,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "073",
+      "name": "BankAccount",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.645,
+      "metrics": {
+        "TokenEconomics": 1.447,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.81,
+        "EditPrecision": 1.646,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.241,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "074",
+      "name": "TodoList",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.536,
+      "metrics": {
+        "TokenEconomics": 1.443,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.059,
+        "EditPrecision": 1.592,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.231,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "075",
+      "name": "Inventory",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "contracts",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.54,
+      "metrics": {
+        "TokenEconomics": 1.428,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.659,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.941,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "076",
+      "name": "VotingSystem",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.395,
+      "metrics": {
+        "TokenEconomics": 1.202,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.953,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.95,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "077",
+      "name": "GradeCalculator",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "arithmetic",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.284,
+      "metrics": {
+        "TokenEconomics": 0.86,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.675,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.597,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.7
+      }
+    },
+    {
+      "id": "078",
+      "name": "PasswordValidator",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "boolean",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.114,
+      "metrics": {
+        "TokenEconomics": 1.099,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.494,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.686,
+        "RefactoringStability": 1.319,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "079",
+      "name": "PhoneBook",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "state",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.52,
+      "metrics": {
+        "TokenEconomics": 1.271,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.385,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.905,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "080",
+      "name": "UnitConverter",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.346,
+      "metrics": {
+        "TokenEconomics": 0.69,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.367,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.689,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "081",
+      "name": "Calendar",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "algorithm",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.454,
+      "metrics": {
+        "TokenEconomics": 0.61,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.304,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.656,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "082",
+      "name": "Timer",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.535,
+      "metrics": {
+        "TokenEconomics": 1.111,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.573,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.191,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "083",
+      "name": "ScoreBoard",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.571,
+      "metrics": {
+        "TokenEconomics": 1.344,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.373,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.952,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "084",
+      "name": "TaxCalculator",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "arithmetic",
+        "domain_logic",
+        "business_rules"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.419,
+      "metrics": {
+        "TokenEconomics": 0.728,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.277,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.65,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.583
+      }
+    },
+    {
+      "id": "085",
+      "name": "BMICalculator",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "conditional",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.454,
+      "metrics": {
+        "TokenEconomics": 0.905,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.094,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.626,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "086",
+      "name": "DistanceCalculator",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "contracts",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.19,
+      "metrics": {
+        "TokenEconomics": 0.743,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.428,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.521,
+        "RefactoringStability": 1.344,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "087",
+      "name": "CurrencyConverter",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "contracts",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.506,
+      "metrics": {
+        "TokenEconomics": 0.683,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.702,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.752,
+        "RefactoringStability": 1.295,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "088",
+      "name": "DateDiff",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "arithmetic",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.568,
+      "metrics": {
+        "TokenEconomics": 0.766,
+        "GenerationAccuracy": 1,
+        "Comprehension": 3.127,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.64,
+        "RefactoringStability": 1.295,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "089",
+      "name": "EmailValidator",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "string_operations",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.083,
+      "metrics": {
+        "TokenEconomics": 0.971,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.55,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.531,
+        "RefactoringStability": 1.296,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "090",
+      "name": "UrlParser",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.156,
+      "metrics": {
+        "TokenEconomics": 0.964,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.549,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.749,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "091",
+      "name": "CsvParser",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_operations",
+        "domain_logic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.349,
+      "metrics": {
+        "TokenEconomics": 1.242,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.97,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 1.033,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.25
+      }
+    },
+    {
+      "id": "092",
+      "name": "MergeSort",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.523,
+      "metrics": {
+        "TokenEconomics": 2.881,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.442,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.969,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "093",
+      "name": "InsertionSort",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.239,
+      "metrics": {
+        "TokenEconomics": 1.425,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.042,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.036,
+        "RefactoringStability": 1.346,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "094",
+      "name": "SelectionSort",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.435,
+      "metrics": {
+        "TokenEconomics": 1.404,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.226,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.273,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "095",
+      "name": "BubbleSort",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.44,
+      "metrics": {
+        "TokenEconomics": 1.401,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.362,
+        "EditPrecision": 1.266,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.118,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "096",
+      "name": "LinearSearch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "loop",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.1,
+      "metrics": {
+        "TokenEconomics": 1.04,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.571,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.779,
+        "RefactoringStability": 1.321,
+        "Correctness": 0.857
+      }
+    },
+    {
+      "id": "097",
+      "name": "InterpolationSearch",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "arithmetic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.308,
+      "metrics": {
+        "TokenEconomics": 1.391,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.555,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.86,
+        "RefactoringStability": 1.37,
+        "Correctness": 1.143
+      }
+    },
+    {
+      "id": "098",
+      "name": "DepthFirstSearch",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "algorithm",
+        "graph"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.328,
+      "metrics": {
+        "TokenEconomics": 2.191,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.552,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.019,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "099",
+      "name": "BreadthFirstSearch",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "graph"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.345,
+      "metrics": {
+        "TokenEconomics": 2.554,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.448,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.149,
+        "RefactoringStability": 1.4,
+        "Correctness": 0.857
+      }
+    },
+    {
+      "id": "100",
+      "name": "Dijkstra",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "graph"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.712,
+      "metrics": {
+        "TokenEconomics": 1.779,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.535,
+        "EditPrecision": 1.342,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.421,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "101",
+      "name": "Knapsack",
+      "level": 4,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "dynamic_programming"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.578,
+      "metrics": {
+        "TokenEconomics": 1.197,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.664,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 1.103,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.583
+      }
+    },
+    {
+      "id": "102",
+      "name": "LCS",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "dynamic_programming"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.221,
+      "metrics": {
+        "TokenEconomics": 1.448,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.595,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.028,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "103",
+      "name": "EditDistance",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "dynamic_programming"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.213,
+      "metrics": {
+        "TokenEconomics": 1.649,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.467,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.016,
+        "RefactoringStability": 1.344,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "104",
+      "name": "MatrixMultiply",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "algorithm",
+        "loop",
+        "arithmetic"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.419,
+      "metrics": {
+        "TokenEconomics": 1.567,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.945,
+        "EditPrecision": 1.342,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 1.297,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "105",
+      "name": "TowerOfHanoi",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "recursion",
+        "algorithm"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.495,
+      "metrics": {
+        "TokenEconomics": 1.178,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.329,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.887,
+        "RefactoringStability": 1.489,
+        "Correctness": 1.583
+      }
+    },
+    {
+      "id": "049a",
+      "name": "ExpressionBodied",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "adversarial"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.143,
+      "metrics": {
+        "TokenEconomics": 1.016,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.688,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.853,
+        "RefactoringStability": 1.273,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "049b",
+      "name": "TernaryChain",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "adversarial"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.188,
+      "metrics": {
+        "TokenEconomics": 0.889,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.607,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.023,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "050",
+      "name": "VoidSequence",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "void_return",
+        "call_statement",
+        "zero_arg_call",
+        "v0_6_2_elision"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.324,
+      "metrics": {
+        "TokenEconomics": 1.139,
+        "GenerationAccuracy": 1,
+        "Comprehension": 3.028,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.601,
+        "RefactoringStability": 1.471,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "051",
+      "name": "LogPipeline",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "void_return",
+        "call_statement",
+        "one_arg_call",
+        "v0_6_2_elision"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.145,
+      "metrics": {
+        "TokenEconomics": 1.327,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.578,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.53,
+        "RefactoringStability": 1.415,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "052",
+      "name": "PairLogger",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "void_return",
+        "call_statement",
+        "multi_arg_call"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.106,
+      "metrics": {
+        "TokenEconomics": 1.225,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.421,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.473,
+        "RefactoringStability": 1.415,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "053",
+      "name": "ParseAndDouble",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "bind",
+        "bind_inference",
+        "one_arg_call",
+        "expression_context_call",
+        "v0_6_3_elision"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.14,
+      "metrics": {
+        "TokenEconomics": 1.419,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.289,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.656,
+        "RefactoringStability": 1.439,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "054",
+      "name": "FormatHeader",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "string_return",
+        "bind",
+        "bind_inference",
+        "one_arg_call",
+        "expression_context_call",
+        "v0_6_3_elision"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.142,
+      "metrics": {
+        "TokenEconomics": 1.43,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.289,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.663,
+        "RefactoringStability": 1.439,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "055",
+      "name": "ReturnMapped",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "one_arg_call",
+        "expression_context_call",
+        "return_expression",
+        "v0_6_3_elision"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.134,
+      "metrics": {
+        "TokenEconomics": 1.45,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.253,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.642,
+        "RefactoringStability": 1.415,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "056",
+      "name": "AggregateStats",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "bind",
+        "bind_inference",
+        "arithmetic",
+        "v0_6_bind_inference"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.109,
+      "metrics": {
+        "TokenEconomics": 1.52,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.091,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.626,
+        "RefactoringStability": 1.319,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "057",
+      "name": "TemperatureRange",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "bind",
+        "bind_inference",
+        "arithmetic",
+        "float_arithmetic",
+        "v0_6_bind_inference"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.116,
+      "metrics": {
+        "TokenEconomics": 1.47,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.137,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.691,
+        "RefactoringStability": 1.319,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "058",
+      "name": "ThreeWayMerge",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "multi_arg_call",
+        "expression_context_call"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.092,
+      "metrics": {
+        "TokenEconomics": 1.335,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.148,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.521,
+        "RefactoringStability": 1.415,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "059",
+      "name": "NamedConfig",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "named_arg_call",
+        "expression_context_call"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.116,
+      "metrics": {
+        "TokenEconomics": 1.322,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.253,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.623,
+        "RefactoringStability": 1.415,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async001",
+      "name": "SimpleAsync",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.334,
+      "metrics": {
+        "TokenEconomics": 1.337,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.958,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.339,
+        "RefactoringStability": 1.389,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async002",
+      "name": "AsyncReturn",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.135,
+      "metrics": {
+        "TokenEconomics": 1.332,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.293,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.846,
+        "RefactoringStability": 1.296,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async003",
+      "name": "AsyncChain",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.158,
+      "metrics": {
+        "TokenEconomics": 1.468,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.166,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.851,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async004",
+      "name": "DelayedResult",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.409,
+      "metrics": {
+        "TokenEconomics": 1.243,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.831,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.167,
+        "InformationDensity": 0.93,
+        "RefactoringStability": 1.389,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "async005",
+      "name": "AsyncPure",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.041,
+      "metrics": {
+        "TokenEconomics": 1.451,
+        "GenerationAccuracy": 1,
+        "Comprehension": 0.73,
+        "EditPrecision": 1.034,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.789,
+        "RefactoringStability": 1.321,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async006",
+      "name": "AsyncEffect",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.274,
+      "metrics": {
+        "TokenEconomics": 1.688,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.359,
+        "EditPrecision": 1.071,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.268,
+        "RefactoringStability": 1.471,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async007",
+      "name": "ParallelTasks",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.291,
+      "metrics": {
+        "TokenEconomics": 1.38,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.163,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.058,
+        "RefactoringStability": 1.296,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async008",
+      "name": "CancellableTask",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.237,
+      "metrics": {
+        "TokenEconomics": 1.611,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.58,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.957,
+        "RefactoringStability": 1.321,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async009",
+      "name": "AsyncLoop",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.387,
+      "metrics": {
+        "TokenEconomics": 1.909,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.959,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.479,
+        "RefactoringStability": 1.321,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "async010",
+      "name": "AsyncErrorHandling",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "async"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.388,
+      "metrics": {
+        "TokenEconomics": 1.49,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.832,
+        "EditPrecision": 1.475,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.592,
+        "RefactoringStability": 1.471,
+        "Correctness": 0.909
+      }
+    },
+    {
+      "id": "col001",
+      "name": "ListOps",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.34,
+      "metrics": {
+        "TokenEconomics": 0.998,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.06,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 1.078,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "col002",
+      "name": "DictOps",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.44,
+      "metrics": {
+        "TokenEconomics": 1.257,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.349,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 1.21,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "col003",
+      "name": "SetOps",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.481,
+      "metrics": {
+        "TokenEconomics": 1.481,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.223,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 1.197,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "col004",
+      "name": "ArraySlice",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.51,
+      "metrics": {
+        "TokenEconomics": 1.142,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.78,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.791,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "col005",
+      "name": "Filter",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.241,
+      "metrics": {
+        "TokenEconomics": 1.411,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.06,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.554,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "col006",
+      "name": "Map",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.399,
+      "metrics": {
+        "TokenEconomics": 1.67,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.952,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.867,
+        "RefactoringStability": 1.273,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "col007",
+      "name": "Reduce",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.227,
+      "metrics": {
+        "TokenEconomics": 1.241,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.785,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "col008",
+      "name": "Sort",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.16,
+      "metrics": {
+        "TokenEconomics": 1.552,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.582,
+        "EditPrecision": 1.231,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.784,
+        "RefactoringStability": 1.296,
+        "Correctness": 0.833
+      }
+    },
+    {
+      "id": "col009",
+      "name": "GroupBy",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.487,
+      "metrics": {
+        "TokenEconomics": 1.725,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.389,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.848,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "col010",
+      "name": "Zip",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.277,
+      "metrics": {
+        "TokenEconomics": 1.365,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.429,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.837,
+        "RefactoringStability": 1.273,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "col011",
+      "name": "LinqPipeline",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "collections",
+        "adversarial"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.187,
+      "metrics": {
+        "TokenEconomics": 1.257,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.619,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.868,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "compact001",
+      "name": "InlineSigs",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "compact_syntax"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.123,
+      "metrics": {
+        "TokenEconomics": 0.864,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.738,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.593,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "compact002",
+      "name": "AutoProps",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "compact_syntax"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.179,
+      "metrics": {
+        "TokenEconomics": 1.012,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.695,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.049,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "compact003",
+      "name": "OptionalIds",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "compact_syntax"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.093,
+      "metrics": {
+        "TokenEconomics": 0.944,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.622,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.588,
+        "RefactoringStability": 1.273,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "compact004",
+      "name": "CompactClass",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "compact_syntax"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.4,
+      "metrics": {
+        "TokenEconomics": 0.708,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.384,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2,
+        "InformationDensity": 0.805,
+        "RefactoringStability": 1.389,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "compact005",
+      "name": "MixedSyntax",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "compact_syntax"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.404,
+      "metrics": {
+        "TokenEconomics": 1.232,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.107,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.786,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "cv001",
+      "name": "ProvableContracts",
+      "level": 2,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "ensures"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.479,
+      "metrics": {
+        "TokenEconomics": 1.01,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.103,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.976,
+        "RefactoringStability": 1.489,
+        "Correctness": 1.583
+      }
+    },
+    {
+      "id": "cv002",
+      "name": "BuggyContracts",
+      "level": 2,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "disproven"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.341,
+      "metrics": {
+        "TokenEconomics": 1.318,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.429,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 1.081,
+        "RefactoringStability": 1.458,
+        "Correctness": 1.25
+      }
+    },
+    {
+      "id": "cv003",
+      "name": "MixedContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "mixed"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.46,
+      "metrics": {
+        "TokenEconomics": 1.465,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.55,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.008,
+        "RefactoringStability": 1.489,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "cv004",
+      "name": "OverflowUnsafe",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "overflow",
+        "bit-vectors",
+        "disproven"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.61,
+      "metrics": {
+        "TokenEconomics": 1.363,
+        "GenerationAccuracy": 1.031,
+        "Comprehension": 1.62,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 2.003,
+        "RefactoringStability": 1.25,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv005",
+      "name": "OverflowSafe",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "overflow",
+        "bit-vectors",
+        "proven"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.512,
+      "metrics": {
+        "TokenEconomics": 1.629,
+        "GenerationAccuracy": 1.031,
+        "Comprehension": 1.457,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.287,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv006",
+      "name": "StringContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "strings",
+        "string-theory"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.372,
+      "metrics": {
+        "TokenEconomics": 1.424,
+        "GenerationAccuracy": 1.031,
+        "Comprehension": 1.45,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.007,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.286
+      }
+    },
+    {
+      "id": "cv007",
+      "name": "ArrayContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "arrays",
+        "bounds-checking"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.473,
+      "metrics": {
+        "TokenEconomics": 1.597,
+        "GenerationAccuracy": 1.031,
+        "Comprehension": 1.436,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.025,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv008",
+      "name": "DivisionContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "division"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.536,
+      "metrics": {
+        "TokenEconomics": 1.282,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.35,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.729,
+        "RefactoringStability": 1.458,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv009",
+      "name": "RangeContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "ranges"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.503,
+      "metrics": {
+        "TokenEconomics": 0.772,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.448,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.734,
+        "RefactoringStability": 1.458,
+        "Correctness": 1.583
+      }
+    },
+    {
+      "id": "cv010",
+      "name": "ListInvariant",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "invariants"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.598,
+      "metrics": {
+        "TokenEconomics": 0.515,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 3.584,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.847,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv011",
+      "name": "SortingContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "sorting"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.563,
+      "metrics": {
+        "TokenEconomics": 0.678,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 3.07,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.553,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv012",
+      "name": "SearchContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "search"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.568,
+      "metrics": {
+        "TokenEconomics": 0.624,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.918,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.772,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "cv013",
+      "name": "AbsoluteContracts",
+      "level": 2,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "absolute"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.562,
+      "metrics": {
+        "TokenEconomics": 0.554,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 3.495,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 0.82,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.583
+      }
+    },
+    {
+      "id": "cv014",
+      "name": "ModuloContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "modulo"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.635,
+      "metrics": {
+        "TokenEconomics": 0.433,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 3.641,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.68,
+        "RefactoringStability": 1.397,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "cv015",
+      "name": "BitContracts",
+      "level": 3,
+      "features": [
+        "contracts",
+        "z3",
+        "verification",
+        "bitwise"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.395,
+      "metrics": {
+        "TokenEconomics": 0.739,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.473,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.613,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "dp003",
+      "name": "Visitor",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "polymorphism",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.042,
+      "metrics": {
+        "TokenEconomics": 1.502,
+        "GenerationAccuracy": 0.76,
+        "Comprehension": 0.417,
+        "EditPrecision": 0.98,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.549,
+        "RefactoringStability": 2.128,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "dp004",
+      "name": "TemplateMethod",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "polymorphism",
+        "design_pattern"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.004,
+      "metrics": {
+        "TokenEconomics": 1.435,
+        "GenerationAccuracy": 0.76,
+        "Comprehension": 0.369,
+        "EditPrecision": 0.944,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 0.735,
+        "RefactoringStability": 1.831,
+        "Correctness": 1.1
+      }
+    },
+    {
+      "id": "err001",
+      "name": "BasicTryCatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.142,
+      "metrics": {
+        "TokenEconomics": 1.343,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.261,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.796,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.077
+      }
+    },
+    {
+      "id": "err002",
+      "name": "MultipleCatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.138,
+      "metrics": {
+        "TokenEconomics": 1.278,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.273,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.735,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.091
+      }
+    },
+    {
+      "id": "err003",
+      "name": "TryFinally",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.179,
+      "metrics": {
+        "TokenEconomics": 1.281,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.475,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.014,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "err004",
+      "name": "CustomException",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.35,
+      "metrics": {
+        "TokenEconomics": 1.532,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.45,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.867,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "err005",
+      "name": "ExceptionChain",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.396,
+      "metrics": {
+        "TokenEconomics": 1.45,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.795,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.429,
+        "InformationDensity": 1.47,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.364
+      }
+    },
+    {
+      "id": "err006",
+      "name": "ResultType",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.239,
+      "metrics": {
+        "TokenEconomics": 1.705,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.528,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.017,
+        "RefactoringStability": 1.373,
+        "Correctness": 0.923
+      }
+    },
+    {
+      "id": "err007",
+      "name": "OptionType",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.479,
+      "metrics": {
+        "TokenEconomics": 1.162,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.428,
+        "EditPrecision": 1.405,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 1.235,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "err008",
+      "name": "NullCheck",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.096,
+      "metrics": {
+        "TokenEconomics": 1.16,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.661,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 0.7,
+        "RefactoringStability": 1.273,
+        "Correctness": 0.8
+      }
+    },
+    {
+      "id": "err009",
+      "name": "GuardClause",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.327,
+      "metrics": {
+        "TokenEconomics": 1.404,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.001,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.649,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "err010",
+      "name": "ErrorPropagation",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "error_handling"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.261,
+      "metrics": {
+        "TokenEconomics": 1.04,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.875,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 0.826,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "es001",
+      "name": "CorrectEffects",
+      "level": 2,
+      "features": [
+        "effects",
+        "enforcement",
+        "sound"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.311,
+      "metrics": {
+        "TokenEconomics": 1.446,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.715,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 0.878,
+        "RefactoringStability": 1.589,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es002",
+      "name": "MissingEffects",
+      "level": 2,
+      "features": [
+        "effects",
+        "enforcement",
+        "missing"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.377,
+      "metrics": {
+        "TokenEconomics": 1.719,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.953,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 0.921,
+        "RefactoringStability": 1.562,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es003",
+      "name": "HiddenNetworkEffect",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "transitive"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.504,
+      "metrics": {
+        "TokenEconomics": 2.18,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.889,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1.143,
+        "InformationDensity": 1.654,
+        "RefactoringStability": 1.6,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es004",
+      "name": "FileEffects",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "file_io"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.392,
+      "metrics": {
+        "TokenEconomics": 1.614,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.151,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.047,
+        "RefactoringStability": 1.5,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es005",
+      "name": "DatabaseEffect",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "database"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.347,
+      "metrics": {
+        "TokenEconomics": 1.137,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.213,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.067,
+        "RefactoringStability": 1.5,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es006",
+      "name": "NetworkEffect",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "network"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.363,
+      "metrics": {
+        "TokenEconomics": 1.15,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.166,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.201,
+        "RefactoringStability": 1.531,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es007",
+      "name": "ComposedEffects",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "composed"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.37,
+      "metrics": {
+        "TokenEconomics": 1.715,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.84,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.272,
+        "RefactoringStability": 1.562,
+        "Correctness": 0.714
+      }
+    },
+    {
+      "id": "es008",
+      "name": "PureComputation",
+      "level": 2,
+      "features": [
+        "effects",
+        "enforcement",
+        "pure"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.344,
+      "metrics": {
+        "TokenEconomics": 0.827,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.104,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.754,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "es009",
+      "name": "StateEffect",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "state"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.391,
+      "metrics": {
+        "TokenEconomics": 1.097,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 2.002,
+        "EditPrecision": 1.405,
+        "ErrorDetection": 1.333,
+        "InformationDensity": 1.656,
+        "RefactoringStability": 1.5,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "es010",
+      "name": "TimerEffect",
+      "level": 3,
+      "features": [
+        "effects",
+        "enforcement",
+        "timing"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.595,
+      "metrics": {
+        "TokenEconomics": 0.658,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 3.127,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.693,
+        "RefactoringStability": 1.397,
+        "Correctness": 1.9
+      }
+    },
+    {
+      "id": "ie001",
+      "name": "BclCoverage",
+      "level": 2,
+      "features": [
+        "effects",
+        "manifest",
+        "bcl",
+        "interop"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.391,
+      "metrics": {
+        "TokenEconomics": 2.653,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.411,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1.143,
+        "InformationDensity": 0.882,
+        "RefactoringStability": 1.471,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "ie002",
+      "name": "PureFunctions",
+      "level": 1,
+      "features": [
+        "effects",
+        "manifest",
+        "pure"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.365,
+      "metrics": {
+        "TokenEconomics": 0.991,
+        "GenerationAccuracy": 1.136,
+        "Comprehension": 1.5,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 0.742,
+        "RefactoringStability": 1.583,
+        "Correctness": 1.7
+      }
+    },
+    {
+      "id": "ie003",
+      "name": "MathLib",
+      "level": 2,
+      "features": [
+        "effects",
+        "manifest",
+        "bcl",
+        "math"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.389,
+      "metrics": {
+        "TokenEconomics": 0.772,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.469,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.739,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "ie004",
+      "name": "StringLib",
+      "level": 2,
+      "features": [
+        "effects",
+        "manifest",
+        "bcl",
+        "string"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.319,
+      "metrics": {
+        "TokenEconomics": 0.801,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.325,
+        "EditPrecision": 1.39,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.648,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.25
+      }
+    },
+    {
+      "id": "ie005",
+      "name": "CollectionLib",
+      "level": 2,
+      "features": [
+        "effects",
+        "manifest",
+        "bcl",
+        "collections"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.378,
+      "metrics": {
+        "TokenEconomics": 0.978,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.295,
+        "EditPrecision": 1.522,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.813,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.25
+      }
+    },
+    {
+      "id": "oop001",
+      "name": "SimpleClass",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class",
+        "fields"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.627,
+      "metrics": {
+        "TokenEconomics": 1.404,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.357,
+        "EditPrecision": 1.646,
+        "ErrorDetection": 2.5,
+        "InformationDensity": 0.878,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.8
+      }
+    },
+    {
+      "id": "oop002",
+      "name": "ConstructorInit",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class",
+        "constructor"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.547,
+      "metrics": {
+        "TokenEconomics": 1.257,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.754,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 2.143,
+        "InformationDensity": 1.215,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "oop003",
+      "name": "Properties",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class",
+        "properties"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.392,
+      "metrics": {
+        "TokenEconomics": 1.389,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 1.834,
+        "EditPrecision": 1.475,
+        "ErrorDetection": 1.571,
+        "InformationDensity": 1.037,
+        "RefactoringStability": 1.4,
+        "Correctness": 1.333
+      }
+    },
+    {
+      "id": "oop004",
+      "name": "Inheritance",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class",
+        "inheritance"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.288,
+      "metrics": {
+        "TokenEconomics": 1.333,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.442,
+        "EditPrecision": 1.475,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.277,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop005",
+      "name": "InterfaceImpl",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "interface",
+        "polymorphism"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.549,
+      "metrics": {
+        "TokenEconomics": 1.924,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.81,
+        "EditPrecision": 1.677,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.157,
+        "RefactoringStability": 1.591,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop012",
+      "name": "AbstractClass",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.122,
+      "metrics": {
+        "TokenEconomics": 1.727,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.148,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 0.566,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop013",
+      "name": "SealedClass",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.239,
+      "metrics": {
+        "TokenEconomics": 1.955,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.456,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.831,
+        "RefactoringStability": 1.346,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop014",
+      "name": "GenericFunction",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.253,
+      "metrics": {
+        "TokenEconomics": 1.123,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.319,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.88,
+        "RefactoringStability": 1.273,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop015",
+      "name": "GenericClass",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.415,
+      "metrics": {
+        "TokenEconomics": 1.888,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.679,
+        "EditPrecision": 1.327,
+        "ErrorDetection": 1.429,
+        "InformationDensity": 1.176,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "oop016",
+      "name": "GenericConstraints",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.305,
+      "metrics": {
+        "TokenEconomics": 1.128,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.352,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.858,
+        "RefactoringStability": 1.273,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop017",
+      "name": "StaticMembers",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.256,
+      "metrics": {
+        "TokenEconomics": 1.482,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 1.37,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.344,
+        "RefactoringStability": 1.321,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop018",
+      "name": "MethodOverloading",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.085,
+      "metrics": {
+        "TokenEconomics": 0.902,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.622,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.568,
+        "RefactoringStability": 1.273,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop019",
+      "name": "MethodOverriding",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.249,
+      "metrics": {
+        "TokenEconomics": 1.129,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.565,
+        "EditPrecision": 1.431,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.546,
+        "RefactoringStability": 1.321,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop020",
+      "name": "Encapsulation",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.183,
+      "metrics": {
+        "TokenEconomics": 1.977,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.069,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.679,
+        "RefactoringStability": 1.373,
+        "Correctness": 1
+      }
+    },
+    {
+      "id": "oop021",
+      "name": "Composition",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.444,
+      "metrics": {
+        "TokenEconomics": 1.642,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.62,
+        "EditPrecision": 1.365,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.136,
+        "RefactoringStability": 1.556,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop022",
+      "name": "Polymorphism",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.246,
+      "metrics": {
+        "TokenEconomics": 1.461,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.187,
+        "EditPrecision": 1.677,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.817,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop023",
+      "name": "EnumType",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.262,
+      "metrics": {
+        "TokenEconomics": 0.997,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.09,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.972,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop024",
+      "name": "EnumWithMethods",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.22,
+      "metrics": {
+        "TokenEconomics": 0.87,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.09,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.792,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "oop025",
+      "name": "RecordType",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.436,
+      "metrics": {
+        "TokenEconomics": 0.557,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.796,
+        "EditPrecision": 1.705,
+        "ErrorDetection": 1.667,
+        "InformationDensity": 0.741,
+        "RefactoringStability": 1.425,
+        "Correctness": 1.5
+      }
+    },
+    {
+      "id": "oop026",
+      "name": "TypeAlias",
+      "level": 3,
+      "features": [
+        "module",
+        "function",
+        "class"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.453,
+      "metrics": {
+        "TokenEconomics": 1.336,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 2.563,
+        "EditPrecision": 1.405,
+        "ErrorDetection": 1.375,
+        "InformationDensity": 1.38,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "oop027",
+      "name": "PropertyAccess",
+      "level": 1,
+      "features": [
+        "module",
+        "function",
+        "class",
+        "properties",
+        "adversarial"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.831,
+      "metrics": {
+        "TokenEconomics": 1.343,
+        "GenerationAccuracy": 1.099,
+        "Comprehension": 1.626,
+        "EditPrecision": 1.475,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 4.245,
+        "RefactoringStability": 1.429,
+        "Correctness": 1.6
+      }
+    },
+    {
+      "id": "pat001",
+      "name": "SimpleMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.366,
+      "metrics": {
+        "TokenEconomics": 0.895,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.153,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.874,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "pat002",
+      "name": "TypeMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.411,
+      "metrics": {
+        "TokenEconomics": 1.273,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.749,
+        "EditPrecision": 1.351,
+        "ErrorDetection": 1,
+        "InformationDensity": 2.142,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "pat003",
+      "name": "RangeMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.545,
+      "metrics": {
+        "TokenEconomics": 1.111,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.321,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 1.785,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.7
+      }
+    },
+    {
+      "id": "pat004",
+      "name": "GuardMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.315,
+      "metrics": {
+        "TokenEconomics": 1.332,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.856,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.319,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "pat005",
+      "name": "NestedMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.306,
+      "metrics": {
+        "TokenEconomics": 1.354,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.856,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.429,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "pat006",
+      "name": "TupleMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.237,
+      "metrics": {
+        "TokenEconomics": 0.908,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.906,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.071,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "pat007",
+      "name": "EnumMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.321,
+      "metrics": {
+        "TokenEconomics": 1.034,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.068,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.656,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "pat008",
+      "name": "WildcardMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.196,
+      "metrics": {
+        "TokenEconomics": 0.795,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.838,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1,
+        "InformationDensity": 0.927,
+        "RefactoringStability": 1.296,
+        "Correctness": 1.4
+      }
+    },
+    {
+      "id": "pat009",
+      "name": "PropertyMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.368,
+      "metrics": {
+        "TokenEconomics": 1.463,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.786,
+        "EditPrecision": 1.646,
+        "ErrorDetection": 1,
+        "InformationDensity": 1.479,
+        "RefactoringStability": 1.373,
+        "Correctness": 1.2
+      }
+    },
+    {
+      "id": "pat010",
+      "name": "ExhaustiveMatch",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.301,
+      "metrics": {
+        "TokenEconomics": 1.141,
+        "GenerationAccuracy": 1,
+        "Comprehension": 2.132,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 0.857,
+        "InformationDensity": 1.479,
+        "RefactoringStability": 1.321,
+        "Correctness": 1.167
+      }
+    },
+    {
+      "id": "pat011",
+      "name": "SwitchExpression",
+      "level": 2,
+      "features": [
+        "module",
+        "function",
+        "conditional",
+        "pattern_matching",
+        "adversarial"
+      ],
+      "calorSuccess": true,
+      "cSharpSuccess": true,
+      "advantage": 1.556,
+      "metrics": {
+        "TokenEconomics": 1.114,
+        "GenerationAccuracy": 1,
+        "Comprehension": 1.925,
+        "EditPrecision": 1.314,
+        "ErrorDetection": 1.833,
+        "InformationDensity": 2.216,
+        "RefactoringStability": 1.346,
+        "Correctness": 1.7
+      }
+    }
+  ],
+  "statisticalAnalysis": {
+    "runCount": 30,
+    "confidenceLevel": 0.95,
+    "significantCategories": [
+      "TokenEconomics",
+      "GenerationAccuracy",
+      "Comprehension",
+      "EditPrecision",
+      "ErrorDetection",
+      "InformationDensity",
+      "RefactoringStability",
+      "Correctness"
+    ],
+    "categoryDetails": {
+      "TokenEconomics": {
+        "mean": 1.417,
+        "stdDev": 24.597,
+        "ci95Lower": 1.403,
+        "ci95Upper": 1.43,
+        "cohensD": -0.431,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "GenerationAccuracy": {
+        "mean": 1.017,
+        "stdDev": 0.012,
+        "ci95Lower": 1.015,
+        "ci95Upper": 1.018,
+        "cohensD": 0.452,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "Comprehension": {
+        "mean": 1.836,
+        "stdDev": 0.033,
+        "ci95Lower": 1.822,
+        "ci95Upper": 1.85,
+        "cohensD": 1.796,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "EditPrecision": {
+        "mean": 1.358,
+        "stdDev": 0.007,
+        "ci95Lower": 1.356,
+        "ci95Upper": 1.361,
+        "cohensD": 4.903,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "ErrorDetection": {
+        "mean": 1.492,
+        "stdDev": 0.106,
+        "ci95Lower": 1.478,
+        "ci95Upper": 1.505,
+        "cohensD": 1.206,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "InformationDensity": {
+        "mean": 0.97,
+        "stdDev": 0.025,
+        "ci95Lower": 0.961,
+        "ci95Upper": 0.98,
+        "cohensD": -0.528,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "RefactoringStability": {
+        "mean": 1.378,
+        "stdDev": 0.009,
+        "ci95Lower": 1.375,
+        "ci95Upper": 1.381,
+        "cohensD": 7.089,
+        "pValue": 0.0001,
+        "significant": true
+      },
+      "Correctness": {
+        "mean": 1.295,
+        "stdDev": 0.064,
+        "ci95Lower": 1.288,
+        "ci95Upper": 1.302,
+        "cohensD": 1.323,
+        "pValue": 0.0001,
+        "significant": true
+      }
+    }
+  }
+}
