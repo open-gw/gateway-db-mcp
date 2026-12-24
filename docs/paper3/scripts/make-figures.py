@@ -19,6 +19,16 @@ OUT  = sys.argv[2] if len(sys.argv) > 2 else "."
 BLUE, RUST, INK, GRID = "#2563EB", "#DC2626", "#191919", "#D9D9D9"
 plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 9,
                      "axes.edgecolor": "#666666", "axes.linewidth": 0.8})
+# Liberation Sans is metrically Arial-compatible; the journal requires Arial or Helvetica lettering.
+import matplotlib.font_manager as _fm
+_resolved_font = _fm.FontProperties(
+    fname=_fm.findfont(_fm.FontProperties(family="Liberation Sans"))
+).get_name()
+if _resolved_font != "Liberation Sans":
+    raise RuntimeError(
+        "Required figure font Liberation Sans is missing; matplotlib resolved %r"
+        % _resolved_font
+    )
 
 # ---------- Figure 1 ----------
 ratios = []
