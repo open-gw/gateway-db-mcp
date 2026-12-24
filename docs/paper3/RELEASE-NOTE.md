@@ -403,3 +403,136 @@ The archive `RELEASE-NOTE.md` is the AC text (10511 bytes). This AD append lands
 ### Decision after Task AD
 
 **Release cut** as annotated tag `v1.5.2` on `be0ec17c92acf2b0398717e0f1b71a8ab70c3d85`. Version DOI `10.5281/zenodo.25597612`. Concept DOI `10.5281/zenodo.20174425`. Table 2 cites the AD3 revision. This note records both the AD3 SHA and the later note SHA.
+
+## Task AG — Three figures regenerated; histogram is Fig. 3
+
+The preceding AB, AC, and AD records, including the #74 absences, the AC filename mismatch, and the AD font divergence, are historical and are left unchanged.
+
+Release `v1.5.3` at `ebf6bcccd77d914e2fecfade8ed35c93cdf91a57` (DOI `10.5281/zenodo.25598602`) stands. `v1.5.2` also stands. Neither tag nor DOI was deleted, re-pointed, or withdrawn.
+
+The manuscript now has three figures. New script output names: `Fig1.pdf` (schematic), `Fig2.pdf` (redrawn timeline), `Fig3.pdf` (histogram, formerly Fig. 1). Blob mismatch versus `v1.5.3` is expected.
+
+A later figure-script source was supplied twice concatenated. It was committed as written, once, to `docs/paper3/scripts/make-figures.py`. Plotting logic, colours, limits, labels, `_require_font`, and output names were not edited. The docstring still describes Fig. 1 as the histogram; that docstring was not rewritten.
+
+### AG1 — Script commit
+
+| Field | Observed value |
+| --- | --- |
+| Path | `docs/paper3/scripts/make-figures.py` |
+| Mode | `100755` |
+| Bytes | 9524 |
+| SHA-256 of committed source | `df2765cb71ac90e56f36a64260f1e7fcc53c0bbf95a7d8826efec435c5216a15` |
+| Blob | `ee2e5e571968684b077cc32c0203dc1b529cb444` |
+| Commit SHA (full) | `247d10368614259f982141eb8d529a48ffc75ea9` |
+| Commit SHA (abbrev) | `247d103` |
+| Commit date (ISO) | `2026-12-24T11:00:28-05:00` |
+| Subject | `docs(paper3): two figures were redrawn for legibility, one was added, and no measured value changed` |
+| Copies committed | one; shebang count 1; `draw_architecture` count 1 |
+| Source edits | none |
+
+### AG2 — Run
+
+| Field | Observed value |
+| --- | --- |
+| Clone | full GitHub clone at `/tmp/ag2-full-clone-gateway-db-mcp`; `git rev-parse --is-shallow-repository` = `false` |
+| Checkout | `247d10368614259f982141eb8d529a48ffc75ea9` |
+| Command | `python3 docs/paper3/scripts/make-figures.py <repo-root> docs/paper3/figures/` |
+| Exit | 0 |
+| stdout | `fig1: n=252 median=1.4207 below_parity=90 near3=2` |
+| stdout | `fig2: [('README.md', '2026-05-08'), ('CHANGELOG.md', '2026-05-12'), ('QueryValidator.java', '2026-05-12'), ('OWASPValidatorTest.java', '2026-05-13'), ('setup-github.sh', '2026-05-13'), ('owasp-sqli.txt', '2026-08-02')]` |
+| stdout | `Fig1 (architecture): schematic, no measured value` |
+| `_require_font` | did not raise; Liberation Sans already installed |
+| Fig1.pdf `/BaseFont` | `FRZNSF+LiberationSans`, `FRZNSF+LiberationSans-Bold`, `FRZNSF+LiberationSans-Italic` |
+| Fig2.pdf `/BaseFont` | `FRZNSF+LiberationSans` |
+| Fig3.pdf `/BaseFont` | `FRZNSF+LiberationSans` |
+| DejaVu in regenerated PDFs | absent |
+
+The script still prints `fig1:` for the histogram. That histogram is now written as `Fig3.pdf` and `Fig3.png`.
+
+### AG2 value checks, restated
+
+| Check | Manuscript expected | Observed | Match |
+| --- | --- | --- | --- |
+| Figure 3 run count | n = 252 | stdout `n=252` | yes |
+| Figure 3 median ratio | 1.4207 | stdout `median=1.4207`; Fig3.pdf legend `median 1.42` (script formats the line label with `%.2f`) | stdout yes; PDF label is rounded |
+| Figure 3 reference lines | parity, median, 3.0 | Fig3.pdf text: `parity`, `median 1.42`, `value the register claims`; rendered Fig3.png shows a dotted line at 1, a solid line at the median, and a dashed line at 3 | yes |
+| Figure 2 README.md first | 2026-05-08 | stdout `README.md` `2026-05-08`; Fig2.pdf labels the series `README.md` | yes |
+| Figure 2 owasp-sqli.txt last | 2026-08-02 | stdout `owasp-sqli.txt` `2026-08-02`; Fig2.pdf labels the series `owasp-sqli.txt` | yes |
+| Figure 2 file count | six files | stdout lists six names | yes |
+| Figure 1 | no data series and no axis values of any kind | Fig1.pdf / Fig1.png: schematic boxes and arrows; axes off; extracted PDF text has no tick labels | yes |
+
+Fig1 carries drawing labels that include numbers (`327`, `18`, `14`, `4`, `7`, `2`, `1`, `3`). Those strings are schematic text. They are not axis values.
+
+No measured value was adjusted.
+
+### AG3 — Directory listing after the run
+
+`docs/paper3/figures/` held exactly six files:
+
+| Path | Bytes |
+| --- | --- |
+| `docs/paper3/figures/Fig1.pdf` | 33534 |
+| `docs/paper3/figures/Fig1.png` | 196000 |
+| `docs/paper3/figures/Fig2.pdf` | 19362 |
+| `docs/paper3/figures/Fig2.png` | 72294 |
+| `docs/paper3/figures/Fig3.pdf` | 14543 |
+| `docs/paper3/figures/Fig3.png` | 66523 |
+
+No other files were present. Nothing was deleted.
+
+### AG4 — Figure commit (Table 2 citation candidate)
+
+| Field | Observed value |
+| --- | --- |
+| Commit SHA (full) | `1933de542bb8493cd8c8d470cb0a6226eec31eb4` |
+| Commit SHA (abbrev) | `1933de5` |
+| Commit date (ISO) | `2026-12-24T11:01:33-05:00` |
+| Subject | `docs(paper3): commit regenerated Fig1, Fig2, and Fig3 written by make-figures.py` |
+| Files | `Fig1.png`, `Fig1.pdf`, `Fig2.png`, `Fig2.pdf`, `Fig3.png`, `Fig3.pdf` under `docs/paper3/figures/` |
+| Fig1.pdf bytes / SHA-256 | 33534 / `1011dd56a038cc246baa48c7c83252c45a6ae1c8901dff077d26071b815f031f` |
+| Fig1.png SHA-256 | `559137c6b2451e9831be6249151709e8c8ddfaf4c5c67b461025a0b589a4f759` |
+| Fig2.pdf bytes / SHA-256 | 19362 / `b06ae3e6194d71ef62fd494b67b647fbb49e18127c566dcc31d8489ac92e00e6` |
+| Fig2.png SHA-256 | `d1f39cf2bfb6ec336ef198c48c0613ae657a89746660fb75f5ec3c0a4e533443` |
+| Fig3.pdf bytes / SHA-256 | 14543 / `c1ae6476422261693a4679d582520d275318f12efe668f1bccc91efc05011149` |
+| Fig3.png SHA-256 | `9ceae3a5ad162ea2106d0947797a3424282922a13583c10b93e0b5f1c93b01a6` |
+| Fig1.pdf blob | `1eb909f2bdfa2dc3bcae922e75c2c04fd44f9b32` |
+| Fig2.pdf blob | `98864513f426f3480dd28279162ca46aa337ab5f` |
+| Fig3.pdf blob | `766ded38f6ca53d6a72866f1df5aa5dc20fabc1e` |
+
+This AG4 SHA is the Table 2 revision candidate. This note is committed on a later documentation commit. That later SHA is not the Table 2 revision.
+
+### AB2 re-check at `1933de542bb8493cd8c8d470cb0a6226eec31eb4`
+
+Checked with `git cat-file` at that commit. Present means the blob exists and has size greater than zero. Figure paths are `Fig1.pdf`, `Fig2.pdf`, and `Fig3.pdf`.
+
+| Path | At revision | Bytes (if present) | Working tree |
+| --- | --- | --- | --- |
+| `docs/paper3/scripts/make-figures.py` | present | 9524 | present |
+| `docs/paper3/scripts/run-w8-bisection.py` | present | 9809 | present |
+| `docs/paper3/scripts/dump-w8-provenance.py` | present | 14977 | present |
+| `docs/paper3/scripts/reclassify-twenty-two.py` | present | 22946 | present |
+| `docs/paper3/faults/derived-figures.md` | present | 57570 | present |
+| `docs/paper3/faults/W8-bisection.log` | present | 6884 | present |
+| `docs/paper3/faults/W8-bisection-rerun.log` | present | 6863 | present |
+| `docs/paper3/faults/W8-bisection-comparison.md` | present | 1722 | present |
+| `docs/paper3/faults/W8-provenance.md` | present | 9634 | present |
+| `docs/paper3/faults/reclassification.md` | present | 6916 | present |
+| `docs/paper3/figures/Fig1.pdf` | present | 33534 | present |
+| `docs/paper3/figures/Fig2.pdf` | present | 19362 | present |
+| `docs/paper3/figures/Fig3.pdf` | present | 14543 | present |
+| `bench/scripts/derive-fault-figures.py` | present | 56607 | present |
+| `docs/paper3/scripts/ScoreCorpus.java` | present | 2358 | present |
+
+ScoreCorpus driver named by the re-run log:
+
+| Item | Observation |
+| --- | --- |
+| Re-run log scorer path | `# Scorer source: docs/paper3/scripts/ScoreCorpus.java (ORIGINAL recovered file; scoring body unaltered)` |
+| `docs/paper3/scripts/ScoreCorpus.java` | present, 2358 bytes, blob `622f46445e7e4d2342d689051aa8def9107ed803` |
+| Driver | `docs/paper3/scripts/run-w8-bisection.py` present, 9809 bytes; `SCORER` resolves to sibling `ScoreCorpus.java` |
+
+All AB2 paths named for the three-figure archive were present. Tagging is the next step after this note lands on `main`. The tag, GitHub release, and Zenodo record are written after this append.
+
+### Decision after Task AG
+
+This append records the AG1–AG4 observations so the archive note carries them. `v1.5.3` remains the two-figure set. No earlier finding in this file was rewritten.
