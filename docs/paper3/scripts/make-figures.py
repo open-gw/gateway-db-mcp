@@ -220,7 +220,7 @@ class _Canvas:
         a_id, b_id = self.items[-2].split()[0], self.items[-1].split()[0]
         st = ', style=dashed' if dashed else ''
         self.items.append(f'{a_id} -> {b_id} [pos="{pos}", color="{color}", penwidth=0.9, arrowsize=0.6{st}'
-                          f'{'' if arrow else ", dir=none"}];')
+                          f'{"" if arrow else ", dir=none"}];')
 
     def render(self, out_dir, stem):
         anchor = [f'c0 [shape=point, style=invis, pos="0,0!", width=0.001];',
@@ -374,7 +374,7 @@ def draw_architecture(out_dir):
                                    ["without sight of Table 1"]), HUMAN)
     c.path([(150, 316), (150, 332)])
     c.path([(304, 316), (304, 332)])
-    c.node(225, 360, 290, 52, _lab("Verdicts agree on 18 of 18", "[six classes]",
+    c.node(225, 360, 290, 52, _lab("Verdicts agree on 18 of 18", "[one class per claim]",
                                    ["figures: 7 hold, 2 fail, 4 unverifiable, 1 rule",
                                     "explanations: 1 contradicted, 3 unevidenced"]), CONTAINER)
 
